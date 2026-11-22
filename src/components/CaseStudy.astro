@@ -1,0 +1,174 @@
+---
+// Case study article: Cover (full-screen Photo, title and Outcome on ink bars), At a glance,
+// Results, the Markdown body (default slot: Challenge, Approach, Reflection, with Figures),
+// Sources if any, then the next Case study. Everything visitor-facing that is not the
+// entry's own content is a placeholder label. The contact call to action is the Footer.
+import type { CollectionEntry } from "astro:content";
+import Photo from "./Photo.astro";
+
+interface Props {
+  data: CollectionEntry<"case-studies">["data"];
+  /** The following Case study by `order`; null for the last, which links to /work. */
+  next: { id: string; data: { title: string } } | null;
+}
+
+const { data, next } = Astro.props;
+const named = data.disclosure === "named";
+---
+
+<article class="case-study">
+  <header class="cs-cover">
+    <Photo
+      src={data.cover.image}
+      crop="cover"
+      focalPoint={data.cover.focalPoint}
+      eager
+    />
+    <div class="wrapper cs-cover-text">
+      <h1 class="cs-title">
+        <span>{data.title}</span>
+      </h1>
+      <p class="cs-outcome">
+        <span>{data.outcome}</span>
+      </p>
+    </div>
+  </header>
+
+  <div class="wrapper region flow">
+    <section class="cs-glance" aria-labelledby="cs-glance-heading">
+      <h2 id="cs-glance-heading" class="visually-hidden">
+        <!-- PLACEHOLDER: At a glance section heading -->
+        PLACEHOLDER: At a glance heading
+      </h2>
+      <dl class="grid">
+        <div>
+          <dt class="label">
+            <!-- PLACEHOLDER: Role label -->
+            PLACEHOLDER: Role label
+          </dt>
+          <dd>{data.role}</dd>
+        </div>
+        <div>
+          <dt class="label">
+            <!-- PLACEHOLDER: Team label -->
+            PLACEHOLDER: Team label
+          </dt>
+          <dd>{data.team}</dd>
+        </div>
+        <div>
+          <dt class="label">
+            <!-- PLACEHOLDER: Period label -->
+            PLACEHOLDER: Period label
+          </dt>
+          <dd>{data.period}</dd>
+        </div>
+        <div>
+          <dt class="label">
+            <!-- PLACEHOLDER: Employer label -->
+            PLACEHOLDER: Employer label
+          </dt>
+          <dd>{data.employer}</dd>
+        </div>
+        {named ? (
+          <div>
+            <dt class="label">
+              <!-- PLACEHOLDER: Client label -->
+              PLACEHOLDER: Client label
+            </dt>
+            <dd>{data.client}</dd>
+          </div>
+        ) : (
+          <>
+            <div>
+              <dt class="label">
+                <!-- PLACEHOLDER: Industry label -->
+                PLACEHOLDER: Industry label
+              </dt>
+              <dd>{data.industry}</dd>
+            </div>
+            <div>
+              <dt class="label">
+                <!-- PLACEHOLDER: Scale label -->
+                PLACEHOLDER: Scale label
+              </dt>
+              <dd>{data.scale}</dd>
+            </div>
+          </>
+        )}
+        <div>
+          <dt class="label">
+            <!-- PLACEHOLDER: Stack label -->
+            PLACEHOLDER: Stack label
+          </dt>
+          <dd>
+            <ul class="cluster list-plain">
+              {data.stack.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="cs-results" aria-labelledby="cs-results-heading">
+      <h2 id="cs-results-heading" class="visually-hidden">
+        <!-- PLACEHOLDER: Results section heading -->
+        PLACEHOLDER: Results heading
+      </h2>
+      <ol class="grid list-plain" data-layout="thirds">
+        {data.results.map((result) => (
+          <li class="cs-result">
+            <span class="label">
+              <!-- PLACEHOLDER: label above each result claim -->
+              PLACEHOLDER: Result label
+            </span>
+            <strong class="cs-result-claim">{result.claim}</strong>
+            {result.evidence && (
+              <small class="cs-result-evidence">{result.evidence}</small>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <div class="cs-body flow">
+      <slot />
+    </div>
+
+    {data.sources && data.sources.length > 0 && (
+      <section class="cs-sources" aria-labelledby="cs-sources-heading">
+        <h2 id="cs-sources-heading" class="label">
+          <!-- PLACEHOLDER: Sources heading -->
+          PLACEHOLDER: Sources heading
+        </h2>
+        <ul class="list-plain flow">
+          {data.sources.map((source) => (
+            <li>
+              <a href={source.url}>{source.label}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <!-- PLACEHOLDER: Case study navigation landmark label -->
+    <nav
+      class="cs-next label"
+      aria-label="PLACEHOLDER: Case study navigation label"
+    >
+      {next ? (
+        <a href={`/work/${next.id}`}>
+          <!-- PLACEHOLDER: label before the next Case study's title -->
+          PLACEHOLDER: Next Case study label
+          <span class="cs-next-title">{next.data.title}</span>
+        </a>
+      ) : (
+        <a href="/work">
+          <!-- PLACEHOLDER: link text from the last Case study back to Work -->
+          PLACEHOLDER: back to Work
+        </a>
+      )}
+    </nav>
+  </div>
+</article>

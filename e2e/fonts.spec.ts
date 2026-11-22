@@ -6,7 +6,8 @@ import { routes } from "./routes";
 // browser fetches a face only when text needs it.
 const roles = [
   { family: "Bricolage Grotesque", selector: "h1" },
-  { family: "Geist", selector: "p" },
+  // The Case study Outcome is a <p> in the heading face, so it is no body-text sample.
+  { family: "Geist", selector: "p:not(.cs-outcome)" },
   { family: "Geist Mono", selector: ".label" },
   { family: "Fraunces", selector: "em, i" },
 ];

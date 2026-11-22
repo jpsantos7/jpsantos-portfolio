@@ -1,0 +1,175 @@
+/*
+Case study page (src/components/CaseStudy.astro), after the 008 prototype: a full-screen
+Cover with the title and Outcome on ink bars, At a glance, Results, then the prose with
+Figures. Every size and spacing below is an existing token; values the prototype used that
+have no token are marked PLACEHOLDER (owner's call).
+
+The Cover text sits on ink, so it takes the dark colour scheme (as the footer does): fg
+resolves light and yellow is decoration/text on ink only.
+*/
+
+/* Photo and the text share one grid cell. The cell is at least the Photo's 100svh and grows
+   with the text, so the Photo stretches to it and the ink bars never run past it (400% zoom).
+   minmax(0, 1fr) keeps a long word from widening the column. */
+.cs-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cs-cover > * {
+  grid-area: 1 / 1;
+}
+
+/* The text sits at the bottom of the Cover and is sticky to the viewport's bottom edge, so
+   it is on screen at load even though the in-flow header pushes the Cover's own bottom edge
+   below the fold (more specific than .wrapper, whose position: relative would win); it settles at the Cover's bottom as the page scrolls. No header height needed. */
+.cs-cover .cs-cover-text {
+  align-self: end;
+  position: sticky;
+  inset-block-end: 0;
+  inline-size: 100%;
+  padding-block: var(--space-l);
+  color-scheme: dark;
+}
+
+/* Ink bars behind each line of text. */
+.cs-title span,
+.cs-outcome span {
+  background: var(--color-ink);
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari needs the prefix to clone the bars per line */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: var(--space-3xs);
+}
+
+.cs-title {
+  margin-block: 0;
+  font-size: var(--size-step-4);
+  color: var(--color-fg);
+  overflow-wrap: anywhere;
+
+  /* PLACEHOLDER (owner's call): provisional measure, from the prototype (16ch). The
+     prototype's leading (.9) is replaced by --leading-tight. */
+  max-inline-size: 16ch;
+  line-height: var(--leading-tight);
+}
+
+.cs-outcome {
+  margin-block: var(--space-s) 0;
+  font-family: var(--font-heading);
+  font-weight: var(--weight-body);
+  font-size: var(--size-step-2);
+  letter-spacing: var(--tracking-lead);
+  color: var(--color-yellow);
+  overflow-wrap: anywhere;
+
+  /* PLACEHOLDER (owner's call): provisional measure, from the prototype (30ch), and the
+     prototype's leading (1.25) as --leading-tight. */
+  max-inline-size: 30ch;
+  line-height: var(--leading-tight);
+}
+
+/* At a glance. */
+.cs-glance dl {
+  --gutter: var(--space-s);
+
+  /* PLACEHOLDER (owner's call): provisional minimum item width, from the prototype (11rem). */
+  --grid-min-item-size: min(100%, 11rem);
+
+  margin-block: 0;
+}
+
+.cs-glance dl > div {
+  border-block-start: 1px solid var(--color-line);
+  padding-block-start: var(--space-xs);
+}
+
+.cs-glance dt {
+  color: var(--color-muted);
+}
+
+.cs-glance dd {
+  margin-inline-start: 0;
+  margin-block-start: var(--space-3xs);
+  font-family: var(--font-heading);
+}
+
+/* Results: three cards. */
+.cs-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  background: var(--color-card);
+  padding: var(--space-m);
+
+  /* PLACEHOLDER (owner's call): the prototype's card radius (--radius) and 14rem minimum
+     height have no token, so the cards have square corners and no minimum height. */
+}
+
+.cs-result .label {
+  color: var(--color-muted);
+}
+
+.cs-result-claim {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-heading);
+  font-size: var(--size-step-2);
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--leading-tight);
+}
+
+.cs-result-evidence {
+  color: var(--color-muted);
+}
+
+/* Body: Markdown. Text keeps the prose column; wide Figures run the container's width. A
+   portrait Figure keeps the left edge of the column (its own max-inline-size, unchanged). */
+.cs-body > :not(.figure) {
+  max-inline-size: var(--figure-column);
+}
+
+/* PLACEHOLDER (owner's call): provisional heading sizes and spacing, from the prototype's
+   .prose h2 (step-2). Space above a heading is the largest space token. */
+.cs-body > h2 {
+  --flow-space: var(--space-xl);
+
+  font-size: var(--size-step-2);
+  line-height: var(--leading-tight);
+}
+
+.cs-body > h3 {
+  --flow-space: var(--space-l);
+
+  font-size: var(--size-step-1);
+  line-height: var(--leading-tight);
+}
+
+.cs-body > .figure {
+  --flow-space: var(--space-l);
+}
+
+/* Sources and the next link. */
+.cs-sources h2 {
+  color: var(--color-muted);
+  font-size: var(--size-step-0);
+}
+
+.cs-next a {
+  display: inline-block;
+  padding-block: var(--space-3xs);
+}
+
+.cs-next-title {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: var(--weight-heading);
+  font-size: var(--size-step-2);
+  letter-spacing: var(--tracking-heading);
+  text-transform: none;
+}
+
+/* The Cover Photo takes the cell's height (at least 100svh) instead of a fixed one. */
+.cs-cover .photo[data-crop="cover"] {
+  block-size: auto;
+  min-block-size: 100svh;
+}

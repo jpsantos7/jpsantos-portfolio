@@ -11,7 +11,7 @@ import {
   meetsFigureMinimum,
 } from "../scripts/check-media-sizes.mjs";
 import { caseStudySchema } from "../src/utils/case-study-schema";
-import { publishedCaseStudies } from "../src/utils/case-studies";
+import { nextCaseStudy, publishedCaseStudies } from "../src/utils/case-studies";
 
 // Stand-in for Astro's image() helper: the real one resolves a file to this
 // metadata shape, which is all the schema reads.
@@ -256,5 +256,21 @@ describe("publishedCaseStudies", () => {
     expect(
       publishedCaseStudies(entries, { production: false }).map((e) => e.id),
     ).toEqual(["b", "c", "a"]);
+  });
+});
+
+describe("nextCaseStudy", () => {
+  const list = [
+    { id: "c", data: { draft: false, order: 1 } },
+    { id: "a", data: { draft: false, order: 2 } },
+  ];
+
+  it("returns the following entry in the given order", () => {
+    expect(nextCaseStudy(list, "c")?.id).toBe("a");
+  });
+
+  it("returns null for the last entry and for an unknown id", () => {
+    expect(nextCaseStudy(list, "a")).toBeNull();
+    expect(nextCaseStudy(list, "zzz")).toBeNull();
   });
 });

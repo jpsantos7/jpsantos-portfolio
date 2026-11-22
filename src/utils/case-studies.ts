@@ -17,3 +17,12 @@ export const publishedCaseStudies = <T extends CaseStudyLike>(
       (a, b) =>
         a.data.order - b.data.order || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
     );
+
+/** The entry after `id` in an already ordered list, or null for the last (or an unknown id). */
+export const nextCaseStudy = <T extends { id: string }>(
+  ordered: readonly T[],
+  id: string,
+): T | null => {
+  const i = ordered.findIndex((e) => e.id === id);
+  return i >= 0 ? (ordered[i + 1] ?? null) : null;
+};

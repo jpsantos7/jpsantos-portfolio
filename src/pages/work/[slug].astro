@@ -1,0 +1,26 @@
+---
+// /work/<slug>: one Case study page per published entry. Drafts are dropped in production.
+import { getCollection, render } from "astro:content";
+import CaseStudy from "../../components/CaseStudy.astro";
+import Base from "../../layouts/Base.astro";
+import { nextCaseStudy, publishedCaseStudies } from "../../utils/case-studies";
+
+export async function getStaticPaths() {
+  const entries = publishedCaseStudies(await getCollection("case-studies"), {
+    production: import.meta.env.PROD,
+  });
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, next: nextCaseStudy(entries, entry.id) },
+  }));
+}
+
+const { entry, next } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Base title={entry.data.title} description={entry.data.outcome}>
+  <CaseStudy data={entry.data} next={next}>
+    <Content />
+  </CaseStudy>
+</Base>

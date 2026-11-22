@@ -1,7 +1,6 @@
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import sharp from "sharp";
 import Figure from "../src/components/Figure.astro";
 import Photo from "../src/components/Photo.astro";
 import cover from "../src/content/case-studies/email-builder-cover.jpg";
@@ -50,6 +49,15 @@ describe("Photo", () => {
     expect(html).toContain('sizes="max(100vw, 160svh)"');
   });
 
+  it("marks only the eager Photo fetchpriority high", async () => {
+    const props = { src: cover, crop: "cover", focalPoint: { x: 50, y: 50 } };
+    const eager = await render(Photo, { ...props, eager: true });
+    const lazy = await render(Photo, props);
+    expect(eager).toContain('fetchpriority="high"');
+    expect(eager).toContain('loading="eager"');
+    expect(lazy).not.toContain("fetchpriority");
+  });
+
   it("offers a 1280 px candidate for the full-screen cover", async () => {
     const html = await render(Photo, {
       src: cover,
@@ -61,7 +69,7 @@ describe("Photo", () => {
 });
 
 // Owner decision 2026-11-19: every image is AVIF only. A fallback file in any other
-// format (the Netlify image URL carries it as fm=) or a <picture> would break that.
+// format (the image URL carries it as fm=) or a <picture> would break that.
 describe("AVIF only", () => {
   const other =
     /fm=(webp|jpe?g|png|gif)\b|<picture|<source|\.(webp|jpe?g|png)\s+\d+w/;
@@ -126,27 +134,6 @@ describe("Figure", () => {
       render(Figure, { src: wide, alt: "a", edited: true, caption: "Redrawn" }),
     ).resolves.toContain("Redrawn");
   });
-});
-
-// The largest above-the-fold image is the full-screen Cover a 1280px desktop
-// gets. Netlify Image CDN encodes at quality 75 by default; sharp stands in for
-// it here. Real photos are checked by the lhci image-size budget on built pages.
-describe("above-the-fold image budget", () => {
-  const BUDGET = 150_000;
-  it.each(["avif"] as const)(
-    "the 1280 px %s of the stand-in Cover is within 150 KB",
-    async (format) => {
-      const file = new URL(
-        "../src/content/case-studies/email-builder-cover.jpg",
-        import.meta.url,
-      );
-      const out = await sharp(file.pathname)
-        .resize(1280, 800)
-        .toFormat(format, { quality: 75 })
-        .toBuffer();
-      expect(out.length).toBeLessThanOrEqual(BUDGET);
-    },
-  );
 });
 
 // The filter in Base.astro copies the colour tokens as table values.
