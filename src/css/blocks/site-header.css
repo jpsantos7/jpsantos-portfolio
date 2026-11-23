@@ -43,6 +43,18 @@ placeholder nav text, which wraps to three rows on a phone: retune them with the
   }
 
   /*
+  Case study pages: the header leaves the flow and overlays the top of the full-screen Cover
+  (src/css/blocks/case-study.css), staying at the top on scroll as before. Same background,
+  hairline and scroll animation; only the position changes. Fixed has the same effect on
+  focus as sticky for WCAG 2.4.11: the scroll-padding above keeps focus targets clear of it.
+  Below the height breakpoint the header stays in flow, so the Cover starts under it there.
+  */
+  body:has(.cs-cover) .site-header {
+    position: fixed;
+    inset-inline: 0;
+  }
+
+  /*
   Longhands, not the shorthand: minifiers fold them into `animation`, which browsers
   reject once animation-timeline is inside it. The transparent start lives in the
   keyframes, so without the animation the opaque base style stays.
@@ -63,6 +75,13 @@ placeholder nav text, which wraps to three rows on a phone: retune them with the
         background-color: transparent;
         border-block-end-color: transparent;
       }
+    }
+
+    /* Over a Case study Cover the header is opaque from scroll 0: the duotone photo cannot
+       give nav text or the toggle enough contrast (WCAG 1.4.3, 1.4.11). Any transparent
+       treatment there is ticket 040's call. */
+    body:has(.cs-cover) .site-header {
+      animation-name: none;
     }
   }
 }

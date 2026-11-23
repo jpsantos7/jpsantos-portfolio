@@ -38,6 +38,12 @@ const base = {
       { name: "label", value: 0.1 },
     ],
   },
+  layout: {
+    items: [
+      { name: "measure-title", value: "16ch" },
+      { name: "leading-title", value: "0.9" },
+    ],
+  },
 };
 
 describe("token generator", () => {
@@ -64,6 +70,17 @@ describe("token generator", () => {
   it("writes weight tokens as plain numbers", () => {
     expect(tokensCss).toContain("--weight-body: 400;");
     expect(tokensCss).toContain("--weight-heading: 800;");
+  });
+
+  it("writes layout tokens with the value as given", () => {
+    expect(tokensCss).toContain("--measure-title: 16ch;");
+    expect(tokensCss).toContain("--leading-title: 0.9;");
+  });
+
+  it("works without layout tokens", () => {
+    const rest: Partial<typeof base> = { ...base };
+    delete rest.layout;
+    expect(() => generate(rest as typeof base)).not.toThrow();
   });
 
   it("writes tracking tokens in em, signed as given", () => {
@@ -132,6 +149,28 @@ describe("token generator", () => {
 });
 
 describe("real design tokens", () => {
+  it("define the Case study layout tokens from the prototype", () => {
+    const { tokensCss } = generate({
+      viewports: read("viewports"),
+      textSizes: read("text-sizes"),
+      spacing: read("spacing"),
+      colors: read("colors"),
+      weights: read("font-weights"),
+      tracking: read("tracking"),
+      layout: read("layout"),
+    });
+    for (const line of [
+      "--measure-title: 16ch;",
+      "--measure-outcome: 30ch;",
+      "--leading-title: 0.9;",
+      "--leading-outcome: 1.25;",
+      "--glance-min-width: 11rem;",
+      "--radius: 1.25rem;",
+      "--result-min-height: 14rem;",
+    ])
+      expect(tokensCss).toContain(line);
+  });
+
   const read = (name: string) =>
     JSON.parse(
       readFileSync(
@@ -148,6 +187,7 @@ describe("real design tokens", () => {
       colors: read("colors"),
       weights: read("font-weights"),
       tracking: read("tracking"),
+      layout: read("layout"),
     });
     const text = [...utilitiesCss.matchAll(/^\.text-([\w-]+) \{/gm)].map(
       (m) => m[1],

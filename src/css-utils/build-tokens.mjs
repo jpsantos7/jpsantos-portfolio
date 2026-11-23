@@ -17,6 +17,7 @@ try {
     colors: read("colors"),
     weights: read("font-weights"),
     tracking: read("tracking"),
+    layout: read("layout"),
   });
   for (const [path, css] of [
     ["css/global/tokens.css", tokensCss],

@@ -23,6 +23,11 @@ cover:
     y: 50
   sourceUrl: "https://example.com/PLACEHOLDER-stand-in-cover-source"
   photographer: "PLACEHOLDER: photographer of the stand-in cover"
+sources:
+  - label: "PLACEHOLDER: first source label"
+    url: "https://example.com/PLACEHOLDER-stand-in-source-1"
+  - label: "PLACEHOLDER: second source label"
+    url: "https://example.com/PLACEHOLDER-stand-in-source-2"
 order: 3
 draft: false
 ---

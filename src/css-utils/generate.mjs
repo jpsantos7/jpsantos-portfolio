@@ -4,6 +4,7 @@ import { calculateClamp, checkWCAG } from "utopia-core";
  * @typedef {{ name: string, min: number, max: number }} FluidToken sizes in px
  * @typedef {{ name: string, light?: string, dark?: string, value?: string, textUtility?: boolean }} ColorToken
  * @typedef {{ name: string, value: number }} ValueToken weights (unitless) and tracking (em)
+ * @typedef {{ name: string, value: string }} LayoutToken written as --<name>: <value>, value as given
  */
 
 export class WcagError extends Error {
@@ -52,6 +53,7 @@ function fluid({ min, max }, viewports) {
  *   colors: { items: ColorToken[] },
  *   weights: { items: ValueToken[] },
  *   tracking: { items: ValueToken[] },
+ *   layout?: { items: LayoutToken[] },
  * }} tokens
  */
 export function generate({
@@ -61,6 +63,7 @@ export function generate({
   colors,
   weights,
   tracking,
+  layout = { items: [] },
 }) {
   // Only type is text, so only type is checked for WCAG 1.4.4.
   const flagged = textSizes.items.flatMap(({ name, min, max }) => {
@@ -91,6 +94,9 @@ export function generate({
   }
   for (const t of tracking.items) {
     props.push(`--tracking-${slug(t.name)}: ${t.value}em;`);
+  }
+  for (const t of layout.items) {
+    props.push(`--${slug(t.name)}: ${t.value};`);
   }
   for (const t of textSizes.items) {
     props.push(`--size-${slug(t.name)}: ${fluid(t, viewports)};`);

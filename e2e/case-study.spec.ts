@@ -49,8 +49,42 @@ for (const route of pages) {
           ratio: 1,
         });
         await expect(page.locator(".cs-outcome")).toBeInViewport({ ratio: 1 });
+        // The header overlays the Cover: it starts at the top of the page and fills the screen.
+        const box = await page.locator(".cs-cover").boundingBox();
+        expect(box!.y).toBeCloseTo(0, 0);
+        expect(box!.height).toBeGreaterThanOrEqual(height);
+        // The header must not cover the title.
+        const header = await page.locator(".site-header").boundingBox();
+        const title = await page
+          .getByRole("heading", { level: 1 })
+          .boundingBox();
+        expect(title!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
       });
     }
+
+    test("a focused Sources link scrolls clear of the fixed header", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await page.goto(route);
+      const link = page.locator(".cs-sources a").first();
+      test.skip((await link.count()) === 0, "no Sources on this Case study");
+      await link.focus();
+      expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+      const box = await link.boundingBox();
+      const header = await page.locator(".site-header").boundingBox();
+      expect(box!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
+    });
+
+    test("the header is opaque at scroll 0 over the Cover", async ({
+      page,
+    }) => {
+      await page.goto(route);
+      const bg = await page
+        .locator(".site-header")
+        .evaluate((e) => getComputedStyle(e).backgroundColor);
+      expect(bg).not.toMatch(/rgba\(.*, 0\)$|^transparent$/);
+    });
 
     test("ends with a next link inside a navigation landmark", async ({
       page,
@@ -65,3 +99,15 @@ for (const route of pages) {
     });
   });
 }
+
+test("the header stays in the flow on other pages", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/404.html");
+  const position = await page
+    .locator(".site-header")
+    .evaluate((e) => getComputedStyle(e).position);
+  expect(position).toBe("sticky");
+  const main = await page.locator("main").boundingBox();
+  const header = await page.locator(".site-header").boundingBox();
+  expect(main!.y).toBeGreaterThanOrEqual(header!.height);
+});
