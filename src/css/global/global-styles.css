@@ -8,6 +8,10 @@
 /* Follows the OS; the theme toggle (ticket 033) sets [data-theme]. */
 :root {
   color-scheme: light dark;
+
+  /* Focus scrolling stops at the element's edge; this keeps the 6px focus halo in view
+     (WCAG 2.4.7). The header's scroll-padding-block-start is in site-header.css. */
+  scroll-padding-block-end: var(--space-xs);
 }
 
 [data-theme="light"] {

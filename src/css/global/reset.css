@@ -18,7 +18,6 @@ html {
 }
 
 /* Remove default margin in favour of better control in authored CSS */
-body,
 h1,
 h2,
 h3,
@@ -39,6 +38,8 @@ ol[role="list"] {
 
 /* Set core body defaults */
 body {
+  /* No body margin on any page (owner decision, ticket 037). */
+  margin: 0;
   min-block-size: 100dvb;
   line-height: var(--leading-standard);
 }

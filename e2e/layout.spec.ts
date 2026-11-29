@@ -271,3 +271,47 @@ test.describe("link underlines", () => {
       .toBe("underline");
   });
 });
+
+// WCAG 2.4.7: Tab scrolls a footer link into view only as far as its edge, so the 6px focus
+// halo (global-styles.css) must still fit: scroll-padding-block-end leaves room for it.
+const HALO = 6;
+for (const height of [568, 640, 700]) {
+  for (const href of ["/privacy", "/about#colophon"]) {
+    test(`320x${height}: the focused footer link ${href} and its halo are in the viewport`, async ({
+      page,
+      browserName,
+    }) => {
+      await page.setViewportSize({ width: 320, height });
+      await page.goto("/404.html");
+      const link = page.locator(`.site-footer a[href="${href}"]`);
+      if (tabSkipsLinks(browserName)) {
+        await link.focus();
+      } else {
+        for (let i = 0; i < 60; i++) {
+          await page.keyboard.press("Tab");
+          if (await link.evaluate((e) => e === document.activeElement)) break;
+        }
+      }
+      await expect(link).toBeFocused();
+      const bottom = await link.evaluate(
+        (e) => e.getBoundingClientRect().bottom,
+      );
+      expect(bottom + HALO).toBeLessThanOrEqual(height);
+    });
+  }
+}
+
+test("every page has no body margin: the header meets the viewport edge", async ({
+  page,
+}) => {
+  for (const route of ["/", "/404.html"]) {
+    await page.goto(route);
+    const margin = await page.evaluate(
+      () => getComputedStyle(document.body).margin,
+    );
+    expect(margin, route).toBe("0px");
+    const header = await page.locator(".site-header").boundingBox();
+    expect(header!.x, route).toBe(0);
+    expect(header!.y, route).toBe(0);
+  }
+});

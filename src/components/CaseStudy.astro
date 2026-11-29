@@ -101,7 +101,10 @@ const named = data.disclosure === "named";
             PLACEHOLDER: Stack label
           </dt>
           <dd>
-            <ul class="cluster list-plain">
+            <!-- list-plain strips list semantics in Safari, so role="list" is not redundant there -->
+            <!-- [html-validate-disable-next no-redundant-role -- Safari drops list semantics under list-style: none] -->
+            {/* eslint-disable-next-line astro/jsx-a11y/no-redundant-roles */}
+            <ul class="cluster list-plain" role="list">
               {data.stack.map((item) => (
                 <li>{item}</li>
               ))}
@@ -116,7 +119,10 @@ const named = data.disclosure === "named";
         <!-- PLACEHOLDER: Results section heading -->
         PLACEHOLDER: Results heading
       </h2>
-      <ol class="grid list-plain" data-layout="thirds">
+      <!-- list-plain strips list semantics in Safari, so role="list" is not redundant there -->
+      <!-- [html-validate-disable-next no-redundant-role -- Safari drops list semantics under list-style: none] -->
+      {/* eslint-disable-next-line astro/jsx-a11y/no-redundant-roles */}
+      <ol class="grid list-plain" data-layout="thirds" role="list">
         {data.results.map((result) => (
           <li class="cs-result">
             <span class="label">
@@ -142,7 +148,10 @@ const named = data.disclosure === "named";
           <!-- PLACEHOLDER: Sources heading -->
           PLACEHOLDER: Sources heading
         </h2>
-        <ul class="list-plain flow">
+        <!-- list-plain strips list semantics in Safari, so role="list" is not redundant there -->
+        <!-- [html-validate-disable-next no-redundant-role -- Safari drops list semantics under list-style: none] -->
+        {/* eslint-disable-next-line astro/jsx-a11y/no-redundant-roles */}
+        <ul class="list-plain flow" role="list">
           {data.sources.map((source) => (
             <li>
               <a href={source.url}>{source.label}</a>

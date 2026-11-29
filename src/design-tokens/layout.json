@@ -1,13 +1,13 @@
 {
   "title": "Layout",
-  "description": "Measures, leading, a minimum width, a minimum height and a radius for the Case study page, from the Visual direction prototype (ticket 008): title measure 16ch, Outcome measure 30ch, title leading .9, Outcome leading 1.25, At a glance item minimum 11rem, Result card radius (the prototype's --radius, 1.25rem) and minimum height 14rem. Each item is written as --<name>: <value>. Owner approved 2026-11-23.",
+  "description": "Measures, leading, a minimum width, a minimum height and a radius for the Case study page, from the Visual direction prototype (ticket 008): title measure 16ch, Outcome measure 30ch, title leading .9, Outcome leading 1.25, At a glance item minimum 11rem, Result card radius (the prototype's radius, 1.25rem) and minimum height 14rem. Each item is written as --<name>: <value>. Owner approved 2026-11-23.",
   "items": [
     { "name": "measure-title", "value": "16ch" },
     { "name": "measure-outcome", "value": "30ch" },
     { "name": "leading-title", "value": "0.9" },
     { "name": "leading-outcome", "value": "1.25" },
     { "name": "glance-min-width", "value": "11rem" },
-    { "name": "radius", "value": "1.25rem" },
+    { "name": "radius-card", "value": "1.25rem" },
     { "name": "result-min-height", "value": "14rem" }
   ]
 }

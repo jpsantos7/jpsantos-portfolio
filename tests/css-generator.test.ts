@@ -165,7 +165,7 @@ describe("real design tokens", () => {
       "--leading-title: 0.9;",
       "--leading-outcome: 1.25;",
       "--glance-min-width: 11rem;",
-      "--radius: 1.25rem;",
+      "--radius-card: 1.25rem;",
       "--result-min-height: 14rem;",
     ])
       expect(tokensCss).toContain(line);

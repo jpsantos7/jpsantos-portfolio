@@ -62,14 +62,22 @@ test.describe("Photo and Figure on the dev page", () => {
           ? e.closest(".photo")!.getBoundingClientRect().height
           : 0,
         // object-fit: cover draws the image at frame height x its ratio when that is wider.
-        // (width and height attributes: the preview server has no image CDN to load from.)
+        // (width and height attributes give the file's own ratio, whichever candidate loaded.)
         drawnWidth: Math.max(
           e.getBoundingClientRect().width,
           e.getBoundingClientRect().height *
             (Number(e.getAttribute("width")) /
               Number(e.getAttribute("height"))),
         ),
-        chosen: Number(/[?&]w=(\d+)/.exec(e.currentSrc)?.[1] ?? 0),
+        // Images are built files now: read the chosen file's width from its srcset entry.
+        chosen: Number(
+          e
+            .getAttribute("srcset")
+            ?.split(",")
+            .map((c) => c.trim().split(/\s+/))
+            .find(([url]) => url && e.currentSrc.endsWith(url))?.[1]
+            ?.replace("w", "") ?? 0,
+        ),
       }),
     );
     expect(frameHeight).toBe(640);
