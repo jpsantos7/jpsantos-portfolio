@@ -14,7 +14,7 @@ You implement one build ticket in `/Users/jsantos/Documents/git/jpsantos-portfol
 
 ## Method
 3. Where behaviour is testable, write the test first and see it fail; then make it pass.
-4. Every visitor-facing string is a PLACEHOLDER marker naming what belongs there. Visual values follow protocol §4.
+4. Every visitor-facing string is owner-approved text from a vault note the ticket links (protocol rule 3), copied unchanged, or a PLACEHOLDER marker naming what belongs there. Visual values follow protocol §4.
 5. HTML first; add client JavaScript only if the ticket justifies it, as progressive enhancement.
 6. Run the checks in `docs/how-to/build-a-backlog-ticket.md` ("Checks"). Done when all are green and the output is in hand.
 7. Leave every change uncommitted on the ticket branch (new files included); the lead commits after the commit gate in `docs/how-to/build-a-backlog-ticket.md`. Never commit, merge or push.

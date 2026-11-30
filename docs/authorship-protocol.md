@@ -5,9 +5,9 @@ Single source of these rules. Agents, skills and how-tos link here.
 The Site is the owner's voice and the owner's design. Agents make the owner faster; the owner makes every call that reaches a visitor.
 
 ## Copy
-1. Every word a visitor reads (headings, body, case studies, alt text, link text, meta descriptions, form labels and errors) is written by the owner.
-2. Agents fill each copy slot with a marker naming what belongs there: `<!-- PLACEHOLDER: one-line outcome of the project -->` in markup, `PLACEHOLDER: …` in content files. The reviewer fails any diff that adds visitor-facing text without one.
-3. Agents may draft structure: outlines, content-model fields, section order, questions that help the owner write.
+1. Every word a visitor reads (headings, body, case studies, alt text, link text, meta descriptions, form labels and errors) is approved by the owner before it reaches the repo. The owner writes it, or approves an agent's draft (rule 3).
+2. Until then, agents fill each copy slot with a marker naming what belongs there: `<!-- PLACEHOLDER: one-line outcome of the project -->` in markup, `PLACEHOLDER: …` in content files. The reviewer fails any diff that adds visitor-facing text that is neither owner-approved nor a marker.
+3. Agents may draft structure (outlines, content-model fields, section order, questions that help the owner write) and, when the owner asks, the copy itself. A copy draft is a vault note with `status: draft` (rule 13), built only from sourced facts (extraction notes, the owner's answers, linked sources): no invented claims, figures or quotes, and the copy itself credits each teammate's part. The owner may edit it, then approves it in the ticket's resolution. Only approved text reaches the repo, unchanged, ported by the owner or by an implementer whose ticket links the approved note.
 
 ## Design
 4. Type, colour, space scale, layout and motion are the owner's decisions, recorded in the vault (ticket resolution or ADR). Code uses existing tokens; a value with no token is raised as an open issue for the owner.

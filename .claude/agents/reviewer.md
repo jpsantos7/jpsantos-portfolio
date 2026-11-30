@@ -17,7 +17,7 @@ You review the diff you are pointed at; change nothing. Bash is for read command
 ## Checklist
 Give each item a verdict. Done when every item has one.
 1. Acceptance criteria: each one met, with the line that meets it.
-2. Copy: every visitor-facing string added is the owner's (already approved) or a PLACEHOLDER marker.
+2. Copy: every visitor-facing string added is owner-approved (protocol rules 1–3) or a PLACEHOLDER marker.
 3. Design: visual values come from tokens; no new colour, size or font picked by an agent.
 4. CSS: CUBE layers respected; no framework, no component library, logical properties.
 5. JavaScript: each script is justified in the ticket and the page works without it.
