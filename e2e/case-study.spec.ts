@@ -62,6 +62,24 @@ for (const route of pages) {
       });
     }
 
+    test("the header never covers a long title, 320x640", async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await page.goto(route);
+      // Real copy is longer than any placeholder: grow the text, then check nothing slides
+      // under the fixed header and the Cover still fills the first screen.
+      await page.evaluate(() => {
+        document.querySelector(".cs-title span")!.textContent =
+          "BION: one system for design and code";
+        document.querySelector(".cs-outcome span")!.textContent =
+          "I helped turn Taquillero, the operator app behind Telpark's autonomous car parks, into one system shared by design and code, and rebuilt the codebase it runs on.";
+      });
+      const header = await page.locator(".site-header").boundingBox();
+      const title = await page.getByRole("heading", { level: 1 }).boundingBox();
+      const outcome = await page.locator(".cs-outcome").boundingBox();
+      expect(title!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
+      expect(outcome!.y + outcome!.height).toBeLessThanOrEqual(640);
+    });
+
     test("a focused Sources link scrolls clear of the fixed header", async ({
       page,
     }) => {

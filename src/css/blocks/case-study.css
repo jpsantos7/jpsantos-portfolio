@@ -24,7 +24,11 @@ resolves light and yellow is decoration/text on ink only.
 .cs-cover .cs-cover-text {
   align-self: end;
   inline-size: 100%;
-  padding-block: var(--space-l);
+
+  /* The fixed header covers the top of the Cover: keep its height clear above the text, so
+     longer text grows the Cover (and the Photo) instead of sliding under the header.
+     Undefined where the header stays in flow: the usual space-l then. */
+  padding-block: var(--header-clearance, var(--space-l)) var(--space-l);
   color-scheme: dark;
 }
 

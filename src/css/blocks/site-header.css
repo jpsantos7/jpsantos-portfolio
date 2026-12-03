@@ -23,16 +23,18 @@ PLACEHOLDER (owner's call): provisional height breakpoint. A short viewport (400
 a laptop is 320x256) cannot spare a sticky header, so it scrolls away there (WCAG 1.4.10,
 2.4.11). scroll-padding keeps anchor and focus targets clear of the sticky header. Its
 values (and the 40rem width split) are provisional estimates of the header height with the
-placeholder nav text, which wraps to three rows on a phone: retune them with the real copy.
+placeholder nav text (--header-clearance, also the room a Case study Cover keeps at its top), which wraps to three rows on a phone: retune them with the real copy.
 */
 @media (height >= 32rem) {
   :root {
-    scroll-padding-block-start: 7rem;
+    --header-clearance: 7rem;
+
+    scroll-padding-block-start: var(--header-clearance);
   }
 
   @media (width < 40rem) {
     :root {
-      scroll-padding-block-start: 18rem;
+      --header-clearance: 18rem;
     }
   }
 
