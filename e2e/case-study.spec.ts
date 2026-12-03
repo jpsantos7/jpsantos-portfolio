@@ -39,6 +39,8 @@ for (const route of pages) {
       [320, 640],
       [360, 640],
       [1280, 800],
+      [1280, 720],
+      [1920, 1080],
     ] as const) {
       test(`title and Outcome are on screen at load, ${width}x${height}`, async ({
         page,

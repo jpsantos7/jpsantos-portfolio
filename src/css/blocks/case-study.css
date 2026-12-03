@@ -159,8 +159,16 @@ resolves light and yellow is decoration/text on ink only.
   text-transform: none;
 }
 
-/* The Cover Photo takes the cell's height (at least 100svh) instead of a fixed one. */
+/* The Cover Photo takes the cell's height (at least 100svh) instead of a fixed one. The image
+   is taken out of flow and fills the Photo, so its own ratio never sets the Cover's height
+   (it would overshoot the screen on viewports wider than the image); only the text can grow it. */
 .cs-cover .photo[data-crop="cover"] {
+  position: relative;
   block-size: auto;
   min-block-size: 100svh;
+}
+
+.cs-cover .photo[data-crop="cover"] img {
+  position: absolute;
+  inset: 0;
 }
