@@ -31,7 +31,7 @@ cover:
     y: 50
   sourceUrl: "https://example.com/PLACEHOLDER-stand-in-cover-source"
   photographer: "PLACEHOLDER: photographer of the stand-in cover"
-order: 2
+order: 1
 draft: false
 ---
 

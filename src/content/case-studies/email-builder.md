@@ -28,7 +28,7 @@ sources:
     url: "https://example.com/PLACEHOLDER-stand-in-source-1"
   - label: "PLACEHOLDER: second source label"
     url: "https://example.com/PLACEHOLDER-stand-in-source-2"
-order: 3
+order: 4
 draft: false
 ---
 
