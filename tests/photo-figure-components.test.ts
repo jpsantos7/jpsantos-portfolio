@@ -26,7 +26,7 @@ describe("Photo", () => {
     expect(html).toContain(`data-crop="${crop}"`);
     expect(html).toMatch(/<img[^>]* alt(=""|\s|>)/);
     expect(html).toContain("--fx: 50%; --fy: 50%");
-    expect(html).toContain("fm=avif");
+    expect(html).toMatch(/[?&;]f=avif\b/);
     expect(html).toContain("sizes=");
   });
 
@@ -69,10 +69,10 @@ describe("Photo", () => {
 });
 
 // Owner decision 2026-11-19: every image is AVIF only. A fallback file in any other
-// format (the image URL carries it as fm=) or a <picture> would break that.
+// format (the image URL carries it as f=) or a <picture> would break that.
 describe("AVIF only", () => {
   const other =
-    /fm=(webp|jpe?g|png|gif)\b|<picture|<source|\.(webp|jpe?g|png)\s+\d+w/;
+    /[?&;]f=(webp|jpe?g|png|gif)\b|<picture|<source|\.(webp|jpe?g|png)\s+\d+w/;
 
   it("Photo and Figure reference only avif variants", async () => {
     const photo = await render(Photo, {
@@ -82,7 +82,7 @@ describe("AVIF only", () => {
     });
     const figure = await render(Figure, { src: wide, alt: "a" });
     for (const html of [photo, figure]) {
-      expect(html).toContain("fm=avif");
+      expect(html).toMatch(/[?&;]f=avif\b/);
       expect(html).not.toMatch(other);
     }
   });
