@@ -5,7 +5,7 @@ import { routes } from "./routes";
 // is only in dist when built with CSS_TEST_PAGE=1, so it is skipped otherwise.
 const built = routes();
 
-for (const route of ["/", "/dev/css-test/"]) {
+for (const route of ["/", "/work/", "/dev/css-test/"]) {
   test(`${route} has no horizontal scroll at 320px`, async ({ page }) => {
     test.skip(
       !built.includes(route),

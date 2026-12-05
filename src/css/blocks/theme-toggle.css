@@ -57,11 +57,11 @@ PLACEHOLDER (owner's call): provisional theme crossfade timing, taken from the 0
 decisions. The easing is the one ease-out curve of decision 008.
 */
 .theme-fade::view-transition-old(root) {
-  animation: theme-fade-out 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: theme-fade-out 0.2s var(--ease-out) both;
 }
 
 .theme-fade::view-transition-new(root) {
-  animation: theme-fade-in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: theme-fade-in 0.25s var(--ease-out) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

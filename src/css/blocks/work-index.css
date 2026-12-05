@@ -1,0 +1,123 @@
+/*
+Work index (src/pages/work/index.astro), after the 008 prototype: one big row per Case
+study, Photo and text side by side, alternating; stacked on narrow widths.
+
+The whole row is the link: the title's anchor stretches over it with ::after, so there is
+one link per row and the focus ring wraps the row. The number, Outcome and meta sit above
+the link so their text can be selected. Hover effects (full-colour reveal, a slow 1.03 zoom,
+the title underline fading in) apply only where hover is real. Under prefers-reduced-motion
+the colour reveal and the underline still switch, instantly; only the zoom and the fades are
+removed. A filtered image never animates position: scale only.
+
+Easing, durations and underline values are tokens in variables.css (provisional).
+*/
+.work-list {
+  display: grid;
+  gap: var(--space-xl);
+  margin-block-start: var(--space-l);
+}
+
+.work-row {
+  position: relative;
+  display: grid;
+  gap: var(--space-s) var(--space-l);
+  align-items: center;
+}
+
+.work-text {
+  min-inline-size: 0;
+}
+
+/* Above the stretched link, so the text can be selected; the rest of the row still clicks. */
+.work-number,
+.work-outcome,
+.work-meta {
+  position: relative;
+}
+
+@media (width >= 48rem) {
+  .work-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Alternate: even rows put the text first. */
+  .work-row:nth-child(even) .photo {
+    order: 2;
+  }
+}
+
+.work-number {
+  color: var(--color-muted);
+}
+
+.work-title {
+  margin-block: 0;
+  font-size: var(--size-step-3);
+  line-height: var(--leading-title);
+  overflow-wrap: anywhere;
+}
+
+.work-title a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
+  text-decoration-color: transparent;
+}
+
+/* The row's one link covers the whole row. */
+.work-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* The focus ring goes on the covering row, not the title text; the title also underlines. */
+.work-title a:focus-visible {
+  outline: none;
+  box-shadow: none;
+  text-decoration-color: currentcolor;
+}
+
+.work-title a:focus-visible::after {
+  inset: calc(-1 * var(--space-2xs));
+  outline: 3px solid var(--color-fg);
+  box-shadow: 0 0 0 6px var(--color-yellow);
+}
+
+.work-outcome {
+  margin-block: var(--space-xs) 0;
+  font-size: var(--size-step-1);
+}
+
+.work-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs) var(--space-s);
+  margin-block: var(--space-s) 0;
+  color: var(--color-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work-row:hover .photo img {
+    filter: none;
+  }
+
+  .work-row:hover .work-title a {
+    text-decoration-color: currentcolor;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .work-row .photo img {
+    transition: transform var(--duration-zoom) var(--ease-out);
+  }
+
+  .work-title a {
+    transition: text-decoration-color var(--duration-fade) var(--ease-out);
+  }
+
+  .work-row:hover .photo img {
+    transform: scale(1.03);
+  }
+}
