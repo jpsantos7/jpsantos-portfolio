@@ -1,4 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { routes } from "./routes";
+
+const caseStudies = routes().filter((r) => /^\/work\/[^/]+\/$/.test(r));
 
 // Safari's Tab key skips links unless a system setting is on (Option-Tab otherwise),
 // so Playwright's WebKit cannot walk links with Tab.
@@ -315,3 +318,34 @@ test("every page has no body margin: the header meets the viewport edge", async 
     expect(header!.y, route).toBe(0);
   }
 });
+
+// 060: --header-clearance is a tuned value, not a measurement. Where the header is sticky or
+// fixed, its real height must fit in it, or Cover text and scroll-padding slide under it.
+const widths = [320, 360, 390, 600, 640, 768, 1024, 1280, 1440, 2560];
+
+for (const route of [...caseStudies, "/404.html"]) {
+  for (const width of widths) {
+    test(`the header fits in --header-clearance, ${route} at ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(route);
+      await page.evaluate(() => document.fonts.ready);
+      const { height, clearance, position } = await page.evaluate(() => {
+        const header = document.querySelector(".site-header")!;
+        const probe = document.createElement("div");
+        probe.style.blockSize = "var(--header-clearance)";
+        document.body.append(probe);
+        const clearance = probe.getBoundingClientRect().height;
+        probe.remove();
+        return {
+          height: header.getBoundingClientRect().height,
+          clearance,
+          position: getComputedStyle(header).position,
+        };
+      });
+      expect(["sticky", "fixed"]).toContain(position);
+      expect(height).toBeLessThanOrEqual(clearance);
+    });
+  }
+}

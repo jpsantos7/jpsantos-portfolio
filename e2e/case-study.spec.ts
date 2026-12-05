@@ -36,6 +36,7 @@ for (const route of pages) {
     });
 
     for (const [width, height] of [
+      [320, 568],
       [320, 640],
       [360, 640],
       [1280, 800],
@@ -80,6 +81,14 @@ for (const route of pages) {
       const outcome = await page.locator(".cs-outcome").boundingBox();
       expect(title!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
       expect(outcome!.y + outcome!.height).toBeLessThanOrEqual(640);
+    });
+
+    // 060: 1280x720 at 200% zoom. The height is under the breakpoint, so the header is in flow.
+    test("the title starts above the fold at 640x360", async ({ page }) => {
+      await page.setViewportSize({ width: 640, height: 360 });
+      await page.goto(route);
+      const title = await page.getByRole("heading", { level: 1 }).boundingBox();
+      expect(title!.y).toBeLessThan(360);
     });
 
     test("a focused Sources link scrolls clear of the fixed header", async ({

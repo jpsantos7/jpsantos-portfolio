@@ -21,20 +21,26 @@ hairline once the page scrolls (decision 008). The easing and range belong to ti
 /*
 PLACEHOLDER (owner's call): provisional height breakpoint. A short viewport (400% zoom on
 a laptop is 320x256) cannot spare a sticky header, so it scrolls away there (WCAG 1.4.10,
-2.4.11). scroll-padding keeps anchor and focus targets clear of the sticky header. Its
-values (and the 40rem width split) are provisional estimates of the header height with the
-placeholder nav text (--header-clearance, also the room a Case study Cover keeps at its top), which wraps to three rows on a phone: retune them with the real copy.
+2.4.11). scroll-padding keeps anchor and focus targets clear of the sticky header.
+
+--header-clearance is the header's height plus a small margin, and also the room a Case
+study Cover keeps at its top. It is measured with the real nav labels (ticket 060): the
+header is one row from 321px up (73px at 321px, 87px at 1440px and wider), so 6rem covers
+it. At 320px the nav and toggle wrap under the mark (125px), so 8rem covers that. The wrap
+happens at 320/321px; 21rem (336px) puts the split a little above that, so it is not
+balanced on one pixel. The e2e guard in
+e2e/layout.spec.ts fails when a new label or toggle outgrows them.
 */
 @media (height >= 32rem) {
   :root {
-    --header-clearance: 7rem;
+    --header-clearance: 6rem;
 
     scroll-padding-block-start: var(--header-clearance);
   }
 
-  @media (width < 40rem) {
+  @media (width < 21rem) {
     :root {
-      --header-clearance: 18rem;
+      --header-clearance: 8rem;
     }
   }
 
