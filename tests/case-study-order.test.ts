@@ -23,8 +23,8 @@ const entries = readdirSync(dir)
   });
 
 describe("launch Case study order (decision 056)", () => {
-  it("lists BION, Santander engagement, Portal, Email builder", () => {
-    const ids = publishedCaseStudies(entries, { production: true }).map(
+  it("orders BION, Santander engagement, Portal, Email builder", () => {
+    const ids = publishedCaseStudies(entries, { production: false }).map(
       (e) => e.id,
     );
     expect(ids).toEqual([
@@ -32,6 +32,17 @@ describe("launch Case study order (decision 056)", () => {
       "account-opening",
       "portal-design-system",
       "email-builder",
+    ]);
+  });
+
+  it("keeps the parked Email builder out of production (ticket 065)", () => {
+    const ids = publishedCaseStudies(entries, { production: true }).map(
+      (e) => e.id,
+    );
+    expect(ids).toEqual([
+      "bion-access",
+      "account-opening",
+      "portal-design-system",
     ]);
   });
 
