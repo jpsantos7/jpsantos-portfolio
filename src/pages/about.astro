@@ -73,10 +73,7 @@ const credits = colophonCredits({
             PLACEHOLDER: bio, personal paragraph
           </p>
         </div>
-        <Figure
-          src={aboutPortrait.image}
-          alt="PLACEHOLDER: portrait alt text, owner-written"
-        />
+        <Figure src={aboutPortrait.image} alt={aboutPortrait.alt} />
       </div>
     </section>
 
@@ -114,7 +111,7 @@ const credits = colophonCredits({
             </p>
             {study && (
               <p>
-                <a href={`/work/${study.id}/`}>
+                <a href={`/work/${study.id}`}>
                   <!-- PLACEHOLDER: link text to the Case study that shows the capability -->
                   {`PLACEHOLDER: link to the Case study, ${c.name}`}
                 </a>

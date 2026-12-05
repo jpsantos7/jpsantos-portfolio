@@ -1,5 +1,26 @@
 ---
+// Home, in the decided order (013, 056): hero (name, title, intro, portrait), Positioning
+// line, a Project card per published Case study, About teaser, Contact prompt last. No call
+// to action at the top. Every word below is a PLACEHOLDER until the owner's copy (ticket 049).
+// JSON-LD (Person + WebSite) is emitted here only, through the layout's head slot.
+import { getCollection } from "astro:content";
+import HeroPortrait from "../components/HeroPortrait.astro";
+import Photo from "../components/Photo.astro";
 import Base from "../layouts/Base.astro";
+import { aboutLinks, aboutPortrait } from "../data/about";
+import { publishedCaseStudies } from "../utils/case-studies";
+import { homeJsonLd, serializeJsonLd } from "../utils/json-ld";
+import { projectCardFields } from "../utils/project-card";
+
+const cards = publishedCaseStudies(await getCollection("case-studies"), {
+  production: import.meta.env.PROD,
+}).map(projectCardFields);
+
+const hrefOf = (id: "github" | "linkedin") =>
+  aboutLinks.find((l) => l.id === id)!.href;
+const jsonLd = serializeJsonLd(
+  homeJsonLd({ github: hrefOf("github"), linkedin: hrefOf("linkedin") }),
+);
 ---
 
 <Base
@@ -7,8 +28,109 @@ import Base from "../layouts/Base.astro";
   description="PLACEHOLDER: home meta description"
   home
 >
-  <div class="wrapper region">
-    <h1>PLACEHOLDER: home page heading</h1>
-    <!-- PLACEHOLDER: home page intro, owner-written copy -->
+  <script slot="head" type="application/ld+json" set:html={jsonLd} />
+  <div class="home-hero" data-section="hero">
+    <div class="wrapper region home-hero-layout">
+      <div class="home-hero-text flow">
+        <h1 class="home-title">
+          <span>João Santos</span>
+          <span class="home-role">Design Engineer</span>
+        </h1>
+        <p class="home-intro">
+          <!-- PLACEHOLDER: Home intro; introduces "JP" once -->
+          PLACEHOLDER: Home intro, introduces JP once
+        </p>
+      </div>
+      <HeroPortrait src={aboutPortrait.image} alt={aboutPortrait.alt} />
+    </div>
+  </div>
+
+  <div class="wrapper home-sections">
+    <p class="home-positioning" data-section="positioning">
+      <!-- PLACEHOLDER: Positioning line (names accessibility and design systems, per 056) -->
+      PLACEHOLDER: Positioning line
+    </p>
+
+    <section
+      class="flow"
+      data-section="work"
+      aria-labelledby="home-work-heading"
+    >
+      <h2 id="home-work-heading">
+        <!-- PLACEHOLDER: selected work section heading -->
+        PLACEHOLDER: Work heading
+      </h2>
+      <!-- list-plain strips list semantics in Safari, so role="list" is not redundant there -->
+      <!-- [html-validate-disable-next no-redundant-role -- Safari drops list semantics under list-style: none] -->
+      {/* eslint-disable-next-line astro/jsx-a11y/no-redundant-roles */}
+      <ul class="project-list list-plain" role="list">
+        {cards.map((card) => (
+          <li class="project-card">
+            <Photo
+              src={card.cover.image}
+              crop="row"
+              focalPoint={card.cover.focalPoint}
+            />
+            <div class="project-text flow">
+              <p class="project-outcome">{card.outcome}</p>
+              <h3 class="project-title">
+                <a class="stretched-link" href={`/work/${card.id}`}>
+                  {card.title}
+                </a>
+              </h3>
+              <p class="project-meta label">
+                <span>{card.meta}</span>
+                <span>
+                  <span class="visually-hidden">, </span>
+                  {card.period}
+                </span>
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section
+      class="flow"
+      data-section="about"
+      aria-labelledby="home-about-heading"
+    >
+      <h2 id="home-about-heading">
+        <!-- PLACEHOLDER: About teaser heading -->
+        PLACEHOLDER: About teaser heading
+      </h2>
+      <p>
+        <!-- PLACEHOLDER: About teaser, a few sentences -->
+        PLACEHOLDER: About teaser
+      </p>
+      <p>
+        <a href="/about">
+          <!-- PLACEHOLDER: link text to About -->
+          PLACEHOLDER: link to About
+        </a>
+      </p>
+    </section>
+
+    <section
+      class="flow"
+      data-section="contact"
+      aria-labelledby="home-contact-heading"
+    >
+      <h2 id="home-contact-heading">
+        <!-- PLACEHOLDER: Contact prompt heading -->
+        PLACEHOLDER: Contact prompt heading
+      </h2>
+      <p>
+        <!-- PLACEHOLDER: Contact prompt -->
+        PLACEHOLDER: Contact prompt
+      </p>
+      <p>
+        <a href="/contact">
+          <!-- PLACEHOLDER: link text to Contact (the page arrives with ticket 041) -->
+          PLACEHOLDER: link to Contact
+        </a>
+      </p>
+    </section>
   </div>
 </Base>

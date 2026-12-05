@@ -3,7 +3,7 @@
 
 /**
  * Landscape Figures run full-width, up to the wrapper's 80rem (1280px): keep in step with
- * the `80rem` clamp in src/css/compositions/wrapper.css.
+ * `--wrapper-max` in src/css/global/variables.css.
  */
 export const FIGURE_LANDSCAPE_DISPLAY = 1280;
 /**

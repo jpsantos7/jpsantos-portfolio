@@ -1,0 +1,25 @@
+/*
+STRETCHED LINK UTILITY
+Put it on the one link of a card or row: its ::after covers the nearest positioned ancestor
+(give that ancestor position: relative), so the whole card is the link and there is still
+one link to tab to. Text that must stay selectable sits above it with position: relative.
+
+The focus ring goes on the covering box, not on the link text, using the global ring widths
+(--focus-outline-width, --focus-halo-width in variables.css).
+*/
+.stretched-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.stretched-link:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.stretched-link:focus-visible::after {
+  inset: calc(-1 * var(--space-2xs));
+  outline: var(--focus-outline-width) solid var(--color-fg);
+  box-shadow: 0 0 0 var(--focus-halo-width) var(--color-yellow);
+}

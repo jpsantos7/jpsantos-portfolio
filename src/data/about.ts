@@ -12,8 +12,14 @@ export const aboutBand = {
   photographer: "PLACEHOLDER: photographer of the stand-in About band",
 };
 
-/** The owner's own photo (not stock, so no credit). A stand-in until ticket 045. */
-export const aboutPortrait = { image: portrait };
+/**
+ * The owner's own photo (not stock, so no credit). A stand-in until ticket 045. About and
+ * Home both show it, so the alt text lives here once.
+ */
+export const aboutPortrait = {
+  image: portrait,
+  alt: "PLACEHOLDER: portrait alt text, owner-written",
+};
 
 /**
  X

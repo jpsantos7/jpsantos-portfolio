@@ -1,0 +1,164 @@
+/*
+Home (src/pages/index.astro): hero, Positioning line, Project cards, About teaser, Contact
+prompt. Sizes and spaces are design tokens.
+
+The hero's portrait is the same image as About's (HeroPortrait.astro, not a Figure). From 48rem it takes the inline-end column
+and runs off the viewport edge, past the wrapper; below that it sits under the headline,
+cropped to 4:3 (it is cropped on purpose, unlike a Figure:
+the hero frame is a design decision; HeroPortrait.astro). The bleed is measured against the hero's own width
+(container query units), so a scrollbar never causes sideways scroll.
+
+The Project card links like a Work row: the title's anchor is a .stretched-link, one link per
+card, the focus ring wraps the card.
+
+CUSTOM PROPERTIES
+--home-portrait-ratio (PROVISIONAL, owner to confirm): the portrait's frame, 4 / 3 on narrow
+  widths and 4 / 5 (the stand-in's own shape) from 48rem.
+--home-portrait-position (PROVISIONAL): which part of the photo the narrow 4:3 crop keeps.
+--home-bleed: the distance from the wrapper's content edge to the viewport edge.
+*/
+.home-hero {
+  container-type: inline-size;
+  overflow: clip;
+}
+
+.home-hero-layout {
+  display: grid;
+  gap: var(--space-l);
+  align-items: center;
+
+  --home-portrait-ratio: 4 / 3;
+  --home-portrait-position: 50% 20%;
+}
+
+.home-hero-text {
+  min-inline-size: 0;
+}
+
+.home-title {
+  margin-block: 0;
+  font-size: var(--size-step-6);
+  line-height: var(--leading-title);
+}
+
+.home-title span {
+  display: block;
+}
+
+.home-role {
+  color: var(--color-muted);
+}
+
+.home-intro {
+  font-size: var(--size-step-1);
+  max-inline-size: var(--measure-outcome);
+}
+
+.home-portrait img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: var(--home-portrait-ratio);
+  object-fit: cover;
+  object-position: var(--home-portrait-position);
+}
+
+@media (width >= 48rem) {
+  .home-hero-layout {
+    --home-portrait-ratio: 4 / 5;
+    --home-bleed: calc(
+      (100cqi - min(100cqi, var(--wrapper-max))) / 2 + var(--gutter)
+    );
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* One step down in the two-column hero: step-6 does not fit "Engineer" in a half column
+     around 768px, and words never break mid-word. */
+  .home-title {
+    font-size: var(--size-step-5);
+  }
+
+  .home-portrait {
+    margin-inline-end: calc(-1 * var(--home-bleed));
+  }
+}
+
+.home-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  padding-block-end: var(--space-section);
+}
+
+.home-positioning {
+  margin-block: 0;
+  font-family: var(--font-heading);
+  font-size: var(--size-step-3);
+  line-height: var(--leading-title);
+  max-inline-size: var(--measure-title);
+  overflow-wrap: anywhere;
+}
+
+.project-list {
+  display: grid;
+  gap: var(--space-xl) var(--space-l);
+  margin-block-start: var(--space-l);
+}
+
+@media (width >= 48rem) {
+  .project-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.project-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-s);
+}
+
+.project-text {
+  min-inline-size: 0;
+}
+
+/* Above the stretched link, so the text can be selected; the rest of the card still clicks. */
+.project-outcome,
+.project-meta {
+  position: relative;
+}
+
+.project-outcome {
+  margin-block: 0;
+  font-size: var(--size-step-1);
+  line-height: var(--leading-outcome);
+}
+
+.project-title {
+  margin-block: var(--space-xs) 0;
+  font-size: var(--size-step-1);
+  line-height: var(--leading-title);
+  overflow-wrap: anywhere;
+}
+
+.project-title a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
+}
+
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs) var(--space-s);
+  margin-block: var(--space-s) 0;
+  color: var(--color-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover .photo img {
+    filter: none;
+  }
+}

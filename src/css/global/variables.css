@@ -4,6 +4,14 @@
 
   /* Prose column for portrait and square Figures (owner decision); the Case study page reuses it. */
   --figure-column: 40rem;
+
+  /* Focus ring (global-styles.css, and the stretched-link utility): outline width and the
+     yellow halo around it. */
+  --focus-outline-width: 3px;
+  --focus-halo-width: 6px;
+
+  /* The wrapper's widest content box (wrapper.css); Home's hero bleed measures from it. */
+  --wrapper-max: 80rem;
   --leading-standard: 1.5;
   --leading-tight: 1.1;
 

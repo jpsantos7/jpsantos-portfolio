@@ -1,0 +1,38 @@
+---
+// HeroPortrait: the owner's portrait in the Home hero. Unlike a Figure it is cropped on
+// purpose (4:3 below 48rem, the photo's own shape from 48rem; see home.css) and it bleeds
+// off the inline-end edge, so it has its own `sizes`. It is the first image above the fold,
+// so it loads eagerly with high fetch priority. Alt text is required: it is not decorative.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata;
+  /** Full alt text, owner-written. An empty alt fails the build. */
+  alt: string;
+}
+
+const { src, alt } = Astro.props;
+
+if (typeof alt !== "string" || alt.trim() === "") {
+  throw new Error(`HeroPortrait ${src.src}: alt text is required.`);
+}
+
+// From 48rem the image fills the second grid column and the bleed: about half the viewport.
+// Below that it is the full width.
+const widths = [480, 640, 960, 1280];
+const sizes = "(min-width: 48rem) 50vw, 100vw";
+---
+
+<div class="home-portrait">
+  <Image
+    src={src}
+    alt={alt}
+    format="avif"
+    widths={widths}
+    sizes={sizes}
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
+</div>

@@ -87,7 +87,7 @@ test("How I work has six capability sections in order; five link to a Case study
     }
     await expect(links).toHaveCount(1);
     const href = (await links.getAttribute("href")) ?? "";
-    const slug = /^\/work\/([^/]+)\/$/.exec(href)?.[1];
+    const slug = /^\/work\/([^/]+)$/.exec(href)?.[1];
     expect(
       studies.map((s) => s.slug),
       href,

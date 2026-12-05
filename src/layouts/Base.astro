@@ -60,6 +60,8 @@ const canonical = noindex ? undefined : canonicalUrl(Astro.url.pathname);
     {canonical && <meta property="og:url" content={canonical} />}
     <!-- og:image and og:image:alt arrive with the OG card build (ticket 044). -->
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- Page-specific head content (only Home passes JSON-LD here). -->
+    <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main">

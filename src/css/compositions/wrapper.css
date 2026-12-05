@@ -3,11 +3,15 @@ WRAPPER COMPOSITION
 A common wrapper/container
 
 CUSTOM PROPERTIES AND CONFIGURATION
---wrapper-max-width (100vi): the preferred width, clamped between 16rem and 80rem.
+--wrapper-max-width (100vi): the preferred width, clamped between 16rem and --wrapper-max (variables.css, 80rem).
 */
 .wrapper {
   margin-inline: auto;
-  max-inline-size: clamp(16rem, var(--wrapper-max-width, 100vi), 80rem);
+  max-inline-size: clamp(
+    16rem,
+    var(--wrapper-max-width, 100vi),
+    var(--wrapper-max)
+  );
   padding-inline: var(--gutter);
   position: relative;
 }

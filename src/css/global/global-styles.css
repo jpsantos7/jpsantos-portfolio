@@ -9,7 +9,7 @@
 :root {
   color-scheme: light dark;
 
-  /* Focus scrolling stops at the element's edge; this keeps the 6px focus halo in view
+  /* Focus scrolling stops at the element's edge; this keeps the focus halo in view
      (WCAG 2.4.7). The header's scroll-padding-block-start is in site-header.css. */
   scroll-padding-block-end: var(--space-xs);
 }
@@ -35,13 +35,14 @@ body {
 }
 
 /*
-  Focus ring: a 3px outline in the text colour plus a 6px yellow halo.
+  Focus ring: an outline (--focus-outline-width) in the text colour plus a yellow halo
+  (--focus-halo-width).
   Yellow is decoration here, never text. Forced colours drop the halo and
   keep the outline.
 */
 :focus-visible {
-  outline: 3px solid var(--color-fg);
-  box-shadow: 0 0 0 6px var(--color-yellow);
+  outline: var(--focus-outline-width) solid var(--color-fg);
+  box-shadow: 0 0 0 var(--focus-halo-width) var(--color-yellow);
 }
 
 /* Headings: Bricolage 800, tighter tracking as the type gets bigger. */

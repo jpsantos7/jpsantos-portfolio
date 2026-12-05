@@ -5,10 +5,11 @@ import { getCollection } from "astro:content";
 import Photo from "../../components/Photo.astro";
 import Base from "../../layouts/Base.astro";
 import { publishedCaseStudies } from "../../utils/case-studies";
+import { projectCardFields } from "../../utils/project-card";
 
-const entries = publishedCaseStudies(await getCollection("case-studies"), {
+const cards = publishedCaseStudies(await getCollection("case-studies"), {
   production: import.meta.env.PROD,
-});
+}).map(projectCardFields);
 ---
 
 <Base
@@ -26,12 +27,12 @@ const entries = publishedCaseStudies(await getCollection("case-studies"), {
     <!-- [html-validate-disable-next no-redundant-role -- Safari drops list semantics under list-style: none] -->
     {/* eslint-disable-next-line astro/jsx-a11y/no-redundant-roles */}
     <ol class="work-list list-plain" role="list">
-      {entries.map((entry, i) => (
+      {cards.map((card, i) => (
         <li class="work-row">
           <Photo
-            src={entry.data.cover.image}
+            src={card.cover.image}
             crop="row"
-            focalPoint={entry.data.cover.focalPoint}
+            focalPoint={card.cover.focalPoint}
             eager={i === 0}
           />
           <div class="work-text flow">
@@ -39,14 +40,16 @@ const entries = publishedCaseStudies(await getCollection("case-studies"), {
               {String(i + 1).padStart(2, "0")}
             </span>
             <h2 class="work-title">
-              <a href={`/work/${entry.id}`}>{entry.data.title}</a>
+              <a class="stretched-link" href={`/work/${card.id}`}>
+                {card.title}
+              </a>
             </h2>
-            <p class="work-outcome">{entry.data.outcome}</p>
+            <p class="work-outcome">{card.outcome}</p>
             <p class="work-meta label">
-              <span>{entry.data.client ?? entry.data.industry}</span>
+              <span>{card.meta}</span>
               <span>
                 <span class="visually-hidden">, </span>
-                {entry.data.period}
+                {card.period}
               </span>
             </p>
           </div>
