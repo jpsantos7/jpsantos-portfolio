@@ -1,0 +1,57 @@
+---
+// /work: one big row per published Case study, in `order`. Drafts are dropped in production
+// (the same filter the Case study pages use). The count is whatever the collection holds.
+import { getCollection } from "astro:content";
+import Photo from "../../components/Photo.astro";
+import Base from "../../layouts/Base.astro";
+import { publishedCaseStudies } from "../../utils/case-studies";
+
+const entries = publishedCaseStudies(await getCollection("case-studies"), {
+  production: import.meta.env.PROD,
+});
+---
+
+<Base
+  title="PLACEHOLDER: Work page title"
+  description="PLACEHOLDER: Work page meta description"
+>
+  <div class="wrapper region">
+    <h1>
+      <!-- PLACEHOLDER: Work page heading -->
+      PLACEHOLDER: Work page heading
+    </h1>
+    <!-- PLACEHOLDER: Work page intro, owner-written copy -->
+
+    <!-- list-plain strips list semantics in Safari, so role="list" is not redundant there -->
+    <!-- [html-validate-disable-next no-redundant-role -- Safari drops list semantics under list-style: none] -->
+    {/* eslint-disable-next-line astro/jsx-a11y/no-redundant-roles */}
+    <ol class="work-list list-plain" role="list">
+      {entries.map((entry, i) => (
+        <li class="work-row">
+          <Photo
+            src={entry.data.cover.image}
+            crop="row"
+            focalPoint={entry.data.cover.focalPoint}
+            eager={i === 0}
+          />
+          <div class="work-text flow">
+            <span class="work-number label" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <h2 class="work-title">
+              <a href={`/work/${entry.id}`}>{entry.data.title}</a>
+            </h2>
+            <p class="work-outcome">{entry.data.outcome}</p>
+            <p class="work-meta label">
+              <span>{entry.data.client ?? entry.data.industry}</span>
+              <span>
+                <span class="visually-hidden">, </span>
+                {entry.data.period}
+              </span>
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Base>

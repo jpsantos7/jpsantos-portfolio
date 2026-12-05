@@ -6,4 +6,12 @@
   --figure-column: 40rem;
   --leading-standard: 1.5;
   --leading-tight: 1.1;
+
+  /* Motion and link values the owner has not set numbers for (decision 008 names the curve
+     only): provisional, to be confirmed. One ease-out curve for every transition. */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-zoom: 0.8s;
+  --duration-fade: 0.3s;
+  --underline-thickness: 0.08em;
+  --underline-offset: 0.12em;
 }
