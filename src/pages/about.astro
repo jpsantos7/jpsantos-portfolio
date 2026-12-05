@@ -1,0 +1,172 @@
+---
+// /about: a full-width Photo band with the title on ink bars, then the bio with the portrait,
+// Experience, "How I work" (six capability sections, each linking to its Case study), links,
+// and the Colophon last (the footer links to #colophon). Every word is a PLACEHOLDER until
+// the owner's copy (ticket 049); the structure is decided in 013 and 056. No skills list.
+import { getCollection } from "astro:content";
+import Figure from "../components/Figure.astro";
+import Photo from "../components/Photo.astro";
+import Base from "../layouts/Base.astro";
+import {
+  aboutBand,
+  aboutLinks,
+  aboutPortrait,
+  capabilities,
+} from "../data/about";
+import { publishedCaseStudies } from "../utils/case-studies";
+import { capabilityStudy } from "../utils/capability-study";
+import { colophonCredits } from "../utils/colophon";
+
+const production = import.meta.env.PROD;
+const allStudies = await getCollection("case-studies");
+const published = publishedCaseStudies(allStudies, { production });
+
+const credits = colophonCredits({
+  band: aboutBand,
+  bandLabel: "PLACEHOLDER: what the About band Photo shows",
+  caseStudies: allStudies,
+  production,
+});
+---
+
+<Base
+  title="PLACEHOLDER: About page title"
+  description="PLACEHOLDER: About meta description"
+>
+  <header class="about-band">
+    <Photo
+      src={aboutBand.image}
+      crop="band"
+      focalPoint={aboutBand.focalPoint}
+      eager
+    />
+    <div class="wrapper about-band-text">
+      <h1 class="about-title">
+        <span>
+          <!-- PLACEHOLDER: About page heading -->
+          PLACEHOLDER: About heading
+        </span>
+      </h1>
+      <p class="about-lead">
+        <span>
+          <!-- PLACEHOLDER: About intro line on the band -->
+          PLACEHOLDER: About intro line
+        </span>
+      </p>
+    </div>
+  </header>
+
+  <div class="wrapper region about-sections">
+    <section class="about-bio" aria-labelledby="about-bio-heading">
+      <h2 id="about-bio-heading">
+        <!-- PLACEHOLDER: Bio section heading -->
+        PLACEHOLDER: Bio heading
+      </h2>
+      <div class="about-bio-layout">
+        <div class="flow">
+          <p>
+            <!-- PLACEHOLDER: bio, professional story first (industrial design to design engineering) -->
+            PLACEHOLDER: bio, professional story
+          </p>
+          <p>
+            <!-- PLACEHOLDER: bio, one short personal paragraph -->
+            PLACEHOLDER: bio, personal paragraph
+          </p>
+        </div>
+        <Figure
+          src={aboutPortrait.image}
+          alt="PLACEHOLDER: portrait alt text, owner-written"
+        />
+      </div>
+    </section>
+
+    <section class="flow" aria-labelledby="about-experience-heading">
+      <h2 id="about-experience-heading">
+        <!-- PLACEHOLDER: Experience section heading -->
+        PLACEHOLDER: Experience heading
+      </h2>
+      <p>
+        <!-- PLACEHOLDER: Premium Minds in detail -->
+        PLACEHOLDER: experience, Premium Minds
+      </p>
+      <p>
+        <!-- PLACEHOLDER: earlier roles in one line, education in one line -->
+        PLACEHOLDER: experience, earlier roles and education
+      </p>
+    </section>
+
+    <section class="flow" aria-labelledby="about-work-heading">
+      <h2 id="about-work-heading">
+        <!-- PLACEHOLDER: How I work section heading -->
+        PLACEHOLDER: How I work heading
+      </h2>
+      {capabilities.map((c) => {
+        const study = capabilityStudy(c, published);
+        return (
+          <section class="about-capability flow" data-capability={c.id}>
+            <h3>
+              <!-- PLACEHOLDER: capability heading -->
+              {`PLACEHOLDER: capability heading, ${c.name}`}
+            </h3>
+            <p>
+              <!-- PLACEHOLDER: one paragraph on the capability -->
+              {`PLACEHOLDER: paragraph, ${c.name}`}
+            </p>
+            {study && (
+              <p>
+                <a href={`/work/${study.id}/`}>
+                  <!-- PLACEHOLDER: link text to the Case study that shows the capability -->
+                  {`PLACEHOLDER: link to the Case study, ${c.name}`}
+                </a>
+              </p>
+            )}
+          </section>
+        );
+      })}
+    </section>
+
+    <section class="flow" aria-labelledby="about-links-heading">
+      <h2 id="about-links-heading">
+        <!-- PLACEHOLDER: links section heading -->
+        PLACEHOLDER: Links heading
+      </h2>
+      <ul class="list-plain cluster" data-links>
+        {aboutLinks.map((l) => (
+          <li>
+            <a href={l.href} data-link={l.id}>
+              <!-- PLACEHOLDER: link text -->
+              {`PLACEHOLDER: ${l.name} link text`}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section
+      id="colophon"
+      class="flow about-colophon"
+      aria-labelledby="about-colophon-heading"
+    >
+      <h2 id="about-colophon-heading">
+        <!-- PLACEHOLDER: Colophon section heading -->
+        PLACEHOLDER: Colophon heading
+      </h2>
+      <p>
+        <!-- PLACEHOLDER: Colophon intro (how the Site is built, fonts, hosting) -->
+        PLACEHOLDER: Colophon intro
+      </p>
+      <h3 class="label">
+        <!-- PLACEHOLDER: Photo credits subheading -->
+        PLACEHOLDER: Photo credits heading
+      </h3>
+      <ul class="list-plain flow" data-credits>
+        {credits.map((c) => (
+          <li>
+            <span>{c.for}</span>
+            <a href={c.sourceUrl}>{c.photographer}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Base>

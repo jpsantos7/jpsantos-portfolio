@@ -1,0 +1,111 @@
+/*
+About page (src/pages/about.astro): a full-width Photo band with the title on ink bars, then
+the sections. Sizes and spaces are design tokens; the bio row borrows two existing ones (see
+.about-bio-layout) and the band keeps the 21:9 ratio as its minimum height.
+
+The band text sits on ink, so it takes the dark colour scheme (as the Case study Cover and
+the footer do): fg resolves light and yellow is text on ink only.
+*/
+
+/* Photo and the text share one grid cell. The cell is at least the band's 21:9 and grows
+   with the text, so the ink bars never run past the Photo (400% zoom). The image is taken out
+   of flow, so its own ratio never sets the height. */
+.about-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.about-band > * {
+  grid-area: 1 / 1;
+}
+
+/* The Photo fills the cell (text height included) instead of holding 21:9, so the ink bars
+   never run past it at narrow widths or 400% zoom. 21:9 is kept as the minimum height. */
+.about-band .photo {
+  position: relative;
+  aspect-ratio: auto;
+  min-block-size: calc(100vi * 9 / 21);
+}
+
+.about-band .photo img {
+  position: absolute;
+  inset: 0;
+}
+
+.about-band .about-band-text {
+  align-self: end;
+  inline-size: 100%;
+  padding-block: var(--space-l);
+  color-scheme: dark;
+}
+
+/* Ink bars behind each line of text. */
+.about-title span,
+.about-lead span {
+  background: var(--color-ink);
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari needs the prefix to clone the bars per line */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: var(--space-3xs);
+}
+
+.about-title {
+  margin-block: 0;
+  font-size: var(--size-step-4);
+  color: var(--color-fg);
+  overflow-wrap: anywhere;
+  max-inline-size: var(--measure-title);
+  line-height: var(--leading-title);
+}
+
+.about-lead {
+  margin-block: var(--space-s) 0;
+  font-family: var(--font-heading);
+  font-weight: var(--weight-body);
+  font-size: var(--size-step-2);
+  letter-spacing: var(--tracking-lead);
+  color: var(--color-yellow);
+  overflow-wrap: anywhere;
+  max-inline-size: var(--measure-outcome);
+  line-height: var(--leading-outcome);
+}
+
+/* Sections: one rhythm between them; the capabilities nest inside How I work. */
+.about-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+/* Bio text first, then the portrait (reading order); the portrait takes the inline end
+   beside the text and wraps below it when there is no room. */
+.about-bio-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: var(--space-l);
+}
+
+.about-bio-layout > :first-child {
+  flex: 1 1 var(--figure-column);
+  min-inline-size: 0;
+}
+
+.about-bio-layout > .figure {
+  flex: 0 1 var(--measure-outcome);
+}
+
+.about-capability {
+  border-block-start: 1px solid var(--color-line);
+  padding-block-start: var(--space-s);
+}
+
+.about-colophon ul > li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-s);
+}
+
+.about-colophon a {
+  overflow-wrap: anywhere;
+}
