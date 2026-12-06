@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import { previewPort, previewUrl } from "./scripts/preview-port.mjs";
 
 export default defineConfig({
   testDir: "e2e",
@@ -8,12 +9,12 @@ export default defineConfig({
   reporter: process.env["CI"]
     ? [["github"], ["html", { open: "never" }]]
     : "list",
-  use: { baseURL: "http://localhost:4321" },
+  use: { baseURL: previewUrl() },
   webServer: {
-    command: "npm run preview",
+    command: `npm run preview -- --port ${previewPort()}`,
     // Astro starts preview in the background when it detects an AI agent.
     env: { ASTRO_PREVIEW_BACKGROUND: "0" },
-    url: "http://localhost:4321",
+    url: previewUrl(),
     reuseExistingServer: !process.env["CI"],
   },
   projects: [

@@ -18,7 +18,7 @@ Roles are tool-agnostic tiers; the agent files under `.claude/agents/` implement
 The lead stays on Strong at medium effort unless the owner asks otherwise.
 
 ## Brief
-Give each agent: goal, acceptance criteria, exact paths and branch, out-of-scope items, notes already read, and the commit trailers for agents that commit (`researcher`, `vault-writer`). Other agents leave repo changes uncommitted; the lead commits after the [commit gate](build-a-backlog-ticket.md#commit-gate). Agents return their Report format only. The lead reads the diff before accepting: "looks good" requires having looked.
+Give each agent: goal, acceptance criteria, exact paths and branch, out-of-scope items, notes already read, and the commit trailers for agents that commit (`researcher`, `vault-writer`). Other agents leave repo changes uncommitted; the lead commits after the [commit gate](build-a-backlog-ticket.md#commit-gate). Parallel implementers also get a distinct `PREVIEW_PORT` ([Pipeline](build-a-backlog-ticket.md#pipeline) step 3). Agents return their Report format only. The lead reads the diff before accepting: "looks good" requires having looked.
 
 ## Checkpoints
 - The [commit gate](build-a-backlog-ticket.md#commit-gate) before every repo commit, harness changes (`AGENTS.md`, `docs/`, agents, skills) included.

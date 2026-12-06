@@ -13,6 +13,8 @@
 // CommonJS config (LHCI loads it with require); require() of ESM works on Node 22.12+.
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { routes } = require("./scripts/routes.mjs");
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const { previewPort, previewUrl } = require("./scripts/preview-port.mjs");
 
 // Median run decides each budget; the default (optimistic) only fails when
 // every run breaks it.
@@ -21,9 +23,9 @@ const median = { aggregationMethod: "median-run" };
 module.exports = {
   ci: {
     collect: {
-      startServerCommand: "ASTRO_PREVIEW_BACKGROUND=0 npm run preview",
+      startServerCommand: `ASTRO_PREVIEW_BACKGROUND=0 npm run preview -- --port ${previewPort()}`,
       startServerReadyPattern: "localhost",
-      url: routes().map((route) => `http://localhost:4321${route}`),
+      url: routes().map((route) => `${previewUrl()}${route}`),
       numberOfRuns: 3,
       settings: { chromeFlags: process.env.CI ? "--no-sandbox" : "" },
     },
