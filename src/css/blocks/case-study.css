@@ -20,8 +20,12 @@ resolves light and yellow is decoration/text on ink only.
 }
 
 /* The text sits at the bottom of the Cover. On Case study pages the header overlays the top
-   of the Cover (site-header.css), so the Cover fills exactly the first screen. */
+   of the Cover (site-header.css), so the Cover is at least the first screen, and exactly
+   it while the text fits. */
 .cs-cover .cs-cover-text {
+  /* Its own stacking: the text stays above the out-of-flow image without relying on
+     .wrapper being positioned. */
+  position: relative;
   align-self: end;
   inline-size: 100%;
 

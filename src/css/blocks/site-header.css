@@ -53,8 +53,9 @@ e2e/layout.spec.ts fails when a new label or toggle outgrows them.
   /*
   Case study pages: the header leaves the flow and overlays the top of the full-screen Cover
   (src/css/blocks/case-study.css), staying at the top on scroll as before. Same background
-  and hairline; only the position changes (the scroll animation is switched off there, below). Fixed has the same effect on
-  focus as sticky for WCAG 2.4.11: the scroll-padding above keeps focus targets clear of it.
+  and hairline; only the position changes (the scroll animation is switched off there,
+  below). Fixed has the same effect on focus as sticky for WCAG 2.4.11: the scroll-padding
+  above keeps focus targets clear of it.
   Below the height breakpoint the header stays in flow, so the Cover starts under it there.
   */
   body:has(.cs-cover) .site-header {

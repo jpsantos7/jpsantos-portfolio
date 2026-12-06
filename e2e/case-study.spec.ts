@@ -52,10 +52,12 @@ for (const route of pages) {
           ratio: 1,
         });
         await expect(page.locator(".cs-outcome")).toBeInViewport({ ratio: 1 });
-        // The header overlays the Cover: it starts at the top of the page and fills the screen.
+        // The header overlays the Cover: it starts at the top of the page, and the Cover is
+        // at least the screen tall. Where the text fits (wide sizes) it is exactly the screen.
         const box = await page.locator(".cs-cover").boundingBox();
         expect(box!.y).toBeCloseTo(0, 0);
-        expect(box!.height).toBeGreaterThanOrEqual(height);
+        if (width >= 1280) expect(box!.height).toBeCloseTo(height, 0);
+        else expect(box!.height).toBeGreaterThanOrEqual(height);
         // The header must not cover the title.
         const header = await page.locator(".site-header").boundingBox();
         const title = await page
@@ -65,11 +67,28 @@ for (const route of pages) {
       });
     }
 
+    test("the Cover text stays above the Cover image without .wrapper's positioning", async ({
+      page,
+    }) => {
+      await page.goto(route);
+      // .wrapper is positioned today, which incidentally lifts the text over the
+      // out-of-flow image. Take that away: the text must stay on top on its own.
+      await page.addStyleTag({ content: ".wrapper { position: static; }" });
+      // The title is what a click at its centre reaches, not the image behind it.
+      const box = await page.getByRole("heading", { level: 1 }).boundingBox();
+      const topIsTitle = await page.evaluate(
+        ([x, y]: [number, number]) =>
+          !!document.elementFromPoint(x, y)?.closest(".cs-title"),
+        [box!.x + box!.width / 2, box!.y + box!.height / 2] as [number, number],
+      );
+      expect(topIsTitle).toBe(true);
+    });
+
     test("the header never covers a long title, 320x640", async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 640 });
       await page.goto(route);
       // Real copy is longer than any placeholder: grow the text, then check nothing slides
-      // under the fixed header and the Cover still fills the first screen.
+      // under the fixed header and the text, however long, ends inside the first screen.
       await page.evaluate(() => {
         document.querySelector(".cs-title span")!.textContent =
           "BION: one system for design and code";
