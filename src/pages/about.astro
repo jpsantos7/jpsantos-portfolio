@@ -6,6 +6,7 @@
 import { getCollection } from "astro:content";
 import Figure from "../components/Figure.astro";
 import Photo from "../components/Photo.astro";
+import { pageNames } from "../data/page-names";
 import Base from "../layouts/Base.astro";
 import {
   aboutBand,
@@ -29,10 +30,7 @@ const credits = colophonCredits({
 });
 ---
 
-<Base
-  title="PLACEHOLDER: About page title"
-  description="PLACEHOLDER: About meta description"
->
+<Base title={pageNames.about} description="PLACEHOLDER: About meta description">
   <header class="about-band">
     <Photo
       src={aboutBand.image}

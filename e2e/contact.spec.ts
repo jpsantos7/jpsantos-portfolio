@@ -154,7 +154,7 @@ for (const js of [true, false]) {
         page.locator('button[type="submit"]').click(),
       ]);
       expect(post.status()).toBe(303);
-      await page.waitForURL("**/contact/sent/");
+      await page.waitForURL("**/contact/sent");
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
         "content",
         "noindex",
@@ -178,7 +178,7 @@ for (const js of [true, false]) {
         message: marker,
       });
       await page.locator('button[type="submit"]').click();
-      await page.waitForURL("**/contact/sent/");
+      await page.waitForURL("**/contact/sent");
       const [mail] = await sentWith(marker);
       expect(mail?.subject).toContain("possible spam");
     });
@@ -198,7 +198,7 @@ for (const js of [true, false]) {
       });
       await page.waitForTimeout(MIN_FILL_MS + 200);
       await page.locator('button[type="submit"]').click();
-      await page.waitForURL("**/contact/sent/");
+      await page.waitForURL("**/contact/sent");
       expect((await sentWith(marker))[0]?.subject).toContain("possible spam");
     });
 
@@ -216,7 +216,7 @@ for (const js of [true, false]) {
         .locator('[name="homepage"]')
         .evaluate((el: HTMLInputElement) => (el.value = "http://spam.test"));
       await page.locator('button[type="submit"]').click();
-      await page.waitForURL("**/contact/sent/");
+      await page.waitForURL("**/contact/sent");
       expect(await sentWith(marker)).toHaveLength(0);
     });
 
@@ -313,7 +313,7 @@ test.describe("Contact form pages", () => {
     expect(await sentWith(marker)).toHaveLength(0);
     // A GET of the page by its exact path is untouched, and a GET of another page too.
     expect((await request.get("/contact")).status()).toBe(200);
-    expect((await request.get("/about/")).status()).toBe(200);
+    expect((await request.get("/about")).status()).toBe(200);
   });
 
   test("the summary links have different texts (WCAG 2.4.4)", async ({

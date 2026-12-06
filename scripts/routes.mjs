@@ -13,7 +13,10 @@ function htmlFiles(dir) {
 }
 
 /**
- * Every built page as a URL path, read from the build output so no route is missed.
+ * Every built page as a slashless URL path, read from the build output so no route is
+ * missed. The Site builds flat files (`build.format: "file"`: `about.html`, not
+ * `about/index.html`), so Netlify serves `/about` straight from `about.html`. A page built
+ * as a directory index would cost a redirect hop, so it is refused here.
  * @param {string} [dist]
  * @returns {string[]}
  */
@@ -24,7 +27,17 @@ export function routes(dist = join(process.cwd(), "dist")) {
     const rel = relative(dist, file).split(sep).join("/");
     if (rel === "index.html") return "/";
     if (rel.endsWith("/index.html"))
-      return `/${rel.slice(0, -"index.html".length)}`;
-    return `/${rel}`;
+      throw new Error(
+        `dist/${rel} is a directory index: pages must build as flat files (build.format "file")`,
+      );
+    return `/${rel.slice(0, -".html".length)}`;
   });
 }
+
+/**
+ * The file in dist that holds a route from `routes()`.
+ * @param {string} route
+ * @returns {string}
+ */
+export const htmlFileFor = (route) =>
+  route === "/" ? "index.html" : `${route.replace(/^\//, "")}.html`;

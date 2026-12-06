@@ -51,4 +51,14 @@ sub geistmono geist-mono
 inst fraunces fraunces-italic wght=400:700 SOFT=0 WONK=1 opsz=16
 sub fraunces fraunces-italic
 
+# Static single-weight instances for the OG cards only (src/utils/og-render.ts). Satori renders
+# a variable font at its default weight, so each weight the card uses is pinned here. They are
+# build-only: fonts.config.mjs does not list them, so they never reach the browser.
+inst og-bricolage bricolage wght=800 wdth=100 opsz=96
+sub og-bricolage og-bricolage-grotesque-800
+inst og-geist geist wght=400
+sub og-geist og-geist-400
+inst og-geistmono geistmono wght=500
+sub og-geistmono og-geist-mono-500
+
 ls -l "$out"

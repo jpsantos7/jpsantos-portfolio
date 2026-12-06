@@ -152,8 +152,8 @@ test("JSON-LD is present on Home, parses, and has the Person and WebSite", async
 });
 
 for (const route of [
-  "/work/",
-  "/about/",
+  "/work",
+  "/about",
   ...expected.map((id) => `/work/${id}`),
 ]) {
   test(`${route} emits no ld+json`, async ({ page }) => {

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { routes } from "./routes";
 
 // Photo and Figure on the dev page, which is only in dist when built with CSS_TEST_PAGE=1.
-const route = "/dev/css-test/";
+const route = "/dev/css-test";
 const built = routes().includes(route);
 
 test.describe("Photo and Figure on the dev page", () => {

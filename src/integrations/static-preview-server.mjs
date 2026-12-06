@@ -23,8 +23,11 @@ const TYPES = {
 };
 
 /**
- * The file that answers a URL path in a static output directory, as Astro's own static
- * preview does: the file itself, `<path>/index.html`, or `<path>.html`.
+ * The file that answers a URL path in a static output directory, the way Netlify serves a
+ * Site built as flat files (`build.format: "file"`): the file itself, or `<path>.html` for
+ * a slashless path. Home is `/index.html`. A directory index and a trailing-slash path are
+ * not served: pages are flat files, and `slashRedirect` handles the slashed spelling.
+ * This models Netlify for local runs; only a deploy proves Netlify's own answer.
  * @param {string} root absolute directory, no trailing slash
  * @param {string} pathname
  * @returns {string | null}
@@ -38,15 +41,25 @@ export function resolveStatic(root, pathname) {
   }
   // Never leave the output directory.
   if (path.split("/").includes("..")) return null;
-  const clean = path.replace(/\/+$/, "");
-  for (const file of [
-    `${root}${clean}`,
-    `${root}${clean}/index.html`,
-    `${root}${clean}.html`,
-  ]) {
+  if (path === "/") return `${root}/index.html`;
+  if (path.endsWith("/")) return null;
+  for (const file of [`${root}${path}`, `${root}${path}.html`]) {
     if (existsSync(file) && statSync(file).isFile()) return file;
   }
   return null;
+}
+
+/**
+ * Where a slashed path that has a page should be sent: the slashless URL (Netlify's Pretty
+ * URLs do the same). Null for Home, a slashless path, or a path with no page.
+ * @param {string} root
+ * @param {string} pathname
+ * @returns {string | null}
+ */
+export function slashRedirect(root, pathname) {
+  if (pathname === "/" || !pathname.endsWith("/")) return null;
+  const slashless = pathname.replace(/\/+$/, "");
+  return resolveStatic(root, slashless) ? slashless : null;
 }
 
 /** Astro's `previewEntrypoint` contract: start a server, return `closed()` and `stop()`. */
@@ -62,6 +75,11 @@ export default async function preview({ outDir, host, port, logger }) {
     const { pathname } = new URL(req.url ?? "/", "http://localhost");
     const file = resolveStatic(root, pathname);
     if (file) return send(res, 200, file);
+    const slashless = slashRedirect(root, pathname);
+    if (slashless) {
+      res.writeHead(301, { Location: slashless }).end();
+      return;
+    }
     const notFound = `${root}/404.html`;
     if (existsSync(notFound)) return send(res, 404, notFound);
     res.writeHead(404).end("Not Found");

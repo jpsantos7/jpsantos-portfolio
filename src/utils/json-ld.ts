@@ -1,5 +1,5 @@
 // Structured data for Home only (decision 022): a Person and a WebSite, nothing elsewhere.
-import { SITE_URL } from "./seo";
+import { BRAND, PERSON_NAME, ROLE, SITE_URL } from "./seo";
 
 interface ProfileLinks {
   github: string;
@@ -12,14 +12,14 @@ export function homeJsonLd({ github, linkedin }: ProfileLinks) {
     "@graph": [
       {
         "@type": "Person",
-        name: "João Santos",
-        alternateName: "JP Santos",
-        jobTitle: "Design Engineer",
+        name: PERSON_NAME,
+        alternateName: BRAND,
+        jobTitle: ROLE,
         url: SITE_URL,
         sameAs: [github, linkedin],
         worksFor: { "@type": "Organization", name: "Premium Minds" },
       },
-      { "@type": "WebSite", name: "JP Santos", url: SITE_URL },
+      { "@type": "WebSite", name: BRAND, url: SITE_URL },
     ],
   } as const;
 }

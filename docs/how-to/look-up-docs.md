@@ -4,8 +4,10 @@ Each library or platform gets one docs source, decided with the owner when it is
 
 | Library / platform | Source | Notes |
 |---|---|---|
-| Astro | Astro Docs MCP (`astro-docs` in `.mcp.json`, tool `search_astro_docs`) | Official; current docs index |
+| Astro | Astro Docs MCP (`astro-docs` in `.mcp.json`, tool `search_astro_docs`) | Official; current docs index. Also covers official integrations such as `@astrojs/sitemap` |
 | Netlify | Netlify MCP (`netlify` in `.mcp.json`) | Official; OAuth on first use. Also manages forms, env vars, deploys: read-only use unless the ticket says otherwise |
+| satori | GitHub README (vercel/satori), read with `defuddle` | Renders the OG card markup to SVG at build time |
+| @resvg/resvg-js | GitHub README (thx/resvg-js), read with `defuddle` | Converts the OG card SVG to PNG at build time |
 | Playwright | playwright.dev, read with `defuddle` | |
 | Vitest | vitest.dev, read with `defuddle` | |
 | ESLint | eslint.org, read with `defuddle` | |

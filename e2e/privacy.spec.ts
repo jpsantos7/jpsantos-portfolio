@@ -15,7 +15,7 @@ const SECTIONS = [
 ];
 
 test("/privacy is a built route", () => {
-  expect(routes()).toContain("/privacy/");
+  expect(routes()).toContain("/privacy");
 });
 
 test("sections are labelled regions, one h2 each, in Art. 13 order, no skipped levels", async ({

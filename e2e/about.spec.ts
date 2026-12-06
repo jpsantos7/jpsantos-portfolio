@@ -32,7 +32,7 @@ const CAPABILITIES = [
 ];
 
 test("/about is a built route", () => {
-  expect(routes()).toContain("/about/");
+  expect(routes()).toContain("/about");
 });
 
 test("one h1, and headings never skip a level", async ({ page }) => {

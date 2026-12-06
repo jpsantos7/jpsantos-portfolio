@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { routes } from "./routes";
 
-const pages = routes().filter((r) => /^\/work\/[^/]+\/$/.test(r));
+const pages = routes().filter((r) => /^\/work\/[^/]+$/.test(r));
 
 test("every published Case study has a page", () => {
   expect(pages.length).toBeGreaterThan(0);

@@ -8,6 +8,7 @@ describe("isCurrentPath", () => {
     expect(isCurrentPath("/about/", "/about")).toBe(true);
     expect(isCurrentPath("/about", "/about")).toBe(true);
     expect(isCurrentPath("/about/index.html", "/about")).toBe(true);
+    expect(isCurrentPath("/about.html", "/about")).toBe(true);
     expect(isCurrentPath("/about-us", "/about")).toBe(false);
     expect(isCurrentPath("/", "/work")).toBe(false);
   });
@@ -20,7 +21,7 @@ describe("Header nav", () => {
     });
 
   it("marks only the current page's link with aria-current", async () => {
-    const html = await render("/about/");
+    const html = await render("/about.html");
     expect(html.match(/aria-current="page"/g)).toHaveLength(1);
     expect(html).toMatch(/<a href="\/about"[^>]*aria-current="page"/);
   });

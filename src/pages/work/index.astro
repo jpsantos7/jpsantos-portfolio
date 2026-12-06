@@ -3,6 +3,7 @@
 // (the same filter the Case study pages use). The count is whatever the collection holds.
 import { getCollection } from "astro:content";
 import Photo from "../../components/Photo.astro";
+import { pageNames } from "../../data/page-names";
 import Base from "../../layouts/Base.astro";
 import { publishedCaseStudies } from "../../utils/case-studies";
 import { projectCardFields } from "../../utils/project-card";
@@ -13,7 +14,7 @@ const cards = publishedCaseStudies(await getCollection("case-studies"), {
 ---
 
 <Base
-  title="PLACEHOLDER: Work page title"
+  title={pageNames.work}
   description="PLACEHOLDER: Work page meta description"
 >
   <div class="wrapper region">

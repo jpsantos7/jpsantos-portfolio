@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { routes } from "./routes";
 
-const caseStudies = routes().filter((r) => /^\/work\/[^/]+\/$/.test(r));
+const caseStudies = routes().filter((r) => /^\/work\/[^/]+$/.test(r));
 
 // Safari's Tab key skips links unless a system setting is on (Option-Tab otherwise),
 // so Playwright's WebKit cannot walk links with Tab.

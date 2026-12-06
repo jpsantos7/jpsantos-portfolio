@@ -19,7 +19,11 @@ const { entry, next } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<Base title={entry.data.title} description={entry.data.outcome}>
+<Base
+  title={entry.data.title}
+  description={entry.data.outcome}
+  ogSubtitle={entry.data.outcome}
+>
   <CaseStudy data={entry.data} next={next}>
     <Content />
   </CaseStudy>

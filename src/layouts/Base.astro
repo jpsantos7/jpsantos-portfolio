@@ -7,6 +7,7 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import { THEME_SCRIPT } from "../scripts/theme-init";
+import { cardForPage, ogAlt, ogImageUrl, ogSlug } from "../utils/og-card";
 import { canonicalUrl, pageTitle } from "../utils/seo";
 
 interface Props {
@@ -18,9 +19,20 @@ interface Props {
   home?: boolean;
   /** Adds `noindex` and drops the canonical (404, "message sent"). */
   noindex?: boolean;
+  /** OG card headline when it differs from `title` (Contact's title can carry `Error: `). */
+  ogHeadline?: string;
+  /** OG card subtitle: a Case study passes its Outcome. Default: the Site line. */
+  ogSubtitle?: string;
 }
 
-const { title, description, home = false, noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  home = false,
+  noindex = false,
+  ogHeadline,
+  ogSubtitle,
+} = Astro.props;
 
 if (typeof description !== "string" || description.trim() === "") {
   throw new Error(
@@ -29,6 +41,8 @@ if (typeof description !== "string" || description.trim() === "") {
 }
 
 const fullTitle = pageTitle(title, { home });
+const card = cardForPage({ title, home, noindex, ogHeadline, ogSubtitle });
+const ogImage = ogImageUrl(ogSlug(Astro.url.pathname, { noindex }));
 const canonical = noindex ? undefined : canonicalUrl(Astro.url.pathname);
 ---
 
@@ -58,8 +72,14 @@ const canonical = noindex ? undefined : canonicalUrl(Astro.url.pathname);
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
-    <!-- og:image and og:image:alt arrive with the OG card build (ticket 044). -->
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt(card)} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt(card)} />
     <!-- Page-specific head content (only Home passes JSON-LD here). -->
     <slot name="head" />
   </head>

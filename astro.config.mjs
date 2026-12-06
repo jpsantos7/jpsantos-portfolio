@@ -1,10 +1,16 @@
 import netlify from "@astrojs/netlify";
+import sitemap from "@astrojs/sitemap";
 import { satteri } from "@astrojs/markdown-satteri";
 import { defineConfig, envField } from "astro/config";
 import { fonts } from "./src/fonts.config.mjs";
 import { figureMarkdownPlugin } from "./src/integrations/figure-markdown.mjs";
 import cssTestPage from "./src/integrations/css-test-page.mjs";
 import staticPreview from "./src/integrations/static-preview.mjs";
+import { normalPath } from "./src/utils/path.ts";
+import { canonicalUrl, SITE_URL } from "./src/utils/seo.ts";
+
+// The noindex pages; the same two the Base layout marks `noindex`.
+const notInSitemap = new Set(["/contact/sent", "/404"]);
 
 // `astro preview` serves static output itself, but the Netlify adapter does not
 // implement a preview server, so the adapter is left out for that one command. Contact is
@@ -21,7 +27,13 @@ const isPreview = process.argv.includes("preview");
 // optional on purpose: unset (local, previews) means no email is sent and the form takes the
 // fallback, and no time trap is issued.
 export default defineConfig({
+  site: SITE_URL,
   output: "static",
+  // Flat files (about.html, not about/index.html): Netlify serves /about straight from
+  // about.html, while a directory index costs a 301 to /about/ (checked on the live main
+  // deploy). Links, canonicals and the sitemap are slashless to match (decision 022).
+  build: { format: "file" },
+  trailingSlash: "never",
   fonts,
   // The form keeps no state between requests (decision 010), so no session storage.
   session: false,
@@ -68,7 +80,20 @@ export default defineConfig({
   // Case study body images become Figures (src/integrations/figure-markdown.mjs).
   // Astro's own image optimisation still runs on them afterwards.
   markdown: { processor: satteri({ hastPlugins: [figureMarkdownPlugin] }) },
-  integrations: [cssTestPage()],
+  // Sitemap lists the indexed pages (decision 022). The noindex pages ("message sent" and 404)
+  // are left out; Contact is on demand, so the integration cannot see it and it is added by hand.
+  integrations: [
+    cssTestPage(),
+    sitemap({
+      filter: (page) => !notInSitemap.has(normalPath(new URL(page).pathname)),
+      customPages: [`${SITE_URL}/contact`],
+      // Slashless, like each page's canonical.
+      serialize: (item) => ({
+        ...item,
+        url: canonicalUrl(new URL(item.url).pathname),
+      }),
+    }),
+  ],
   adapter: isPreview
     ? staticPreview()
     : netlify({

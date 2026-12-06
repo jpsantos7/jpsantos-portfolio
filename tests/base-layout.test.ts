@@ -4,7 +4,7 @@ import Base from "../src/layouts/Base.astro";
 
 const render = async (
   props: Record<string, unknown>,
-  path = "/about/",
+  path = "/about.html",
 ): Promise<string> => {
   const container = await AstroContainer.create();
   return container.renderToString(Base, {
@@ -54,6 +54,58 @@ describe("Base layout head", () => {
     await expect(render({ title: "About" })).rejects.toThrow(/description/i);
     await expect(render({ title: "About", description: "  " })).rejects.toThrow(
       /description/i,
+    );
+  });
+});
+
+describe("Base layout OG image meta", () => {
+  it("wires og:image, its size, type and alt, and the twitter image", async () => {
+    const html = await render(
+      { title: "About", description: "d" },
+      "/about.html",
+    );
+    expect(html).toContain(
+      'property="og:image" content="https://jpsantos.eu/og/about.png"',
+    );
+    expect(html).toContain('property="og:image:width" content="1200"');
+    expect(html).toContain('property="og:image:height" content="630"');
+    expect(html).toContain('property="og:image:type" content="image/png"');
+    expect(html).toContain(
+      'property="og:image:alt" content="About: JP Santos — Design Engineer"',
+    );
+    expect(html).toContain(
+      'name="twitter:image" content="https://jpsantos.eu/og/about.png"',
+    );
+  });
+
+  it("Home and the noindex pages use the Home card", async () => {
+    const home = await render(
+      { title: "x", description: "d", home: true },
+      "/",
+    );
+    expect(home).toContain("https://jpsantos.eu/og/home.png");
+    expect(home).toContain(
+      'property="og:image:alt" content="João Santos: Design Engineer"',
+    );
+    const nf = await render(
+      { title: "Not found", description: "d", noindex: true },
+      "/404.html",
+    );
+    expect(nf).toContain("https://jpsantos.eu/og/home.png");
+  });
+
+  it("a Case study uses its title and Outcome", async () => {
+    const html = await render(
+      {
+        title: "A study",
+        description: "The outcome.",
+        ogSubtitle: "The outcome.",
+      },
+      "/work/a-study.html",
+    );
+    expect(html).toContain("https://jpsantos.eu/og/work/a-study.png");
+    expect(html).toContain(
+      'property="og:image:alt" content="A study: The outcome."',
     );
   });
 });

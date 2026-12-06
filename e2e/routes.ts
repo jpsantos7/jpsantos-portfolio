@@ -1,1 +1,1 @@
-export { routes } from "../scripts/routes.mjs";
+export { htmlFileFor, routes } from "../scripts/routes.mjs";

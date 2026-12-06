@@ -2,8 +2,8 @@
 // /contact: the one on-demand page (ADR 0002, decision 010). The <form> posts to the
 // `contact` Action; the POST response re-renders this page with the result: input kept, an
 // error summary first, a message beside each field, and an "Error:" title. Success is a 303 to
-// the prerendered /contact/sent/. No client JavaScript, no sessions. Every word is a
-// PLACEHOLDER until the owner's copy.
+// the prerendered /contact/sent (slashless, so Netlify adds no hop). No client JavaScript, no
+// sessions. Every word is a PLACEHOLDER until the owner's copy.
 export const prerender = false;
 
 import { actions } from "astro:actions";
@@ -11,6 +11,7 @@ import {
   CONTACT_PUBLIC_ADDRESS,
   CONTACT_SIGNING_SECRET,
 } from "astro:env/server";
+import { pageNames } from "../data/page-names";
 import Base from "../layouts/Base.astro";
 import { HONEYPOT, TRAP_FIELD } from "../actions";
 import { FIELD_NAMES, type FieldError, type FieldName } from "../utils/contact";
@@ -18,7 +19,7 @@ import { signTimeTrap, verifyTimeTrap } from "../utils/time-trap";
 
 const result = Astro.getActionResult(actions.contact);
 const outcome = result?.data;
-if (outcome?.status === "sent") return Astro.redirect("/contact/sent/", 303);
+if (outcome?.status === "sent") return Astro.redirect("/contact/sent", 303);
 
 const invalid = outcome?.status === "invalid" ? outcome : undefined;
 // The response stays 200: Chrome logs a 4xx document as a console error.
@@ -78,10 +79,14 @@ const messages: Record<FieldName, Partial<Record<FieldError, string>>> = {
 const errorText = (key: FieldName) =>
   messages[key][errors[key] ?? "required"] ?? messages[key].required;
 
-const title = `${invalid || failed ? "Error: " : ""}PLACEHOLDER: Contact page title`;
+const title = `${invalid || failed ? "Error: " : ""}${pageNames.contact}`;
 ---
 
-<Base title={title} description="PLACEHOLDER: Contact meta description">
+<Base
+  title={title}
+  ogHeadline={pageNames.contact}
+  description="PLACEHOLDER: Contact meta description"
+>
   <div class="wrapper region flow">
     {invalid && (
       <section

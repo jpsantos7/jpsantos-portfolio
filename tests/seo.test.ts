@@ -23,13 +23,12 @@ describe("canonicalUrl", () => {
       "https://jpsantos.eu/work/some-slug",
     );
   });
-  it("only drops a whole index.html segment", () => {
-    expect(canonicalUrl("/myindex.html")).toBe(
-      "https://jpsantos.eu/myindex.html",
+  it('drops the .html of a flat file (build.format "file")', () => {
+    expect(canonicalUrl("/about.html")).toBe("https://jpsantos.eu/about");
+    expect(canonicalUrl("/work/a-study.html")).toBe(
+      "https://jpsantos.eu/work/a-study",
     );
-    expect(canonicalUrl("/about/myindex.html")).toBe(
-      "https://jpsantos.eu/about/myindex.html",
-    );
+    expect(canonicalUrl("/index.html")).toBe("https://jpsantos.eu");
   });
   it("drops index.html so every form points at the one URL", () => {
     expect(canonicalUrl("/index.html")).toBe("https://jpsantos.eu");

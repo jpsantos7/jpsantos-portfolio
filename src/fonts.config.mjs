@@ -9,25 +9,11 @@
 // Subset: Basic Latin, Latin-1 Supplement, and the punctuation listed below.
 import { readFileSync } from "node:fs";
 import { fontProviders } from "astro/config";
+import { unicodeRange } from "./fonts-subset.mjs";
 
 const tokens = JSON.parse(
   readFileSync(new URL("./design-tokens/fonts.json", import.meta.url), "utf8"),
 );
-
-const unicodeRange = [
-  "U+0020-007E",
-  "U+00A0-00FF",
-  "U+2013",
-  "U+2014",
-  "U+2018",
-  "U+2019",
-  "U+201C",
-  "U+201D",
-  "U+2026",
-  "U+2022",
-  "U+20AC",
-  "U+2122",
-];
 
 const dir = "./src/assets/fonts/";
 
