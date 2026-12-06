@@ -25,3 +25,17 @@ describe("previewUrl", () => {
     expect(previewUrl({ PREVIEW_PORT: "4399" })).toBe("http://localhost:4399");
   });
 });
+
+describe("contactPorts", () => {
+  it("sits at fixed offsets from the preview port", async () => {
+    const { contactPorts } = await import("../scripts/preview-port.mjs");
+    expect(contactPorts({ PREVIEW_PORT: "4331" })).toEqual({
+      dev: 4431,
+      stub: 4531,
+    });
+  });
+  it("throws when the offsets would pass 65535", async () => {
+    const { contactPorts } = await import("../scripts/preview-port.mjs");
+    expect(() => contactPorts({ PREVIEW_PORT: "65400" })).toThrow("+200");
+  });
+});

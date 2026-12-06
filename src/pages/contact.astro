@@ -1,0 +1,178 @@
+---
+// /contact: the one on-demand page (ADR 0002, decision 010). The <form> posts to the
+// `contact` Action; the POST response re-renders this page with the result: input kept, an
+// error summary first, a message beside each field, and an "Error:" title. Success is a 303 to
+// the prerendered /contact/sent/. No client JavaScript, no sessions. Every word is a
+// PLACEHOLDER until the owner's copy.
+export const prerender = false;
+
+import { actions } from "astro:actions";
+import {
+  CONTACT_PUBLIC_ADDRESS,
+  CONTACT_SIGNING_SECRET,
+} from "astro:env/server";
+import Base from "../layouts/Base.astro";
+import { HONEYPOT, TRAP_FIELD } from "../actions";
+import { FIELD_NAMES, type FieldError, type FieldName } from "../utils/contact";
+import { signTimeTrap, verifyTimeTrap } from "../utils/time-trap";
+
+const result = Astro.getActionResult(actions.contact);
+const outcome = result?.data;
+if (outcome?.status === "sent") return Astro.redirect("/contact/sent/", 303);
+
+const invalid = outcome?.status === "invalid" ? outcome : undefined;
+// The response stays 200: Chrome logs a 4xx document as a console error.
+// An Action error (body too large, wrong content type) has no values to keep: same notice.
+const failed = outcome?.status === "failed" || Boolean(result?.error);
+
+const values = {
+  name: "",
+  email: "",
+  message: "",
+  ...(outcome && "values" in outcome ? outcome.values : {}),
+};
+const errors = invalid?.errors ?? {};
+const errorFields = FIELD_NAMES.filter((key) => errors[key]);
+
+// A re-render keeps the visitor's original token, so time spent fixing an error still counts.
+// The body is read only when the Action ran on a form (it has an outcome): a bare or JSON
+// POST has nothing to read, and reading it would throw.
+const submitted = outcome
+  ? String((await Astro.request.formData()).get(TRAP_FIELD) ?? "")
+  : "";
+const now = Date.now();
+const reusable =
+  CONTACT_SIGNING_SECRET && submitted
+    ? await verifyTimeTrap(submitted, CONTACT_SIGNING_SECRET, now)
+    : "invalid";
+const token = !CONTACT_SIGNING_SECRET
+  ? ""
+  : reusable === "ok" || reusable === "too-fast"
+    ? submitted
+    : await signTimeTrap(CONTACT_SIGNING_SECRET, now);
+
+const publicAddress = CONTACT_PUBLIC_ADDRESS ?? "PLACEHOLDER: Public address";
+
+const labels: Record<FieldName, string> = {
+  name: "PLACEHOLDER: Name label",
+  email: "PLACEHOLDER: Email label",
+  message: "PLACEHOLDER: Message label",
+};
+// Per field and error type, each naming its field, so no two summary links read the same
+// (WCAG 2.4.4).
+const messages: Record<FieldName, Partial<Record<FieldError, string>>> = {
+  name: {
+    required: "PLACEHOLDER: name required error",
+    "too-long": "PLACEHOLDER: name too long error",
+  },
+  email: {
+    required: "PLACEHOLDER: email required error",
+    invalid: "PLACEHOLDER: email invalid error",
+    "too-long": "PLACEHOLDER: email too long error",
+  },
+  message: {
+    required: "PLACEHOLDER: message required error",
+    "too-long": "PLACEHOLDER: message too long error",
+  },
+};
+const errorText = (key: FieldName) =>
+  messages[key][errors[key] ?? "required"] ?? messages[key].required;
+
+const title = `${invalid || failed ? "Error: " : ""}PLACEHOLDER: Contact page title`;
+---
+
+<Base title={title} description="PLACEHOLDER: Contact meta description">
+  <div class="wrapper region flow">
+    {invalid && (
+      <section
+        class="contact-summary flow"
+        aria-labelledby="contact-summary-heading"
+      >
+        <h2 id="contact-summary-heading">PLACEHOLDER: error summary heading</h2>
+        <ul class="list-plain">
+          {errorFields.map((key) => (
+            <li>
+              <a href={`#contact-${key}`}>{errorText(key)}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    {failed && (
+      <section
+        class="contact-summary flow"
+        aria-labelledby="contact-failed-heading"
+      >
+        <h2 id="contact-failed-heading">PLACEHOLDER: send failed heading</h2>
+        <p>
+          <!-- PLACEHOLDER: send failed message, pointing to the Public address -->
+          PLACEHOLDER: send failed message
+          <a href={`mailto:${publicAddress}`}>{publicAddress}</a>
+        </p>
+      </section>
+    )}
+    <h1>PLACEHOLDER: Contact heading</h1>
+    <form
+      class="contact-form flow"
+      method="POST"
+      action={actions.contact}
+      novalidate
+    >
+      {FIELD_NAMES.map((key) => {
+        const id = `contact-${key}`;
+        const error = errors[key];
+        const props = {
+          id,
+          name: key,
+          required: true,
+          "aria-invalid": error ? ("true" as const) : undefined,
+          "aria-describedby": error ? `${id}-error` : undefined,
+        };
+        return (
+          <div class="contact-field flow">
+            <label for={id}>{labels[key]}</label>
+            {key === "message" ? (
+              <textarea
+                {...props}
+                rows="8"
+                autocomplete="off"
+                set:text={values[key]}
+              />
+            ) : (
+              <input
+                {...props}
+                type={key === "email" ? "email" : "text"}
+                autocomplete={key}
+                value={values[key]}
+              />
+            )}
+            {error && (
+              <p class="contact-error" id={`${id}-error`}>
+                {errorText(key)}
+              </p>
+            )}
+          </div>
+        );
+      })}
+      <!-- Honeypot: hidden from everyone, assistive tech included. -->
+      <div hidden>
+        <input
+          type="text"
+          name={HONEYPOT}
+          tabindex="-1"
+          autocomplete="off"
+          value=""
+        />
+      </div>
+      <input type="hidden" name={TRAP_FIELD} value={token} />
+      <button type="submit" class="contact-send">
+        PLACEHOLDER: Send button
+      </button>
+      <p class="contact-note">
+        <!-- PLACEHOLDER: one-line privacy note before the link -->
+        PLACEHOLDER: privacy note{" "}
+        <a href="/privacy">PLACEHOLDER: privacy link</a>
+      </p>
+    </form>
+  </div>
+</Base>

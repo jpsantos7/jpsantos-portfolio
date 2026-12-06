@@ -1,0 +1,60 @@
+/*
+Contact page (src/pages/contact.astro, ticket 041). Only existing tokens: the field look,
+the error colour treatment and the sizes are PLACEHOLDERs for the owner's design call
+(protocol rule 4). Focus uses the global :focus-visible ring; nothing here replaces it.
+*/
+
+/* The form's width is the existing single-column measure (--figure-column, 40rem). */
+.contact-form {
+  max-inline-size: var(--figure-column);
+}
+
+/* PLACEHOLDER (owner's call): provisional field look, a 1px border in the text colour. */
+.contact-form :is(input:not([type="hidden"]), textarea) {
+  display: block;
+  inline-size: 100%;
+  padding: var(--space-xs);
+  font: inherit;
+  color: inherit;
+  background: var(--color-card);
+  border: 1px solid currentcolor;
+}
+
+/* PLACEHOLDER (owner's call): provisional error look. No colour alone: a thicker border,
+   and the message text sits beside the field. Same specificity as the field rule above, so it
+   must stay after it to win. */
+.contact-form :is(input, textarea)[aria-invalid="true"] {
+  border-inline-start-width: var(--space-2xs);
+}
+
+/* A summary link jumps to the field. The only things above it in its group are the label.
+   The error sits below the field, so its length cannot push the label away; the room kept
+   above is the label's two lines at the narrowest width plus the gap. The html scroll-padding
+   (--header-clearance) already keeps the field clear of the sticky header; where the header
+   is not sticky (short viewport) this is the whole offset. */
+.contact-form :is(input, textarea) {
+  scroll-margin-block-start: calc(2lh + var(--space-m));
+}
+
+.contact-summary {
+  padding: var(--space-m);
+  border: 1px solid currentcolor;
+  border-inline-start-width: var(--space-2xs);
+}
+
+/* PLACEHOLDER (owner's call): provisional send button look. */
+.contact-send {
+  padding: var(--space-xs) var(--space-m);
+  font: inherit;
+  color: var(--color-ink);
+  background: var(--color-yellow);
+  border: 1px solid currentcolor;
+  cursor: pointer;
+}
+
+@media (forced-colors: active) {
+  .contact-form :is(input, textarea),
+  .contact-send {
+    border-color: ButtonText;
+  }
+}

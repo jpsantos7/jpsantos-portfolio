@@ -1,23 +1,80 @@
 import netlify from "@astrojs/netlify";
 import { satteri } from "@astrojs/markdown-satteri";
-import { defineConfig } from "astro/config";
+import { defineConfig, envField } from "astro/config";
 import { fonts } from "./src/fonts.config.mjs";
 import { figureMarkdownPlugin } from "./src/integrations/figure-markdown.mjs";
 import cssTestPage from "./src/integrations/css-test-page.mjs";
+import staticPreview from "./src/integrations/static-preview.mjs";
 
 // `astro preview` serves static output itself, but the Netlify adapter does not
-// implement a preview server, so the adapter is left out for that one command.
+// implement a preview server, so the adapter is left out for that one command. Contact is
+// on demand, though, and a site with an on-demand route needs an adapter to preview at all;
+// static-preview stands in as one that serves dist/ as it is (Contact is not in dist/, so
+// preview does not serve it: e2e runs Contact under `astro dev`).
 // The adapter's Image CDN is off (`imageCDN: false`): Astro writes the AVIF files into
 // dist/ at build time, so preview, tests and Lighthouse serve the real files.
 const isPreview = process.argv.includes("preview");
 
-// Static output. Only Contact goes on demand later (ticket 028 / vault 019).
+// Static output. Only Contact is on demand (`prerender = false`; ticket 041, ADR 0002).
+// Secrets are declared here so they are read through `astro:env/server` only: never in the
+// repo or netlify.toml (protocol rule 11), set in Netlify's environment settings. Both are
+// optional on purpose: unset (local, previews) means no email is sent and the form takes the
+// fallback, and no time trap is issued.
 export default defineConfig({
   output: "static",
   fonts,
+  // The form keeps no state between requests (decision 010), so no session storage.
+  session: false,
+  // Netlify's CONTEXT is a build-time variable; the Contact function's middleware reads this
+  // copy (src/middleware.ts) to send noindex on non-production deploys (decision 019).
+  vite: {
+    define: {
+      __DEPLOY_CONTEXT__: JSON.stringify(process.env["CONTEXT"] ?? ""),
+    },
+  },
+  // Dev only: the toolbar injects inline scripts that the Contact page's CSP blocks.
+  devToolbar: { enabled: false },
+  env: {
+    schema: {
+      RESEND_API_KEY: envField.string({
+        context: "server",
+        access: "secret",
+        optional: true,
+      }),
+      CONTACT_SIGNING_SECRET: envField.string({
+        context: "server",
+        access: "secret",
+        optional: true,
+      }),
+      // Addresses are the owner's to pick (decision 015); not secrets.
+      CONTACT_FROM_ADDRESS: envField.string({
+        context: "server",
+        access: "public",
+        optional: true,
+      }),
+      CONTACT_PUBLIC_ADDRESS: envField.string({
+        context: "server",
+        access: "public",
+        optional: true,
+      }),
+      // Only the e2e suite sets this, to a local stub of Resend; ignored in production.
+      RESEND_API_URL: envField.string({
+        context: "server",
+        access: "public",
+        optional: true,
+      }),
+    },
+  },
   // Case study body images become Figures (src/integrations/figure-markdown.mjs).
   // Astro's own image optimisation still runs on them afterwards.
   markdown: { processor: satteri({ hastPlugins: [figureMarkdownPlugin] }) },
   integrations: [cssTestPage()],
-  ...(isPreview ? {} : { adapter: netlify({ imageCDN: false }) }),
+  adapter: isPreview
+    ? staticPreview()
+    : netlify({
+        imageCDN: false,
+        // Only the Contact rate limit is an Edge Function (netlify/edge-functions); `astro dev`
+        // does not need it, and its Deno emulation fails to start under e2e.
+        devFeatures: { edgeFunctions: false },
+      }),
 });

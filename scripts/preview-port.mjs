@@ -22,3 +22,18 @@ export function previewPort(env = process.env) {
 export function previewUrl(env = process.env) {
   return `http://localhost:${previewPort(env)}`;
 }
+
+/**
+ * Contact is on demand, and `astro preview` cannot serve it (the Netlify adapter has no
+ * preview server), so the e2e suite runs `astro dev` for it beside the preview server, plus
+ * a stub of Resend. Both ports sit at fixed offsets from the preview port, so parallel
+ * worktrees that use distinct PREVIEW_PORTs never clash.
+ * @param {Record<string, string | undefined>} [env]
+ * @returns {{ dev: number, stub: number }}
+ */
+export function contactPorts(env = process.env) {
+  const base = previewPort(env);
+  if (base + 200 > 65535)
+    throw new Error("PREVIEW_PORT must leave room for two more ports (+200)");
+  return { dev: base + 100, stub: base + 200 };
+}

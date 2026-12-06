@@ -56,3 +56,13 @@ describe("noindex headers", () => {
     expect(readFileSync(join(dir, "_headers"), "utf8")).toContain("noindex");
   });
 });
+
+describe("isNonProduction", () => {
+  it("is true only for a Netlify context other than production", async () => {
+    const { isNonProduction } = await import("../scripts/noindex-headers.mjs");
+    for (const c of ["deploy-preview", "branch-deploy", "dev"])
+      expect(isNonProduction(c)).toBe(true);
+    for (const c of ["production", "", undefined])
+      expect(isNonProduction(c)).toBe(false);
+  });
+});
