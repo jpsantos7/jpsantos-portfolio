@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
+import { expectNoSkippedHeadingLevels } from "./headings";
 import { routes } from "./routes";
 
 const dir = join(import.meta.dirname, "../src/content/case-studies");
@@ -37,13 +38,7 @@ test("/about is a built route", () => {
 test("one h1, and headings never skip a level", async ({ page }) => {
   await page.goto("/about");
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-  const levels = await page
-    .locator("main :is(h1, h2, h3, h4)")
-    .evaluateAll((hs) => hs.map((h) => Number(h.tagName[1])));
-  expect(levels[0]).toBe(1);
-  levels.forEach((level, i) => {
-    if (i > 0) expect(level - levels[i - 1]!).toBeLessThanOrEqual(1);
-  });
+  await expectNoSkippedHeadingLevels(page);
 });
 
 test("the band, bio, portrait and experience come before How I work", async ({
