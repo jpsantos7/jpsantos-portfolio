@@ -321,7 +321,10 @@ test("every page has no body margin: the header meets the viewport edge", async 
 
 // 060: --header-clearance is a tuned value, not a measurement. Where the header is sticky or
 // fixed, its real height must fit in it, or Cover text and scroll-padding slide under it.
-// Below 21rem a Case study header is absolute (040): it still overlays the Cover at first.
+// Below 21rem (336px) a Case study header is absolute (040): it still overlays the Cover at
+// first. At 21rem and wider it is fixed; every other page keeps it sticky.
+const expectedPosition = (route: string, width: number) =>
+  !caseStudies.includes(route) ? "sticky" : width < 336 ? "absolute" : "fixed";
 const widths = [320, 360, 390, 600, 640, 768, 1024, 1280, 1440, 2560];
 
 for (const route of [...caseStudies, "/404.html"]) {
@@ -345,7 +348,7 @@ for (const route of [...caseStudies, "/404.html"]) {
           position: getComputedStyle(header).position,
         };
       });
-      expect(["sticky", "fixed", "absolute"]).toContain(position);
+      expect(position).toBe(expectedPosition(route, width));
       expect(height).toBeLessThanOrEqual(clearance);
     });
   }
