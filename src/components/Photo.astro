@@ -5,7 +5,8 @@
 //
 // Three crops, each a frame with overflow: clip around an object-fit: cover image whose
 // object-position is the Cover's focal point (percent): row 16:10, cover full-screen,
-// band 21:9. A filtered image never animates position.
+// band 21:9. A filtered image never animates position. A Photo given a transitionName
+// morphs into its twin on the next page (photo.css).
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import { focalPercent } from "../utils/figure-layout.mjs";
@@ -19,9 +20,14 @@ interface Props {
   focalPoint: { x: number; y: number };
   /** Load eagerly, with high fetch priority: the one Photo above the fold. */
   eager?: boolean;
+  /**
+   * The view-transition-name that makes this Photo morph into the Photo with the same name
+   * on the next page (decision 012). Only a Work row and its Case study Cover pass one.
+   */
+  transitionName?: string;
 }
 
-const { src, crop, focalPoint, eager = false } = Astro.props;
+const { src, crop, focalPoint, eager = false, transitionName } = Astro.props;
 
 // Widths a frame can need; `sizes` says what share of the viewport the frame takes.
 // row: half of a two-column grid at wide viewports, the full width below that.
@@ -44,7 +50,7 @@ const sizes = {
 <div
   class="photo"
   data-crop={crop}
-  style={`--fx: ${focalPercent(focalPoint.x)}%; --fy: ${focalPercent(focalPoint.y)}%`}
+  style={`--fx: ${focalPercent(focalPoint.x)}%; --fy: ${focalPercent(focalPoint.y)}%${transitionName ? `; --vt-name: ${transitionName}` : ""}`}
 >
   <Image
     src={src}

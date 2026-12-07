@@ -7,9 +7,15 @@ luminance to ink -> yellow with gamma 0.5 mid-tones, the same in light and dark.
 Frames use overflow: clip, never hidden, so they cannot become scroll containers.
 Filtered images never animate position, so nothing here moves.
 
+A Photo given a transitionName (Photo.astro sets --vt-name inline) morphs into its twin on
+the next page (src/css/global/motion.css): a Work row Photo and its Case study Cover share
+one name. The page transition animates a snapshot, not the filtered image. Under
+prefers-reduced-motion the name is not applied, so nothing morphs.
+
 CUSTOM PROPERTIES
 --photo-ratio: the frame's aspect ratio, set per crop below.
---fx, --fy: the focal point in percent (set inline by Photo.astro; the HTML validator allows only these two).
+--fx, --fy: the focal point in percent (set inline by Photo.astro; the HTML validator allows only these and --vt-name).
+--vt-name: the view-transition-name, only on a Photo that morphs (set inline by Photo.astro).
 */
 .duotone-defs {
   position: absolute;
@@ -22,6 +28,13 @@ CUSTOM PROPERTIES
   overflow: clip;
   background: var(--color-yellow);
   aspect-ratio: var(--photo-ratio);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo {
+    view-transition-name: var(--vt-name, none);
+    view-transition-class: photo-morph;
+  }
 }
 
 .photo[data-crop="row"] {

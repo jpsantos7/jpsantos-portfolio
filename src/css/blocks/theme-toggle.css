@@ -3,7 +3,8 @@ Theme toggle (src/components/ThemeToggle.astro, ticket 033). The button needs Ja
 it is hidden until the head script adds html.js; without JS the OS theme applies.
 
 The theme change crossfades through a view transition. html.theme-fade scopes the timing to
-theme changes so page transitions (ticket 040) keep their own. Under reduced motion the fade
+theme changes so page transitions (src/css/global/motion.css) keep their own. The fade-in and
+fade-out keyframes are shared, defined in motion.css. Under reduced motion the fade
 stays, shortened to 0.15s (decisions 008 and 009).
 */
 
@@ -57,28 +58,26 @@ PLACEHOLDER (owner's call): provisional theme crossfade timing, taken from the 0
 decisions. The easing is the one ease-out curve of decision 008.
 */
 .theme-fade::view-transition-old(root) {
-  animation: theme-fade-out 0.2s var(--ease-out) both;
+  animation: fade-out 0.2s var(--ease-out) both;
 }
 
 .theme-fade::view-transition-new(root) {
-  animation: theme-fade-in 0.25s var(--ease-out) both;
+  animation: fade-in 0.25s var(--ease-out) both;
+}
+
+/* The header and the Photos only have names for page transitions (motion.css). During a
+   theme change they lose them, so the theme fade is one plain crossfade of the whole page:
+   a named header would need its own animations (which drop the browser's plus-lighter
+   blend and let the page show through), and the Photo groups would run 0.55s and block
+   clicks. */
+.theme-fade .site-header,
+.theme-fade .photo {
+  view-transition-name: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .theme-fade::view-transition-old(root),
   .theme-fade::view-transition-new(root) {
-    animation-duration: 0.15s;
-  }
-}
-
-@keyframes theme-fade-out {
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes theme-fade-in {
-  from {
-    opacity: 0;
+    animation-duration: var(--duration-fade-reduced);
   }
 }

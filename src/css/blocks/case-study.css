@@ -46,7 +46,11 @@ resolves light and yellow is decoration/text on ink only.
   padding-inline: var(--space-3xs);
 }
 
+/* The title block rises on every load (.rise-on-load, rise.css): the title, then the Outcome
+   a beat later, both after the page crossfade has started. */
 .cs-title {
+  --rise-delay: var(--rise-cover-delay);
+
   margin-block: 0;
   font-size: var(--size-step-4);
   color: var(--color-fg);
@@ -56,6 +60,8 @@ resolves light and yellow is decoration/text on ink only.
 }
 
 .cs-outcome {
+  --rise-delay: calc(var(--rise-cover-delay) + var(--rise-stagger));
+
   margin-block: var(--space-s) 0;
   font-family: var(--font-heading);
   font-weight: var(--weight-body);
@@ -175,4 +181,55 @@ resolves light and yellow is decoration/text on ink only.
 .cs-cover .photo[data-crop="cover"] img {
   position: absolute;
   inset: 0;
+}
+
+/*
+Reading progress: a thin yellow line with an ink hairline under it, filling across the top
+as the reader scrolls (decision 008). Decoration only (aria-hidden). It follows the reader's
+own scrolling, so it stays under prefers-reduced-motion. Where scroll timelines do not exist
+it is not shown: no empty line is left behind. It sits above the header and below the skip link.
+*/
+.cs-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .cs-progress {
+    display: block;
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 15; /* above the header (10), below the skip link (20) */
+    block-size: var(--progress-thickness);
+    background: var(--color-yellow);
+    box-shadow: 0 1px 0 var(--color-fg);
+    pointer-events: none;
+    transform: scaleX(0);
+
+    /* The line fills from the start edge; transform-origin has no logical keyword. */
+    transform-origin: 0 50%;
+
+    /* Longhands, as in site-header.css. */
+    animation-name: cs-progress;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root block);
+  }
+
+  @keyframes cs-progress {
+    from {
+      transform: scaleX(0);
+    }
+
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .cs-progress {
+    background: Highlight;
+    box-shadow: none;
+  }
 }

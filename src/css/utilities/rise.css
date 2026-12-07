@@ -1,0 +1,38 @@
+/*
+RISE UTILITIES (decision 008 "Considered", ticket 040)
+.rise-on-load: the element rises 16px and fades in when the page loads. --rise-delay (set by
+the Block, in multiples of --rise-stagger) puts a group in sequence.
+.rise-on-scroll: the element rises in gently as it enters the viewport, driven by the scroll
+position (CSS scroll-driven animation, behind @supports).
+
+Content is never hidden outside an animation: the hidden start state lives only in the
+keyframes, so where a rise does not run (reduced motion, no scroll timelines) the element is
+plain and visible. Under prefers-reduced-motion there is no rise at all.
+*/
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise-distance));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise-on-load {
+    animation: rise var(--duration-rise) var(--ease-out) var(--rise-delay, 0s)
+      both;
+  }
+
+  /*
+  Longhands, not the shorthand: minifiers fold them into `animation`, which browsers
+  reject once animation-timeline is inside it (see site-header.css).
+  */
+  @supports (animation-timeline: view()) {
+    .rise-on-scroll {
+      animation-name: rise;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: var(--scroll-rise-start) var(--scroll-rise-end);
+    }
+  }
+}

@@ -5,7 +5,10 @@ import { getCollection } from "astro:content";
 import Photo from "../../components/Photo.astro";
 import { pageNames } from "../../data/page-names";
 import Base from "../../layouts/Base.astro";
-import { publishedCaseStudies } from "../../utils/case-studies";
+import {
+  photoTransitionName,
+  publishedCaseStudies,
+} from "../../utils/case-studies";
 import { projectCardFields } from "../../utils/project-card";
 
 const cards = publishedCaseStudies(await getCollection("case-studies"), {
@@ -29,12 +32,13 @@ const cards = publishedCaseStudies(await getCollection("case-studies"), {
     {/* eslint-disable-next-line astro/jsx-a11y/no-redundant-roles */}
     <ol class="work-list list-plain" role="list">
       {cards.map((card, i) => (
-        <li class="work-row">
+        <li class="work-row rise-on-scroll">
           <Photo
             src={card.cover.image}
             crop="row"
             focalPoint={card.cover.focalPoint}
             eager={i === 0}
+            transitionName={photoTransitionName(card.id)}
           />
           <div class="work-text flow">
             <span class="work-number label" aria-hidden="true">

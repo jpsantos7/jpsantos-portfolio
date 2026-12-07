@@ -4,38 +4,46 @@
 // Sources if any, then the next Case study. Everything visitor-facing that is not the
 // entry's own content is a placeholder label. The contact call to action is the Footer.
 import type { CollectionEntry } from "astro:content";
+import { photoTransitionName } from "../utils/case-studies";
 import Photo from "./Photo.astro";
 
 interface Props {
+  /** The entry id: it names the Cover for the Work row morph (decision 012). */
+  id: string;
   data: CollectionEntry<"case-studies">["data"];
   /** The following Case study by `order`; null for the last, which links to /work. */
   next: { id: string; data: { title: string } } | null;
 }
 
-const { data, next } = Astro.props;
+const { id, data, next } = Astro.props;
 const named = data.disclosure === "named";
 ---
 
 <article class="case-study">
+  <div class="cs-progress" aria-hidden="true"></div>
   <header class="cs-cover">
     <Photo
       src={data.cover.image}
       crop="cover"
       focalPoint={data.cover.focalPoint}
       eager
+      transitionName={photoTransitionName(id)}
     />
     <div class="wrapper cs-cover-text">
-      <h1 class="cs-title">
+      <h1 class="cs-title rise-on-load">
         <span>{data.title}</span>
       </h1>
-      <p class="cs-outcome">
+      <p class="cs-outcome rise-on-load">
         <span>{data.outcome}</span>
       </p>
     </div>
   </header>
 
   <div class="wrapper region flow">
-    <section class="cs-glance" aria-labelledby="cs-glance-heading">
+    <section
+      class="cs-glance rise-on-scroll"
+      aria-labelledby="cs-glance-heading"
+    >
       <h2 id="cs-glance-heading" class="visually-hidden">
         <!-- PLACEHOLDER: At a glance section heading -->
         PLACEHOLDER: At a glance heading
@@ -124,7 +132,7 @@ const named = data.disclosure === "named";
       {/* eslint-disable-next-line astro/jsx-a11y/no-redundant-roles */}
       <ol class="grid list-plain" data-layout="thirds" role="list">
         {data.results.map((result) => (
-          <li class="cs-result">
+          <li class="cs-result rise-on-scroll">
             <span class="label">
               <!-- PLACEHOLDER: label above each result claim -->
               PLACEHOLDER: Result label

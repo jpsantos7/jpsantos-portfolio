@@ -4,9 +4,12 @@ toggle slot. The base style is opaque with a hairline, so nothing can fail unsaf
 
 Sticky only on viewports tall enough to leave room for content (see the breakpoint below).
 Where scroll-driven animations exist, the header starts clear and gains the page colour and
-hairline once the page scrolls (decision 008). The easing and range belong to ticket 040.
+hairline once the page scrolls (decision 008).
 */
 .site-header {
+  /* Its own view-transition-name: the header holds still while the page crossfades
+     (decision 012, src/css/global/motion.css). */
+  view-transition-name: site-header;
   background: var(--color-bg);
   border-block-end: 1px solid var(--color-line);
 
@@ -64,6 +67,18 @@ e2e/layout.spec.ts fails when a new label or toggle outgrows them.
   }
 
   /*
+  Narrower than 21rem the header wraps to two rows (125px) and would cover a fifth of the
+  Cover for the whole page, so there it is not fixed: it still sits over the top of the
+  Cover, opaque, but scrolls away with the page (owner's decision, ticket 040). Absolute
+  against the initial containing block puts it at the top of the document.
+  */
+  @media (width < 21rem) {
+    body:has(.cs-cover) .site-header {
+      position: absolute;
+    }
+  }
+
+  /*
   Longhands, not the shorthand: minifiers fold them into `animation`, which browsers
   reject once animation-timeline is inside it. The transparent start lives in the
   keyframes, so without the animation the opaque base style stays.
@@ -75,8 +90,8 @@ e2e/layout.spec.ts fails when a new label or toggle outgrows them.
       animation-fill-mode: both;
       animation-timeline: scroll(root block);
 
-      /* PLACEHOLDER (owner's call): provisional end of the scroll range. */
-      animation-range: 0 var(--space-m);
+      /* Settles over the first 12rem of scrolling (008 prototype, line 269). */
+      animation-range: 0 12rem;
     }
 
     @keyframes site-header-scrolled {
@@ -88,7 +103,7 @@ e2e/layout.spec.ts fails when a new label or toggle outgrows them.
 
     /* Over a Case study Cover the header is opaque from scroll 0: the duotone photo cannot
        give nav text or the toggle enough contrast (WCAG 1.4.3, 1.4.11). Any transparent
-       treatment there is ticket 040's call. */
+       treatment there must keep 4.5:1 text and 3:1 controls in both themes. */
     body:has(.cs-cover) .site-header {
       animation-name: none;
     }

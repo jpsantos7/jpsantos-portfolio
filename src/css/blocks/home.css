@@ -49,7 +49,14 @@ CUSTOM PROPERTIES
   color: var(--color-muted);
 }
 
+/* The hero rises in sequence (.rise-on-load, rise.css): name, role, then intro. */
+.home-title .home-role {
+  --rise-delay: var(--rise-stagger);
+}
+
 .home-intro {
+  --rise-delay: calc(var(--rise-stagger) * 2);
+
   font-size: var(--size-step-1);
   max-inline-size: var(--measure-outcome);
 }

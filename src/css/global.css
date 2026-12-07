@@ -4,6 +4,7 @@
 @import url("./global/tokens.css");
 @import url("./global/variables.css");
 @import url("./global/global-styles.css");
+@import url("./global/motion.css");
 @import url("./blocks/blocks.css");
 @import url("./compositions/wrapper.css");
 @import url("./compositions/flow.css");
@@ -16,4 +17,5 @@
 @import url("./utilities/visually-hidden.css");
 @import url("./utilities/list-plain.css");
 @import url("./utilities/stretched-link.css");
+@import url("./utilities/rise.css");
 @import url("./utilities/generated.css");

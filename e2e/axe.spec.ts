@@ -13,6 +13,16 @@ for (const colorScheme of ["light", "dark"] as const) {
     test(`axe: ${route} in ${colorScheme} scheme`, async ({ page }) => {
       await page.emulateMedia({ colorScheme });
       await page.goto(route);
+      // Scan the settled page: axe blends colours, so text still rising in (opacity below
+      // 1, ticket 040) reads as low contrast.
+      await page.evaluate(() =>
+        Promise.all(
+          document
+            .getAnimations()
+            .filter((a) => a.timeline === document.timeline)
+            .map((a) => a.finished),
+        ),
+      );
       const results = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
         .analyze();

@@ -26,3 +26,10 @@ export const nextCaseStudy = <T extends { id: string }>(
   const i = ordered.findIndex((e) => e.id === id);
   return i >= 0 ? (ordered[i + 1] ?? null) : null;
 };
+
+/**
+ * The view-transition-name shared by a Case study's Work row Photo and its Cover (decision
+ * 012): one unique name per Case study, so the Photo morphs between exactly that pair. The
+ * `case-study-` prefix keeps it clear of the reserved names (`root`, `none`) and `site-header`.
+ */
+export const photoTransitionName = (id: string): string => `case-study-${id}`;
