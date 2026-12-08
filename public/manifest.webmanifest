@@ -1,6 +1,6 @@
 {
-  "name": "PLACEHOLDER: full Site name, as shown on an install prompt or splash screen",
-  "short_name": "PLACEHOLDER: short Site name, as shown under a home-screen icon",
+  "name": "JP Santos — Design Engineer",
+  "short_name": "JP Santos",
   "start_url": "/",
   "display": "standalone",
   "theme_color": "#161412",

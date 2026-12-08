@@ -1,11 +1,10 @@
 // The name of each page that is not Home or a Case study. One source for the page's own
-// title and its OG card headline. About is final (ticket 049); the rest stay PLACEHOLDERs
-// until their tickets.
+// title and its OG card headline. About is final (ticket 049); the rest are final (ticket 050).
 export const pageNames = {
-  work: "PLACEHOLDER: Work page title",
+  work: "Work",
   about: "About me",
-  contact: "PLACEHOLDER: Contact page title",
-  privacy: "PLACEHOLDER: Privacy page title",
+  contact: "Contact",
+  privacy: "Privacy notice",
 } as const;
 
 export type PageNames = Record<keyof typeof pageNames, string>;

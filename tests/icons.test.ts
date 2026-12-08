@@ -72,9 +72,9 @@ describe("icon files", () => {
 describe("manifest", () => {
   const manifest = JSON.parse(read("manifest.webmanifest").toString("utf8"));
 
-  it("has visitor-facing names as placeholders and token colours", () => {
-    expect(manifest.name).toMatch(/^PLACEHOLDER: /);
-    expect(manifest.short_name).toMatch(/^PLACEHOLDER: /);
+  it("has the approved names and token colours", () => {
+    expect(manifest.name).toBe("JP Santos — Design Engineer");
+    expect(manifest.short_name).toBe("JP Santos");
     expect(manifest.theme_color).toBe(token("ink"));
     expect(manifest.background_color).toBe(token("ink"));
   });

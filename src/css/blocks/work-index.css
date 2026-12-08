@@ -14,6 +14,11 @@ Easing, durations and underline values are tokens in variables.css (provisional)
 .work-list {
   display: grid;
   gap: var(--space-xl);
+}
+
+/* The gap under the intro. Utilities load after blocks, and .list-plain zeroes margin-block
+   at the same specificity, so this is compounded to win; other list-plain users are untouched. */
+.work-list.list-plain {
   margin-block-start: var(--space-l);
 }
 

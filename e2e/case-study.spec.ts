@@ -139,7 +139,7 @@ for (const route of pages) {
     }) => {
       await page.goto(route);
       const nav = page.getByRole("navigation", {
-        name: /^PLACEHOLDER: Case study navigation label/,
+        name: "More case studies",
       });
       await expect(nav).toHaveCount(1);
       const href = await nav.getByRole("link").getAttribute("href");

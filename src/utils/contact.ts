@@ -7,7 +7,7 @@ export type ContactFields = Record<FieldName, string>;
 export type FieldError = "required" | "invalid" | "too-long";
 export type ContactErrors = Partial<Record<FieldName, FieldError>>;
 
-const MAX = { name: 200, email: 254, message: 5000 } as const;
+export const MAX = { name: 200, email: 254, message: 5000 } as const;
 // Deliberately loose: one @, no spaces, a dot in the domain. Delivery is the real check.
 // No whitespace and no format characters (zero-width space, joiners, BOM), which `\s` misses.
 const EMAIL = /^[^\s\p{Cf}@]+@[^\s\p{Cf}@]+\.[^\s\p{Cf}@]+$/u;
@@ -36,9 +36,9 @@ export function validateContact(fields: ContactFields): ContactErrors | null {
   return Object.keys(errors).length > 0 ? errors : null;
 }
 
-// Owner-facing email subject: PLACEHOLDER until the owner writes it (protocol rule 1).
-export const EMAIL_SUBJECT = "PLACEHOLDER: contact email subject";
-export const EMAIL_SPAM_FLAG = "PLACEHOLDER: possible spam flag";
+// Owner-facing email subject and spam flag: owner-approved copy (ticket 050).
+export const EMAIL_SUBJECT = "New message from the Site contact form";
+export const EMAIL_SPAM_FLAG = "[Possible spam]";
 
 /** Subject and plain-text body for the owner's inbox. A flagged message is still delivered. */
 export function composeEmail(fields: ContactFields, flagged: boolean) {

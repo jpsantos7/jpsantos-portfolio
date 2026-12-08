@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
+  MAX,
   readContactFields,
   resendUrl,
   RESEND_URL,
@@ -88,5 +90,18 @@ describe("resendUrl", () => {
   });
   it("falls back to Resend when nothing is configured", () => {
     expect(resendUrl(undefined, "")).toBe(RESEND_URL);
+  });
+});
+
+describe("too-long messages", () => {
+  const page = readFileSync("src/pages/contact.astro", "utf8");
+
+  it("are built from MAX, grouped en-GB, with no limit typed into the page", () => {
+    expect(MAX).toEqual({ name: 200, email: 254, message: 5000 });
+    expect(MAX.message.toLocaleString("en-GB")).toBe("5,000");
+    for (const key of Object.keys(MAX)) {
+      expect(page).toContain(`count(MAX.${key})`);
+    }
+    expect(page).not.toMatch(/Shorten your [a-z ]+ to \d/);
   });
 });

@@ -164,7 +164,7 @@ for (const js of [true, false]) {
       expect(mail?.from).toBe("from@e2e.test");
       expect(mail?.reply_to).toBe("ada@example.com");
       expect(mail?.authorization).toBe("Bearer re_e2e_not_a_real_key");
-      expect(mail?.subject).not.toContain("possible spam");
+      expect(mail?.subject).not.toContain("[Possible spam]");
     });
 
     test("time trap: too fast is delivered with the subject flagged", async ({
@@ -180,7 +180,7 @@ for (const js of [true, false]) {
       await page.locator('button[type="submit"]').click();
       await page.waitForURL("**/contact/sent");
       const [mail] = await sentWith(marker);
-      expect(mail?.subject).toContain("possible spam");
+      expect(mail?.subject).toContain("[Possible spam]");
     });
 
     test("time trap: a forged token is delivered, flagged", async ({
@@ -199,7 +199,7 @@ for (const js of [true, false]) {
       await page.waitForTimeout(MIN_FILL_MS + 200);
       await page.locator('button[type="submit"]').click();
       await page.waitForURL("**/contact/sent");
-      expect((await sentWith(marker))[0]?.subject).toContain("possible spam");
+      expect((await sentWith(marker))[0]?.subject).toContain("[Possible spam]");
     });
 
     test("honeypot filled: dropped, yet the visitor sees success", async ({

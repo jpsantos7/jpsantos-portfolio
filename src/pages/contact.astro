@@ -3,7 +3,7 @@
 // `contact` Action; the POST response re-renders this page with the result: input kept, an
 // error summary first, a message beside each field, and an "Error:" title. Success is a 303 to
 // the prerendered /contact/sent (slashless, so Netlify adds no hop). No client JavaScript, no
-// sessions. Every word is a PLACEHOLDER until the owner's copy.
+// sessions. Copy is owner-approved (ticket 050); only the public-address fallback is a PLACEHOLDER.
 export const prerender = false;
 
 import { actions } from "astro:actions";
@@ -14,7 +14,12 @@ import {
 import { pageNames } from "../data/page-names";
 import Base from "../layouts/Base.astro";
 import { HONEYPOT, TRAP_FIELD } from "../actions";
-import { FIELD_NAMES, type FieldError, type FieldName } from "../utils/contact";
+import {
+  FIELD_NAMES,
+  MAX,
+  type FieldError,
+  type FieldName,
+} from "../utils/contact";
 import { signTimeTrap, verifyTimeTrap } from "../utils/time-trap";
 
 const result = Astro.getActionResult(actions.contact);
@@ -55,25 +60,26 @@ const token = !CONTACT_SIGNING_SECRET
 const publicAddress = CONTACT_PUBLIC_ADDRESS ?? "PLACEHOLDER: Public address";
 
 const labels: Record<FieldName, string> = {
-  name: "PLACEHOLDER: Name label",
-  email: "PLACEHOLDER: Email label",
-  message: "PLACEHOLDER: Message label",
+  name: "Name",
+  email: "Email",
+  message: "Message",
 };
 // Per field and error type, each naming its field, so no two summary links read the same
 // (WCAG 2.4.4).
+const count = (limit: number) => limit.toLocaleString("en-GB");
 const messages: Record<FieldName, Partial<Record<FieldError, string>>> = {
   name: {
-    required: "PLACEHOLDER: name required error",
-    "too-long": "PLACEHOLDER: name too long error",
+    required: "Enter your name.",
+    "too-long": `Shorten your name to ${count(MAX.name)} characters or fewer.`,
   },
   email: {
-    required: "PLACEHOLDER: email required error",
-    invalid: "PLACEHOLDER: email invalid error",
-    "too-long": "PLACEHOLDER: email too long error",
+    required: "Enter your email address, so I can reply.",
+    invalid: "Enter your email address in the form name@example.com.",
+    "too-long": `Shorten your email address to ${count(MAX.email)} characters or fewer.`,
   },
   message: {
-    required: "PLACEHOLDER: message required error",
-    "too-long": "PLACEHOLDER: message too long error",
+    required: "Write your message.",
+    "too-long": `Shorten your message to ${count(MAX.message)} characters or fewer.`,
   },
 };
 const errorText = (key: FieldName) =>
@@ -85,7 +91,7 @@ const title = `${invalid || failed ? "Error: " : ""}${pageNames.contact}`;
 <Base
   title={title}
   ogHeadline={pageNames.contact}
-  description="PLACEHOLDER: Contact meta description"
+  description="Write to me about a design engineering or front-end role, using the contact form or by email."
 >
   <div class="wrapper region flow">
     {invalid && (
@@ -93,7 +99,9 @@ const title = `${invalid || failed ? "Error: " : ""}${pageNames.contact}`;
         class="contact-summary flow"
         aria-labelledby="contact-summary-heading"
       >
-        <h2 id="contact-summary-heading">PLACEHOLDER: error summary heading</h2>
+        <h2 id="contact-summary-heading">
+          There is a problem with your message
+        </h2>
         <ul class="list-plain">
           {errorFields.map((key) => (
             <li>
@@ -108,15 +116,14 @@ const title = `${invalid || failed ? "Error: " : ""}${pageNames.contact}`;
         class="contact-summary flow"
         aria-labelledby="contact-failed-heading"
       >
-        <h2 id="contact-failed-heading">PLACEHOLDER: send failed heading</h2>
+        <h2 id="contact-failed-heading">Your message was not sent</h2>
         <p>
-          <!-- PLACEHOLDER: send failed message, pointing to the Public address -->
-          PLACEHOLDER: send failed message
+          Something went wrong on my side. Please try again, or write to me at{" "}
           <a href={`mailto:${publicAddress}`}>{publicAddress}</a>
         </p>
       </section>
     )}
-    <h1>PLACEHOLDER: Contact heading</h1>
+    <h1>Get in touch</h1>
     <form
       class="contact-form flow"
       method="POST"
@@ -171,12 +178,11 @@ const title = `${invalid || failed ? "Error: " : ""}${pageNames.contact}`;
       </div>
       <input type="hidden" name={TRAP_FIELD} value={token} />
       <button type="submit" class="contact-send">
-        PLACEHOLDER: Send button
+        Send message
       </button>
       <p class="contact-note">
-        <!-- PLACEHOLDER: one-line privacy note before the link -->
-        PLACEHOLDER: privacy note{" "}
-        <a href="/privacy">PLACEHOLDER: privacy link</a>
+        I use these details only to reply to you. See the{" "}
+        <a href="/privacy">privacy notice</a>
       </p>
     </form>
   </div>

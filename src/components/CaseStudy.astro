@@ -2,7 +2,7 @@
 // Case study article: Cover (full-screen Photo, title and Outcome on ink bars), At a glance,
 // Results, the Markdown body (default slot: Challenge, Approach, Reflection, with Figures),
 // Sources if any, then the next Case study. Everything visitor-facing that is not the
-// entry's own content is a placeholder label. The contact call to action is the Footer.
+// entry's own content is an owner-approved label (ticket 050). The contact call to action is the Footer.
 import type { CollectionEntry } from "astro:content";
 import { photoTransitionName } from "../utils/case-studies";
 import Photo from "./Photo.astro";
@@ -45,69 +45,44 @@ const named = data.disclosure === "named";
       aria-labelledby="cs-glance-heading"
     >
       <h2 id="cs-glance-heading" class="visually-hidden">
-        <!-- PLACEHOLDER: At a glance section heading -->
-        PLACEHOLDER: At a glance heading
+        At a glance
       </h2>
       <dl class="grid">
         <div>
-          <dt class="label">
-            <!-- PLACEHOLDER: Role label -->
-            PLACEHOLDER: Role label
-          </dt>
+          <dt class="label">Role</dt>
           <dd>{data.role}</dd>
         </div>
         <div>
-          <dt class="label">
-            <!-- PLACEHOLDER: Team label -->
-            PLACEHOLDER: Team label
-          </dt>
+          <dt class="label">Team</dt>
           <dd>{data.team}</dd>
         </div>
         <div>
-          <dt class="label">
-            <!-- PLACEHOLDER: Period label -->
-            PLACEHOLDER: Period label
-          </dt>
+          <dt class="label">Period</dt>
           <dd>{data.period}</dd>
         </div>
         <div>
-          <dt class="label">
-            <!-- PLACEHOLDER: Employer label -->
-            PLACEHOLDER: Employer label
-          </dt>
+          <dt class="label">Employer</dt>
           <dd>{data.employer}</dd>
         </div>
         {named ? (
           <div>
-            <dt class="label">
-              <!-- PLACEHOLDER: Client label -->
-              PLACEHOLDER: Client label
-            </dt>
+            <dt class="label">Client</dt>
             <dd>{data.client}</dd>
           </div>
         ) : (
           <>
             <div>
-              <dt class="label">
-                <!-- PLACEHOLDER: Industry label -->
-                PLACEHOLDER: Industry label
-              </dt>
+              <dt class="label">Industry</dt>
               <dd>{data.industry}</dd>
             </div>
             <div>
-              <dt class="label">
-                <!-- PLACEHOLDER: Scale label -->
-                PLACEHOLDER: Scale label
-              </dt>
+              <dt class="label">Scale</dt>
               <dd>{data.scale}</dd>
             </div>
           </>
         )}
         <div>
-          <dt class="label">
-            <!-- PLACEHOLDER: Stack label -->
-            PLACEHOLDER: Stack label
-          </dt>
+          <dt class="label">Stack</dt>
           <dd>
             <!-- list-plain strips list semantics in Safari, so role="list" is not redundant there -->
             <!-- [html-validate-disable-next no-redundant-role -- Safari drops list semantics under list-style: none] -->
@@ -124,8 +99,7 @@ const named = data.disclosure === "named";
 
     <section class="cs-results" aria-labelledby="cs-results-heading">
       <h2 id="cs-results-heading" class="visually-hidden">
-        <!-- PLACEHOLDER: Results section heading -->
-        PLACEHOLDER: Results heading
+        Results
       </h2>
       <!-- list-plain strips list semantics in Safari, so role="list" is not redundant there -->
       <!-- [html-validate-disable-next no-redundant-role -- Safari drops list semantics under list-style: none] -->
@@ -133,10 +107,7 @@ const named = data.disclosure === "named";
       <ol class="grid list-plain" data-layout="thirds" role="list">
         {data.results.map((result) => (
           <li class="cs-result rise-on-scroll">
-            <span class="label">
-              <!-- PLACEHOLDER: label above each result claim -->
-              PLACEHOLDER: Result label
-            </span>
+            <span class="label">Result</span>
             <strong class="cs-result-claim">{result.claim}</strong>
             {result.evidence && (
               <small class="cs-result-evidence">{result.evidence}</small>
@@ -153,8 +124,7 @@ const named = data.disclosure === "named";
     {data.sources && data.sources.length > 0 && (
       <section class="cs-sources" aria-labelledby="cs-sources-heading">
         <h2 id="cs-sources-heading" class="label">
-          <!-- PLACEHOLDER: Sources heading -->
-          PLACEHOLDER: Sources heading
+          Sources
         </h2>
         <!-- list-plain strips list semantics in Safari, so role="list" is not redundant there -->
         <!-- [html-validate-disable-next no-redundant-role -- Safari drops list semantics under list-style: none] -->
@@ -169,22 +139,14 @@ const named = data.disclosure === "named";
       </section>
     )}
 
-    <!-- PLACEHOLDER: Case study navigation landmark label -->
-    <nav
-      class="cs-next label"
-      aria-label="PLACEHOLDER: Case study navigation label"
-    >
+    <nav class="cs-next label" aria-label="More case studies">
       {next ? (
         <a href={`/work/${next.id}`}>
-          <!-- PLACEHOLDER: label before the next Case study's title -->
-          PLACEHOLDER: Next Case study label
+          Next case study
           <span class="cs-next-title">{next.data.title}</span>
         </a>
       ) : (
-        <a href="/work">
-          <!-- PLACEHOLDER: link text from the last Case study back to Work -->
-          PLACEHOLDER: back to Work
-        </a>
+        <a href="/work">Back to Work</a>
       )}
     </nav>
   </div>

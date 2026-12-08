@@ -2,107 +2,136 @@
 // /privacy: the Privacy notice for the whole Site. One section per GDPR Art. 13 item, in the
 // order of the checklist in vault ticket 025: controller and contact; data collected; purpose
 // and legal basis; processors and where; retention; rights and CNPD complaint; no cookies, no
-// analytics, theme on device; last updated. Every word is a PLACEHOLDER until the owner's
-// wording. Outside the main nav; the footer links to it. Indexed.
+// analytics, theme on device; last updated. Copy is owner-approved (ticket 050). Outside the
+// main nav; the footer links to it. Indexed.
 import { pageNames } from "../data/page-names";
 import Base from "../layouts/Base.astro";
 ---
 
 <Base
   title={pageNames.privacy}
-  description="PLACEHOLDER: Privacy meta description"
+  description="What personal data this Site handles, who processes it, for how long, and your rights. No cookies, no analytics."
 >
   <div class="wrapper region privacy-sections">
-    <h1>
-      <!-- PLACEHOLDER: Privacy page heading -->
-      PLACEHOLDER: Privacy heading
-    </h1>
+    <h1>Privacy notice</h1>
 
     <section class="flow" aria-labelledby="privacy-controller-heading">
-      <h2 id="privacy-controller-heading">
-        <!-- PLACEHOLDER: Controller and contact section heading -->
-        PLACEHOLDER: Controller and contact heading
-      </h2>
+      <h2 id="privacy-controller-heading">Controller and contact</h2>
       <p>
-        <!-- PLACEHOLDER: controller: the owner's name and the Public address; no postal address -->
-        PLACEHOLDER: controller and contact text
+        I'm João Pedro Sequeira dos Santos, and I'm responsible for the personal
+        data this Site handles. To reach me about it, write to
+        hello@jpsantos.eu.
       </p>
     </section>
 
     <section class="flow" aria-labelledby="privacy-data-heading">
-      <h2 id="privacy-data-heading">
-        <!-- PLACEHOLDER: Data collected section heading -->
-        PLACEHOLDER: Data collected heading
-      </h2>
+      <h2 id="privacy-data-heading">Data collected</h2>
       <p>
-        <!-- PLACEHOLDER: what is collected: IP address per visit; name, email and message from the contact form; the owner's replies -->
-        PLACEHOLDER: data collected text
+        Every time you visit, the Site's host, Netlify, records your IP address
+        and the usual details of the request in its logs.
       </p>
+      <p>
+        If you use the contact form, I receive the name, email address and
+        message you type in.
+      </p>
+      <p>The Site collects nothing else about you.</p>
     </section>
 
     <section class="flow" aria-labelledby="privacy-purpose-heading">
-      <h2 id="privacy-purpose-heading">
-        <!-- PLACEHOLDER: Purpose and legal basis section heading -->
-        PLACEHOLDER: Purpose and legal basis heading
-      </h2>
+      <h2 id="privacy-purpose-heading">Purpose and legal basis</h2>
       <p>
-        <!-- PLACEHOLDER: why the data is used and the legal basis (Art. 6(1)(f), legitimate interest) -->
-        PLACEHOLDER: purpose and legal basis text
+        I use the details from the contact form to read your message and reply
+        to you. I use IP addresses to deliver the Site and to limit abuse, for
+        example by rate-limiting the contact form.
+      </p>
+      <p>
+        My legal basis is legitimate interest (Article 6(1)(f) of the GDPR): I
+        want to answer people who write to me, and to keep the Site working and
+        safe. I don't ask for consent, so there is no consent box. You can
+        object at any time, as described under your rights below.
       </p>
     </section>
 
     <section class="flow" aria-labelledby="privacy-processors-heading">
-      <h2 id="privacy-processors-heading">
-        <!-- PLACEHOLDER: Processors and where section heading -->
-        PLACEHOLDER: Processors and where heading
-      </h2>
+      <h2 id="privacy-processors-heading">Processors and where</h2>
+      <p>Four services handle this data for me.</p>
       <p>
-        <!-- PLACEHOLDER: each processor, what it does and where it processes the data (Netlify, Resend, ImprovMX, Google) -->
-        PLACEHOLDER: processors and where text
+        Netlify hosts the Site, in the United States. It records IP addresses in
+        its request logs and uses them to rate-limit the contact form. Transfers
+        to the United States are covered by Standard Contractual Clauses or the
+        EU–US Data Privacy Framework.
+      </p>
+      <p>
+        Resend, in the United States, delivers your contact form message to my
+        inbox. Transfers are covered by Standard Contractual Clauses or the
+        EU–US Data Privacy Framework.
+      </p>
+      <p>
+        ImprovMX, in France, receives the email sent to hello@jpsantos.eu and
+        forwards it to my inbox.
+      </p>
+      <p>
+        Google, through Gmail, is where I keep the messages. Google Ireland
+        Limited is the provider.
       </p>
     </section>
 
     <section class="flow" aria-labelledby="privacy-retention-heading">
-      <h2 id="privacy-retention-heading">
-        <!-- PLACEHOLDER: Retention section heading -->
-        PLACEHOLDER: Retention heading
-      </h2>
+      <h2 id="privacy-retention-heading">Retention</h2>
       <p>
-        <!-- PLACEHOLDER: how long each processor and the owner's mailbox keep the data -->
-        PLACEHOLDER: retention text
+        Netlify doesn't publish how long it keeps request logs, so I can't give
+        you a figure. Its privacy statement (
+        <a href="https://www.netlify.com/privacy/">
+          https://www.netlify.com/privacy/
+        </a>
+        ) says how it handles them.
+      </p>
+      <p>
+        Resend keeps the content, details and logs of each email it sends for 30
+        days.
+      </p>
+      <p>
+        ImprovMX deletes a message once it has been delivered, and keeps its
+        logs for 7 days.
+      </p>
+      <p>
+        In Gmail, I keep messages for up to 2 years after our last exchange, or
+        less if you ask me to delete them sooner.
       </p>
     </section>
 
     <section class="flow" aria-labelledby="privacy-rights-heading">
-      <h2 id="privacy-rights-heading">
-        <!-- PLACEHOLDER: Rights and complaint section heading -->
-        PLACEHOLDER: Rights and complaint heading
-      </h2>
+      <h2 id="privacy-rights-heading">Rights and complaint</h2>
       <p>
-        <!-- PLACEHOLDER: the rights to access, rectification, erasure and objection, and the right to complain to the CNPD -->
-        PLACEHOLDER: rights and complaint text
+        You can ask me for a copy of your personal data, ask me to correct it or
+        erase it, or object to how I use it. Write to hello@jpsantos.eu. The
+        GDPR gives you other rights too.
+      </p>
+      <p>
+        If you're unhappy with how I handle your data, you can complain to the
+        Portuguese data protection authority, the{" "}
+        <a href="https://www.cnpd.pt">
+          Comissão Nacional de Proteção de Dados (CNPD)
+        </a>
+        .
       </p>
     </section>
 
     <section class="flow" aria-labelledby="privacy-device-heading">
       <h2 id="privacy-device-heading">
-        <!-- PLACEHOLDER: No cookies, no analytics, theme on device section heading -->
-        PLACEHOLDER: No cookies, no analytics, theme on device heading
+        No cookies, no analytics, theme on device
       </h2>
       <p>
-        <!-- PLACEHOLDER: a plain statement that the Site sets no cookies, runs no analytics and keeps the theme choice on the visitor's device -->
-        PLACEHOLDER: no cookies, no analytics, theme on device text
+        This Site sets no cookies and runs no analytics. If you choose the dark
+        or light theme, your choice is kept in your browser, on your device. It
+        is never sent to me or to anyone else.
       </p>
     </section>
 
     <section class="flow" aria-labelledby="privacy-updated-heading">
-      <h2 id="privacy-updated-heading">
-        <!-- PLACEHOLDER: Last updated section heading -->
-        PLACEHOLDER: Last updated heading
-      </h2>
+      <h2 id="privacy-updated-heading">Last updated</h2>
       <p>
-        <!-- PLACEHOLDER: the date the notice was last updated; datetime holds a stand-in value -->
-        <time datetime="2000-01-01">PLACEHOLDER: last updated date</time>
+        <time datetime="2026-12-08">8 December 2026</time>
       </p>
     </section>
   </div>
