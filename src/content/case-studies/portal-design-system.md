@@ -77,7 +77,7 @@ I was the team's only front-end developer, and I was leaving in about five month
 
 **What changed.** Other front-ends are adopting the design system from the docs and haven't needed my help so far.
 
-## Results
+## Impact
 
 The portal now looks like one product. The legacy app is on the design system, apart from two screens parked on the old layout, and the switch that kept the old look alive is gone. New front-ends are joining the portal on the same system, and the people who maintain it are back-end developers working from the docs and examples.
 

@@ -77,7 +77,7 @@ Three things made that hard. Every product had to pass the bank's accessibility 
 
 **What changed.** The product owner thanked the team for the change from how things had worked before, and kept trusting us to create new screens.
 
-## Results
+## Impact
 
 Account opening was the first project on the bank's new Angular architecture with signals. From everything the earlier projects taught me, I put together a simpler way to combine Angular, the bank's design system, CUBE CSS and accessibility: easy to read, easy to use and accessible. A team of two, a back-end developer and I, delivered it ahead of schedule. The bank now uses it as a reference to start new projects, and other Premium Minds teams have reused it for their own work for the bank.
 

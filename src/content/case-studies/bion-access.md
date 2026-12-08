@@ -74,7 +74,7 @@ Two screens show what this changed.
 
 **What changed.** Changes showed up almost as soon as a file was saved, and the app shipped noticeably less code. Teammates were impressed by the difference. New people now find a predictable structure.
 
-## Results
+## Impact
 
 The lasting result is the shared system: designers and developers work from the same components and names, and the team kept extending it after I left.
 

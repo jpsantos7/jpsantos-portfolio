@@ -44,6 +44,6 @@ PLACEHOLDER: the approach, in the owner's words.
 
 ![PLACEHOLDER: full alt text for the stand-in portrait Figure](./email-builder-figure-tall.jpg)
 
-## Results
+## Impact
 
 PLACEHOLDER: the results in prose, in the owner's words.
