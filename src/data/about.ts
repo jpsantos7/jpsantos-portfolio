@@ -1,6 +1,6 @@
-// About page data that is not copy: the stock band's credit, the capability order and the
-// Case study each capability links to, and the outbound links. Every URL and name below is a
-// PLACEHOLDER the owner replaces (real photos: ticket 045; copy: ticket 049).
+// About page data: the stock band's credit, the capabilities (order, copy and the Case study
+// each links to), and the outbound links with their link text. The links are real (owner,
+// ticket 049); the band credit and the portrait alt stay PLACEHOLDERs until ticket 045.
 import band from "../assets/about/band-stand-in.jpg";
 import portrait from "../assets/about/portrait-stand-in.jpg";
 
@@ -8,6 +8,8 @@ import portrait from "../assets/about/portrait-stand-in.jpg";
 export const aboutBand = {
   image: band,
   focalPoint: { x: 50, y: 50 },
+  /** What the Photo shows, for its credit line in the Colophon. */
+  label: "PLACEHOLDER: what the About band Photo shows",
   sourceUrl: "https://example.com/PLACEHOLDER-stand-in-band-source",
   photographer: "PLACEHOLDER: photographer of the stand-in About band",
 };
@@ -21,53 +23,90 @@ export const aboutPortrait = {
   alt: "PLACEHOLDER: portrait alt text, owner-written",
 };
 
-/**
- X
- */
-export interface Capability {
+/** One "How I work" capability: its owner-written copy and the Case study that shows it. */
+interface CapabilityCopy {
   id: string;
-  name: string;
-  /** Slug of the Case study that shows the capability; omitted when none does. */
-  study?: string;
+  heading: string;
+  paragraph: string;
 }
 
-export const capabilities = [
+/** A capability links to a Case study (slug and link text together) or to none. */
+export type Capability = CapabilityCopy &
+  (
+    | {
+        /** Slug of the Case study that shows the capability. */
+        study: string;
+        /** Link text to that Case study. */
+        linkText: string;
+      }
+    | { study?: never; linkText?: never }
+  );
+
+export const capabilities: readonly Capability[] = [
   {
     id: "design-systems",
-    name: "design systems",
+    heading: "Systems that design and code share",
+    paragraph:
+      "A design system works when designers and developers reach for the same thing. I build them as tokens, components and CSS architecture a team can extend, and I turned one into a package that gave a portal's mismatched apps one look.",
     study: "portal-design-system",
+    linkText: "See it in the portal design system",
   },
-  { id: "accessibility", name: "accessibility", study: "account-opening" },
+  {
+    id: "accessibility",
+    heading: "Accessible from the first screen",
+    paragraph:
+      "I build accessibility in, not on: semantic HTML first, keyboard and focus handling, ARIA only where HTML runs out, and checks with axe, NVDA, Lighthouse and WAVE. When accessibility became mandatory on a bank's products, nearly everything was already done. I also report, and fix where I can, accessibility bugs in the design systems I build on.",
+    study: "account-opening",
+    linkText: "See it in the banking work",
+  },
   {
     id: "ui-engineering",
-    name: "UI engineering and front-end architecture",
+    heading: "Front ends built to last",
+    paragraph:
+      "I lead front-end architecture: routing, permissions, reusable services and components, and CSS that scales. On BION I moved a large React codebase to TypeScript and redesigned its routing and permission model.",
     study: "bion-access",
+    linkText: "See it in BION / Access",
   },
   {
     id: "interaction",
-    name: "interaction and responsive design",
+    heading: "Every state, every screen",
+    paragraph:
+      "A mock-up shows one state at one width. I design and build the rest: loading, empty, error, disabled and focus, and layouts that hold from a phone to a wide screen. On BION that meant patterns for complex operational screens that go beyond tables.",
     study: "bion-access",
+    linkText: "See the BION / Access patterns",
   },
   {
     id: "collaboration",
-    name: "working across design, product and engineering",
+    heading: "Between design, product and engineering",
+    paragraph:
+      "I work in the overlap. On BION I shaped UI and UX in weekly product meetings. On a bank's products, product owners asked me to design new screens from established patterns and iterate them in code, instead of waiting for a design handoff.",
     study: "account-opening",
+    linkText: "See how the banking work grew",
   },
   // No Case study shows this one (owner decision), so it renders without a link.
-  { id: "ai", name: "how I use AI" },
-] as const satisfies readonly Capability[];
+  {
+    id: "ai",
+    heading: "How I use AI",
+    paragraph:
+      "I use AI agents to move faster, not to decide for me. On a bank's projects, an Angular MCP server helped keep the code to the new architecture's practices. This Site is built with agents that implement, review and check each page in a browser, while I write or approve every word and make every design call.",
+  },
+];
 
-/** Outbound links; each href is a placeholder until the owner supplies the real URL. */
+/** Outbound links with their link text. */
 export const aboutLinks = [
-  { id: "cv", name: "CV PDF", href: "https://example.com/PLACEHOLDER-cv.pdf" },
+  {
+    id: "cv",
+    text: "Download my CV (PDF)",
+    href: "/joao-santos-cv.pdf",
+  },
   {
     id: "github",
-    name: "GitHub",
-    href: "https://example.com/PLACEHOLDER-github-profile",
+    text: "GitHub",
+    href: "https://github.com/jpsantos7",
   },
   {
     id: "linkedin",
-    name: "LinkedIn",
-    href: "https://example.com/PLACEHOLDER-linkedin-profile",
+    text: "LinkedIn",
+    href: "https://www.linkedin.com/in/jpsantosdesign/",
   },
 ] as const;

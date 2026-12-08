@@ -1,7 +1,8 @@
 ---
 // Home, in the decided order (013, 056): hero (name, title, intro, portrait), Positioning
 // line, a Project card per published Case study, About teaser, Contact prompt last. No call
-// to action at the top. Every word below is a PLACEHOLDER until the owner's copy (ticket 049).
+// to action at the top. The words are the owner's copy (ticket 049); the portrait alt is a
+// PLACEHOLDER until ticket 045.
 // JSON-LD (Person + WebSite) is emitted here only, through the layout's head slot.
 import { getCollection } from "astro:content";
 import HeroPortrait from "../components/HeroPortrait.astro";
@@ -24,8 +25,7 @@ const jsonLd = serializeJsonLd(
 ---
 
 <Base
-  title="PLACEHOLDER: home page title"
-  description="PLACEHOLDER: home meta description"
+  description="I'm João Santos, a Design Engineer in Lisbon. I build accessible interfaces and design systems, and carry design intent into production."
   home
 >
   <script slot="head" type="application/ld+json" set:html={jsonLd} />
@@ -37,8 +37,8 @@ const jsonLd = serializeJsonLd(
           <span class="home-role rise-on-load">Design Engineer</span>
         </h1>
         <p class="home-intro rise-on-load">
-          <!-- PLACEHOLDER: Home intro; introduces "JP" once -->
-          PLACEHOLDER: Home intro, introduces JP once
+          Hi, I'm João, JP for short. I finesse the overlap between design and
+          engineering, from prototype to production-ready code.
         </p>
       </div>
       <HeroPortrait src={aboutPortrait.image} alt={aboutPortrait.alt} />
@@ -47,8 +47,8 @@ const jsonLd = serializeJsonLd(
 
   <div class="wrapper home-sections">
     <p class="home-positioning" data-section="positioning">
-      <!-- PLACEHOLDER: Positioning line (names accessibility and design systems, per 056) -->
-      PLACEHOLDER: Positioning line
+      I build accessible interfaces and the design systems behind them, so
+      design decisions ship sooner, with less risk and code quality that lasts.
     </p>
 
     <section
@@ -56,10 +56,7 @@ const jsonLd = serializeJsonLd(
       data-section="work"
       aria-labelledby="home-work-heading"
     >
-      <h2 id="home-work-heading">
-        <!-- PLACEHOLDER: selected work section heading -->
-        PLACEHOLDER: Work heading
-      </h2>
+      <h2 id="home-work-heading">Selected work</h2>
       <!-- list-plain strips list semantics in Safari, so role="list" is not redundant there -->
       <!-- [html-validate-disable-next no-redundant-role -- Safari drops list semantics under list-style: none] -->
       {/* eslint-disable-next-line astro/jsx-a11y/no-redundant-roles */}
@@ -96,19 +93,15 @@ const jsonLd = serializeJsonLd(
       data-section="about"
       aria-labelledby="home-about-heading"
     >
-      <h2 id="home-about-heading">
-        <!-- PLACEHOLDER: About teaser heading -->
-        PLACEHOLDER: About teaser heading
-      </h2>
+      <h2 id="home-about-heading">From industrial design to code</h2>
       <p>
-        <!-- PLACEHOLDER: About teaser, a few sentences -->
-        PLACEHOLDER: About teaser
+        I studied industrial design, then communication design and new media,
+        and found my way into front end. Since 2017 I've been at Premium Minds
+        in Lisbon, leading the front end of banking, insurance and
+        parking-operations products.
       </p>
       <p>
-        <a href="/about">
-          <!-- PLACEHOLDER: link text to About -->
-          PLACEHOLDER: link to About
-        </a>
+        <a href="/about">More about me</a>
       </p>
     </section>
 
@@ -117,19 +110,13 @@ const jsonLd = serializeJsonLd(
       data-section="contact"
       aria-labelledby="home-contact-heading"
     >
-      <h2 id="home-contact-heading">
-        <!-- PLACEHOLDER: Contact prompt heading -->
-        PLACEHOLDER: Contact prompt heading
-      </h2>
+      <h2 id="home-contact-heading">Let's talk</h2>
       <p>
-        <!-- PLACEHOLDER: Contact prompt -->
-        PLACEHOLDER: Contact prompt
+        Hiring for a design engineering or front-end role? I'd like to hear
+        about it.
       </p>
       <p>
-        <a href="/contact">
-          <!-- PLACEHOLDER: link text to Contact (the page arrives with ticket 041) -->
-          PLACEHOLDER: link to Contact
-        </a>
+        <a href="/contact">Get in touch</a>
       </p>
     </section>
   </div>

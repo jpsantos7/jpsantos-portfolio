@@ -10,13 +10,9 @@ import { THEME_SCRIPT } from "../scripts/theme-init";
 import { cardForPage, ogAlt, ogImageUrl, ogSlug } from "../utils/og-card";
 import { canonicalUrl, pageTitle } from "../utils/seo";
 
-interface Props {
-  /** Page name; the layout adds ` — JP Santos`. Ignored on Home. */
-  title: string;
+interface Common {
   /** Meta description, owner-written. Required: a missing one fails the build. */
   description: string;
-  /** Home gets the `JP Santos — Design Engineer` title. */
-  home?: boolean;
   /** Adds `noindex` and drops the canonical (404, "message sent"). */
   noindex?: boolean;
   /** OG card headline when it differs from `title` (Contact's title can carry `Error: `). */
@@ -25,8 +21,22 @@ interface Props {
   ogSubtitle?: string;
 }
 
+type Props = Common &
+  (
+    | {
+        /** Home gets the `JP Santos — Design Engineer` title, so it takes no `title`. */
+        home: true;
+        title?: never;
+      }
+    | {
+        home?: false;
+        /** Page name; the layout adds ` — JP Santos`. */
+        title: string;
+      }
+  );
+
 const {
-  title,
+  title = "",
   description,
   home = false,
   noindex = false,
@@ -34,10 +44,19 @@ const {
   ogSubtitle,
 } = Astro.props;
 
+const pageLabel = home ? "Home" : `page title: "${title}"`;
+
 if (typeof description !== "string" || description.trim() === "") {
-  throw new Error(
-    `Base layout: "description" is required (page title: "${title}").`,
-  );
+  throw new Error(`Base layout: "description" is required (${pageLabel}).`);
+}
+
+// Not trimmed: any title on Home, even blank, is a mistake.
+if (home && title !== "") {
+  throw new Error(`Base layout: Home takes no "title"; it has its own.`);
+}
+
+if (!home && title.trim() === "") {
+  throw new Error(`Base layout: "title" is required on every page but Home.`);
 }
 
 const fullTitle = pageTitle(title, { home });

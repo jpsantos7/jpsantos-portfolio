@@ -15,6 +15,28 @@ const render = async (
 };
 
 describe("Base layout head", () => {
+  it("rejects a title on Home", async () => {
+    await expect(
+      render({ title: "x", description: "d", home: true }, "/"),
+    ).rejects.toThrow(/Home takes no "title"/);
+  });
+
+  it("rejects a whitespace-only title on Home too", async () => {
+    await expect(
+      render({ title: " ", description: "d", home: true } as never, "/"),
+    ).rejects.toThrow(/Home takes no "title"/);
+  });
+
+  it("names Home, not an empty title, in the description error", async () => {
+    await expect(render({ home: true, description: "" }, "/")).rejects.toThrow(
+      /\(Home\)/,
+    );
+  });
+
+  it("needs a title on every page but Home", async () => {
+    await expect(render({ description: "d" })).rejects.toThrow(/"title"/);
+  });
+
   it("renders title, description, canonical and social tags", async () => {
     const html = await render({ title: "About", description: "A description" });
     expect(html).toContain('<html lang="en-GB"');
@@ -33,10 +55,7 @@ describe("Base layout head", () => {
   });
 
   it("uses the Home title and a slashless canonical on /", async () => {
-    const html = await render(
-      { title: "x", description: "d", home: true },
-      "/",
-    );
+    const html = await render({ description: "d", home: true }, "/");
     expect(html).toContain("<title>JP Santos — Design Engineer</title>");
     expect(html).toContain('rel="canonical" href="https://jpsantos.eu"');
   });
@@ -79,10 +98,7 @@ describe("Base layout OG image meta", () => {
   });
 
   it("Home and the noindex pages use the Home card", async () => {
-    const home = await render(
-      { title: "x", description: "d", home: true },
-      "/",
-    );
+    const home = await render({ description: "d", home: true }, "/");
     expect(home).toContain("https://jpsantos.eu/og/home.png");
     expect(home).toContain(
       'property="og:image:alt" content="João Santos: Design Engineer"',

@@ -1,8 +1,9 @@
 ---
 // /about: a full-width Photo band with the title on ink bars, then the bio with the portrait,
 // Experience, "How I work" (six capability sections, each linking to its Case study), links,
-// and the Colophon last (the footer links to #colophon). Every word is a PLACEHOLDER until
-// the owner's copy (ticket 049); the structure is decided in 013 and 056. No skills list.
+// and the Colophon last (the footer links to #colophon). The words are the owner's copy
+// (ticket 049); the structure is decided in 013 and 056. No skills list. Still PLACEHOLDERs
+// until ticket 045: the band's credit (data/about.ts), the portrait alt and the band label.
 import { getCollection } from "astro:content";
 import Figure from "../components/Figure.astro";
 import Photo from "../components/Photo.astro";
@@ -24,13 +25,16 @@ const published = publishedCaseStudies(allStudies, { production });
 
 const credits = colophonCredits({
   band: aboutBand,
-  bandLabel: "PLACEHOLDER: what the About band Photo shows",
+  bandLabel: aboutBand.label,
   caseStudies: allStudies,
   production,
 });
 ---
 
-<Base title={pageNames.about} description="PLACEHOLDER: About meta description">
+<Base
+  title={pageNames.about}
+  description="How I went from industrial design to design engineering, where I've worked, and how I build accessible interfaces and design systems."
+>
   <header class="about-band">
     <Photo
       src={aboutBand.image}
@@ -40,35 +44,33 @@ const credits = colophonCredits({
     />
     <div class="wrapper about-band-text">
       <h1 class="about-title">
-        <span>
-          <!-- PLACEHOLDER: About page heading -->
-          PLACEHOLDER: About heading
-        </span>
+        <span>Hi, I'm João</span>
       </h1>
       <p class="about-lead">
-        <span>
-          <!-- PLACEHOLDER: About intro line on the band -->
-          PLACEHOLDER: About intro line
-        </span>
+        <span>Design Engineer in Lisbon, working where design meets code.</span>
       </p>
     </div>
   </header>
 
   <div class="wrapper region about-sections">
     <section class="about-bio" aria-labelledby="about-bio-heading">
-      <h2 id="about-bio-heading">
-        <!-- PLACEHOLDER: Bio section heading -->
-        PLACEHOLDER: Bio heading
-      </h2>
+      <h2 id="about-bio-heading">From furniture to front end</h2>
       <div class="about-bio-layout">
         <div class="flow">
           <p>
-            <!-- PLACEHOLDER: bio, professional story first (industrial design to design engineering) -->
-            PLACEHOLDER: bio, professional story
+            My bachelor's was in industrial design at the Faculty of Fine Arts,
+            University of Lisbon: furniture and equipment. A master's in
+            communication design and new media at the same faculty moved me to
+            the screen, and from 2011 I was designing interfaces and building
+            them, first at Byclosure, then at Premium Minds from 2017. Over time
+            the two halves became one job: design engineering, carrying design
+            intent into production-ready interfaces, with the states, the
+            accessibility and the systems a mock-up leaves out.
           </p>
           <p>
-            <!-- PLACEHOLDER: bio, one short personal paragraph -->
-            PLACEHOLDER: bio, personal paragraph
+            My love of building things started with musical instruments and
+            comics (a weird combo, I know). When I'm not in front of a screen,
+            I'm usually on my bicycle.
           </p>
         </div>
         <Figure src={aboutPortrait.image} alt={aboutPortrait.alt} />
@@ -76,43 +78,42 @@ const credits = colophonCredits({
     </section>
 
     <section class="flow" aria-labelledby="about-experience-heading">
-      <h2 id="about-experience-heading">
-        <!-- PLACEHOLDER: Experience section heading -->
-        PLACEHOLDER: Experience heading
-      </h2>
+      <h2 id="about-experience-heading">Experience</h2>
       <p>
-        <!-- PLACEHOLDER: Premium Minds in detail -->
-        PLACEHOLDER: experience, Premium Minds
+        <strong>Premium Minds, Lisbon. Design Engineer, 2017 to now.</strong> I
+        lead front-end architecture and implementation for enterprise web
+        products. For a large bank, since 2021, I've led the Angular, TypeScript
+        and CSS architecture of insurance and banking journeys, moved them from
+        monolithic apps to micro-frontends, and built foundations that other
+        teams now start their projects from. Accessibility is part of the work
+        from the start: WCAG AA, keyboard and focus handling, checked with axe,
+        NVDA, Lighthouse and WAVE. For BION, the platform behind Telpark's car
+        parks (2019–2024), I led the front end of its operator back office,
+        moved a large React codebase to TypeScript, and built the Access design
+        system with the product managers and the UI/UX team. I've also turned
+        that design work into a package for an urban-mobility portal, and an
+        email builder that other teams now use.
       </p>
       <p>
-        <!-- PLACEHOLDER: earlier roles in one line, education in one line -->
-        PLACEHOLDER: experience, earlier roles and education
+        Before that, from 2011 to 2017, I was a front-end developer and UX/UI
+        designer at Byclosure, on client projects and on its Easy Easy Apps
+        platform. Education: a master's in communication design and new media
+        (2009–2012) and a bachelor's in industrial design (2005–2009), both at
+        the Faculty of Fine Arts, University of Lisbon.
       </p>
     </section>
 
     <section class="flow" aria-labelledby="about-work-heading">
-      <h2 id="about-work-heading">
-        <!-- PLACEHOLDER: How I work section heading -->
-        PLACEHOLDER: How I work heading
-      </h2>
+      <h2 id="about-work-heading">How I work</h2>
       {capabilities.map((c) => {
         const study = capabilityStudy(c, published);
         return (
           <section class="about-capability flow" data-capability={c.id}>
-            <h3>
-              <!-- PLACEHOLDER: capability heading -->
-              {`PLACEHOLDER: capability heading, ${c.name}`}
-            </h3>
-            <p>
-              <!-- PLACEHOLDER: one paragraph on the capability -->
-              {`PLACEHOLDER: paragraph, ${c.name}`}
-            </p>
-            {study && (
+            <h3>{c.heading}</h3>
+            <p>{c.paragraph}</p>
+            {study && c.linkText && (
               <p>
-                <a href={`/work/${study.id}`}>
-                  <!-- PLACEHOLDER: link text to the Case study that shows the capability -->
-                  {`PLACEHOLDER: link to the Case study, ${c.name}`}
-                </a>
+                <a href={`/work/${study.id}`}>{c.linkText}</a>
               </p>
             )}
           </section>
@@ -121,16 +122,12 @@ const credits = colophonCredits({
     </section>
 
     <section class="flow" aria-labelledby="about-links-heading">
-      <h2 id="about-links-heading">
-        <!-- PLACEHOLDER: links section heading -->
-        PLACEHOLDER: Links heading
-      </h2>
+      <h2 id="about-links-heading">Elsewhere</h2>
       <ul class="list-plain cluster" data-links>
         {aboutLinks.map((l) => (
           <li>
             <a href={l.href} data-link={l.id}>
-              <!-- PLACEHOLDER: link text -->
-              {`PLACEHOLDER: ${l.name} link text`}
+              {l.text}
             </a>
           </li>
         ))}
@@ -142,18 +139,16 @@ const credits = colophonCredits({
       class="flow about-colophon"
       aria-labelledby="about-colophon-heading"
     >
-      <h2 id="about-colophon-heading">
-        <!-- PLACEHOLDER: Colophon section heading -->
-        PLACEHOLDER: Colophon heading
-      </h2>
+      <h2 id="about-colophon-heading">Colophon</h2>
       <p>
-        <!-- PLACEHOLDER: Colophon intro (how the Site is built, fonts, hosting) -->
-        PLACEHOLDER: Colophon intro
+        This Site is built with Astro and hosted on Netlify, with CUBE CSS, no
+        CSS framework and no JavaScript a page needs to work. Headings are set
+        in Bricolage Grotesque, body text in Geist, labels in Geist Mono and
+        emphasis in Fraunces Italic, all self-hosted under the SIL Open Font
+        License. It aims to meet WCAG 2.2 AA. I built it with AI agents, as
+        described under How I use AI.
       </p>
-      <h3 class="label">
-        <!-- PLACEHOLDER: Photo credits subheading -->
-        PLACEHOLDER: Photo credits heading
-      </h3>
+      <h3 class="label">Photo credits</h3>
       <ul class="list-plain flow" data-credits>
         {credits.map((c) => (
           <li>
