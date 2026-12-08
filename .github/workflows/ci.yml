@@ -46,7 +46,12 @@ jobs:
       # font fallback faces in src/css/global/fonts.css use in place of Arial, Times
       # New Roman and Courier New, and which e2e/font-swap.spec.ts needs.
       - run: npx playwright install --with-deps
+      # A pull request into `production` must not ship PLACEHOLDERs: the build
+      # step scripts/placeholder-scan.mjs fails strictly (the Netlify production
+      # deploy gets the same from CONTEXT=production).
       - run: npm run check
+        env:
+          PLACEHOLDER_STRICT: ${{ github.base_ref == 'production' && '1' || '' }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:

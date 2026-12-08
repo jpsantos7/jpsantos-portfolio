@@ -45,7 +45,7 @@
     "predev": "node src/css-utils/build-tokens.mjs && node scripts/check-media-sizes.mjs",
     "dev": "astro dev",
     "prebuild": "node src/css-utils/build-tokens.mjs && node scripts/check-media-sizes.mjs",
-    "build": "astro build && node scripts/noindex-headers.mjs dist",
+    "build": "astro build && node scripts/noindex-headers.mjs dist && node scripts/placeholder-scan.mjs",
     "preview": "astro preview",
     "lint": "eslint .",
     "format": "prettier --write .",
