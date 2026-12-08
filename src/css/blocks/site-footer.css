@@ -17,7 +17,7 @@ they stay identifiable.
   text-decoration: none;
 }
 
-/* PLACEHOLDER (owner's call): provisional label size, from the prototype (.75rem). */
+/* Label size, from the prototype (.75rem). */
 .site-footer-label {
   display: block;
   font-size: 0.75rem;
@@ -27,9 +27,8 @@ they stay identifiable.
   font-family: var(--font-heading);
   font-weight: var(--weight-heading);
 
-  /* PLACEHOLDER (owner's call): provisional size, the largest type token (the
-     prototype's --step-6 is larger, up to 17rem). Leading is --leading-tight, not
-     the prototype's .86. */
+  /* Size: the largest type token (the prototype's --step-6 is larger, up to 17rem).
+     Leading is --leading-tight, not the prototype's .86. */
   font-size: var(--size-step-6);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-display);
@@ -40,8 +39,7 @@ they stay identifiable.
 }
 
 .site-footer-row {
-  /* PLACEHOLDER (owner's call): provisional space above the row, from the prototype
-     (--space-l). */
+  /* Space above the row, from the prototype (--space-l). */
   --flow-space: var(--space-l);
 
   font-size: 0.75rem;
@@ -50,7 +48,7 @@ they stay identifiable.
 .site-footer-row a {
   display: inline-block;
 
-  /* PLACEHOLDER (owner's call): provisional link padding (keeps targets at 24px). */
+  /* Link padding keeps targets at 24px. */
   padding-block: var(--space-3xs);
   min-block-size: 1.5rem;
 }
@@ -60,7 +58,7 @@ they stay identifiable.
 }
 
 .site-footer-cta a:hover {
-  /* PLACEHOLDER (owner's call): provisional thin underline, from the prototype. */
+  /* Thin underline, from the prototype. */
   text-decoration-thickness: 0.05em;
   text-underline-offset: 0.08em;
 }

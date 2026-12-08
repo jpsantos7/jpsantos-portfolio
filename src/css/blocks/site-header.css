@@ -13,16 +13,15 @@ hairline once the page scrolls (decision 008).
   background: var(--color-bg);
   border-block-end: 1px solid var(--color-line);
 
-  /* PLACEHOLDER (owner's call): provisional header padding. */
+  /* Header padding. */
   padding-block: var(--space-xs);
 
-  /* PLACEHOLDER (owner's call, carried over from ticket 031): provisional mark size,
-     taken from the space scale. */
+  /* Mark size, taken from the space scale (owner's decision, ticket 068). */
   --mark-size: var(--space-xl);
 }
 
 /*
-PLACEHOLDER (owner's call): provisional height breakpoint. A short viewport (400% zoom on
+Height breakpoint. A short viewport (400% zoom on
 a laptop is 320x256) cannot spare a sticky header, so it scrolls away there (WCAG 1.4.10,
 2.4.11). scroll-padding keeps anchor and focus targets clear of the sticky header.
 
@@ -119,14 +118,14 @@ e2e/layout.spec.ts fails when a new label or toggle outgrows them.
 }
 
 .site-header nav a {
-  /* PLACEHOLDER (owner's call): provisional nav link padding. */
+  /* Nav link padding. */
   padding-block: var(--space-3xs);
 }
 
 .site-header nav a:hover {
   text-decoration: underline;
 
-  /* PLACEHOLDER (owner's call): provisional underline offset, from the 008 prototype. */
+  /* Underline offset, from the 008 prototype. */
   text-underline-offset: 0.3em;
 }
 

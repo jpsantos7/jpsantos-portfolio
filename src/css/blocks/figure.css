@@ -26,7 +26,7 @@ CUSTOM PROPERTIES
   max-inline-size: var(--figure-column);
 }
 
-/* PLACEHOLDER (owner's call): provisional caption spacing and colour, existing tokens only.
+/* Caption spacing and colour, existing tokens only.
    No caption type size is set, so it inherits the body size. */
 .figure-caption {
   margin-block-start: var(--space-xs);

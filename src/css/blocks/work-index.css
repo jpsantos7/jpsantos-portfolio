@@ -9,7 +9,7 @@ the title underline fading in) apply only where hover is real. Under prefers-red
 the colour reveal and the underline still switch, instantly; only the zoom and the fades are
 removed. A filtered image never animates position: scale only.
 
-Easing, durations and underline values are tokens in variables.css (provisional).
+Easing, durations and underline values are tokens in variables.css.
 */
 .work-list {
   display: grid;

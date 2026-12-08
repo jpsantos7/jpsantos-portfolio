@@ -1,7 +1,7 @@
 /*
-Contact page (src/pages/contact.astro, ticket 041). Only existing tokens: the field look,
-the error colour treatment and the sizes are PLACEHOLDERs for the owner's design call
-(protocol rule 4). Focus uses the global :focus-visible ring; nothing here replaces it.
+Contact page (src/pages/contact.astro, ticket 041). Only existing tokens. The field look,
+error treatment and sizes are the owner's decision (ticket 068). Focus uses the global
+:focus-visible ring; nothing here replaces it.
 */
 
 /* The form's width is the existing single-column measure (--figure-column, 40rem). */
@@ -9,7 +9,7 @@ the error colour treatment and the sizes are PLACEHOLDERs for the owner's design
   max-inline-size: var(--figure-column);
 }
 
-/* PLACEHOLDER (owner's call): provisional field look, a 1px border in the text colour. */
+/* Field look: a 1px border in the text colour. */
 .contact-form :is(input:not([type="hidden"]), textarea) {
   display: block;
   inline-size: 100%;
@@ -20,9 +20,8 @@ the error colour treatment and the sizes are PLACEHOLDERs for the owner's design
   border: 1px solid currentcolor;
 }
 
-/* PLACEHOLDER (owner's call): provisional error look. No colour alone: a thicker border,
-   and the message text sits beside the field. Same specificity as the field rule above, so it
-   must stay after it to win. */
+/* Error look. No colour alone: a thicker border, and the message text sits below the
+   field. Same specificity as the field rule above, so it must stay after it to win. */
 .contact-form :is(input, textarea)[aria-invalid="true"] {
   border-inline-start-width: var(--space-2xs);
 }
@@ -42,7 +41,7 @@ the error colour treatment and the sizes are PLACEHOLDERs for the owner's design
   border-inline-start-width: var(--space-2xs);
 }
 
-/* PLACEHOLDER (owner's call): provisional send button look. */
+/* Send button look. */
 .contact-send {
   padding: var(--space-xs) var(--space-m);
   font: inherit;

@@ -9,8 +9,8 @@ stays, shortened to 0.15s (decisions 008 and 009).
 */
 
 /*
-PLACEHOLDER (owner's call): provisional button look, from the 009 prototype: 2.25rem (36px)
-round button (above the 24px minimum target, WCAG 2.5.8) with a 1px border in the text colour.
+Button look, from the 009 prototype: a 2.25rem (36px) round button (above the 24px
+minimum target, WCAG 2.5.8) with a 1px border in the text colour.
 */
 .theme-toggle {
   display: none;
@@ -29,12 +29,12 @@ round button (above the 24px minimum target, WCAG 2.5.8) with a 1px border in th
   display: inline-grid;
 }
 
-/* PLACEHOLDER (owner's call): provisional hover fill, the card colour. */
+/* Hover fill: the card colour. */
 .theme-toggle:hover {
   background: var(--color-card);
 }
 
-/* PLACEHOLDER (owner's call): provisional icon size, from the 009 prototype. */
+/* Icon size, from the 009 prototype. */
 .theme-toggle svg {
   inline-size: 1.1rem;
   block-size: 1.1rem;
@@ -53,7 +53,7 @@ round button (above the 24px minimum target, WCAG 2.5.8) with a 1px border in th
 }
 
 /*
-PLACEHOLDER (owner's call): provisional theme crossfade timing, taken from the 009 prototype
+Theme crossfade timing, taken from the 009 prototype
 (old page out 0.2s, new page in 0.25s). Only the 0.15s reduced-motion value is fixed by the
 decisions. The easing is the one ease-out curve of decision 008.
 */

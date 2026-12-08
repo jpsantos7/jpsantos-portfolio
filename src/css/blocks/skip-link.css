@@ -3,7 +3,7 @@
   position: absolute;
   z-index: 20;
 
-  /* PLACEHOLDER (owner's call): provisional offset, padding and stacking of the revealed link. */
+  /* Offset, padding and stacking of the revealed link: owner's decision (ticket 068). */
   inset-block-start: var(--space-2xs);
   inset-inline-start: var(--space-2xs);
   padding: var(--space-xs) var(--space-s);

@@ -1,6 +1,6 @@
 import { z } from "astro/zod";
 
-/** "About 6" in decision 006; 6 is provisional. */
+/** "About 6" in decision 006; the owner set 6 (ticket 068). */
 const STACK_MAX = 6;
 
 type ImageShape = { width: number; height: number };
