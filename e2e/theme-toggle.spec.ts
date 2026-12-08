@@ -135,6 +135,36 @@ test.describe("theme toggle", () => {
     await expect.poll(() => bg(page)).toBe(before);
   });
 
+  test("rapid toggling throws nothing and ends on the last choice", async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (m) => {
+      if (m.type() === "error") errors.push(m.text());
+    });
+    await page.emulateMedia({
+      colorScheme: "light",
+      reducedMotion: "no-preference",
+    });
+    await page.goto("/");
+    await page.evaluate(() => {
+      const b = document.querySelector<HTMLElement>("[data-theme-toggle]")!;
+      for (let i = 0; i < 5; i++) b.click();
+    });
+    await expect.poll(() => bg(page)).toBe(DARK);
+    await expect(toggle(page)).toHaveAttribute("aria-pressed", "true");
+    expect(await stored(page)).toBe("dark");
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          document.documentElement.classList.contains("theme-fade"),
+        ),
+      )
+      .toBe(false);
+    expect(errors).toEqual([]);
+  });
+
   test("crossfades, and shortens to 0.15s under reduced motion", async ({
     page,
     browserName,

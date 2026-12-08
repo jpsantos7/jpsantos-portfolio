@@ -50,7 +50,8 @@ try { s ? localStorage.setItem(K, s) : localStorage.removeItem(K); } catch {}
 if (!document.startViewTransition) return go();
 d.classList.add("theme-fade");
 const v = (t = document.startViewTransition(go));
-const end = () => { if (t == v) d.classList.remove("theme-fade"); };
+const end = () => t == v && d.classList.remove("theme-fade");
+v.ready.catch(end);
 v.finished.then(end, end);
 });
 })();

@@ -38,18 +38,25 @@ function run(opts: {
     },
   };
   // Each fake transition runs its update callback at once (as browsers do, even when
-  // skipped) and settles `finished` on demand: resolve() or reject() (a skipped one).
+  // skipped) and settles on demand: resolve() ends it; reject() skips it, which rejects
+  // `ready` and fulfils `finished` (the update callback succeeded), as the View Transitions spec says.
   const transitions: { resolve: () => void; reject: () => void }[] = [];
   const startViewTransition = (cb: () => void) => {
     cb();
     let resolve!: () => void;
-    let reject!: () => void;
-    const finished = new Promise<void>((res, rej) => {
+    let skip!: (e: unknown) => void;
+    const finished = new Promise<void>((res) => {
       resolve = res;
-      reject = () => rej(new DOMException("skipped", "AbortError"));
     });
+    const ready = new Promise<void>((_, rej) => {
+      skip = rej;
+    });
+    const reject = () => {
+      skip(new DOMException("skipped", "AbortError"));
+      resolve();
+    };
     transitions.push({ resolve, reject });
-    return { finished };
+    return { ready, finished };
   };
   const document = {
     ...(opts.transitions ? { startViewTransition } : {}),
