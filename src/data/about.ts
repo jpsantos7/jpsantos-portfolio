@@ -1,17 +1,18 @@
 // About page data: the stock band's credit, the capabilities (order, copy and the Case study
 // each links to), and the outbound links with their link text. The links are real (owner,
-// ticket 049); the band credit and the portrait alt stay PLACEHOLDERs until ticket 045.
-import band from "../assets/about/band-stand-in.jpg";
+// ticket 049); the band label and the portrait alt stay PLACEHOLDERs until the owner writes them.
+import band from "../assets/about/band.jpg";
 import portrait from "../assets/about/portrait-stand-in.jpg";
 
 /** The About band: a stock Photo, credited in the Colophon like a Cover. */
 export const aboutBand = {
   image: band,
-  focalPoint: { x: 50, y: 50 },
+  focalPoint: { x: 50, y: 60 },
   /** What the Photo shows, for its credit line in the Colophon. */
   label: "PLACEHOLDER: what the About band Photo shows",
-  sourceUrl: "https://example.com/PLACEHOLDER-stand-in-band-source",
-  photographer: "PLACEHOLDER: photographer of the stand-in About band",
+  sourceUrl:
+    "https://unsplash.com/photos/macbook-pro-on-top-of-brown-table-1SAnrIxw5OY",
+  photographer: "Kari Shea",
 };
 
 /**

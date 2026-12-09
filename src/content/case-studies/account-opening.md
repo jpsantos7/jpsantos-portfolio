@@ -25,10 +25,10 @@ stack:
 cover:
   image: "./account-opening-cover.jpg"
   focalPoint:
-    x: 50
-    y: 50
-  sourceUrl: "https://example.com/PLACEHOLDER-stand-in-cover-source"
-  photographer: "PLACEHOLDER: photographer of the stand-in cover"
+    x: 82
+    y: 62
+  sourceUrl: "https://unsplash.com/photos/person-holding-white-android-smartphone-in-white-shirt-q8U1YgBaRQk"
+  photographer: "NordWood Themes"
 order: 2
 draft: false
 ---

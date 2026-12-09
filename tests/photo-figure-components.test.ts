@@ -45,8 +45,8 @@ describe("Photo", () => {
       crop: "cover",
       focalPoint: { x: 50, y: 50 },
     });
-    // 2880x1800 is ratio 1.6: the cover draws max(100vw, 160svh) wide.
-    expect(html).toContain('sizes="max(100vw, 160svh)"');
+    // The fixture cover is 3200x2133 (ratio 1.5002): it draws max(100vw, 150.02svh) wide.
+    expect(html).toContain('sizes="max(100vw, 150.02svh)"');
   });
 
   it("marks only the eager Photo fetchpriority high", async () => {

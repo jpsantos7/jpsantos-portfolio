@@ -147,7 +147,7 @@ test("the Colophon is the last section and credits every cover and the band", as
     "utf8",
   );
   const field = (key: string) =>
-    new RegExp(`${key}: "(.+?)"`).exec(data)?.[1] ?? "";
+    new RegExp(`${key}:\\s*"(.+?)"`).exec(data)?.[1] ?? "";
   const band = {
     sourceUrl: field("sourceUrl"),
     photographer: field("photographer"),
@@ -158,7 +158,7 @@ test("the Colophon is the last section and credits every cover and the band", as
       .first()
       .evaluate((e) => [e.getAttribute("href"), e.textContent?.trim()]),
   ).toEqual([band.sourceUrl, band.photographer]);
-  // Stand-in sources repeat one URL, so compare the whole list, not one link per URL.
+  // Every Case study credit is in the list, each with its own URL and photographer.
   const shown = await credits.evaluateAll((els) =>
     els.map((e) => [e.getAttribute("href"), e.textContent?.trim()]),
   );

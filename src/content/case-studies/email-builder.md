@@ -19,10 +19,10 @@ stack:
 cover:
   image: "./email-builder-cover.jpg"
   focalPoint:
-    x: 50
+    x: 45
     y: 50
-  sourceUrl: "https://example.com/PLACEHOLDER-stand-in-cover-source"
-  photographer: "PLACEHOLDER: photographer of the stand-in cover"
+  sourceUrl: "https://unsplash.com/photos/glasses-pencil-and-note-on-yellow-envelope-C2yJnLEtb74"
+  photographer: "Cht Gsml"
 sources:
   - label: "PLACEHOLDER: first source label"
     url: "https://example.com/PLACEHOLDER-stand-in-source-1"

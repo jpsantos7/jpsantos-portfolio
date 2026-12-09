@@ -25,10 +25,10 @@ stack:
 cover:
   image: "./portal-design-system-cover.jpg"
   focalPoint:
-    x: 50
-    y: 50
-  sourceUrl: "https://example.com/PLACEHOLDER-stand-in-cover-source"
-  photographer: "PLACEHOLDER: photographer of the stand-in cover"
+    x: 48
+    y: 40
+  sourceUrl: "https://unsplash.com/photos/a-parking-meter-sitting-on-the-side-of-a-road-h6FvuGNCnqA"
+  photographer: "John Cardamone"
 order: 3
 draft: false
 ---

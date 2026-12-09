@@ -27,10 +27,10 @@ sources:
 cover:
   image: "./bion-access-cover.jpg"
   focalPoint:
-    x: 50
-    y: 50
-  sourceUrl: "https://example.com/PLACEHOLDER-stand-in-cover-source"
-  photographer: "PLACEHOLDER: photographer of the stand-in cover"
+    x: 72
+    y: 55
+  sourceUrl: "https://unsplash.com/photos/parked-cars-in-underground-garage-orGJcWVI6js"
+  photographer: "Quilia"
 order: 1
 draft: false
 ---
