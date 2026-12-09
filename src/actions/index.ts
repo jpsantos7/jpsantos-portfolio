@@ -54,7 +54,7 @@ export const server = {
         apiKey: RESEND_API_KEY,
         apiUrl: resendUrl(RESEND_API_URL, DEPLOY_CONTEXT),
         from: CONTACT_FROM_ADDRESS ?? "",
-        to: CONTACT_PUBLIC_ADDRESS ?? "",
+        to: CONTACT_PUBLIC_ADDRESS,
         replyTo: values.email,
         ...email,
       });

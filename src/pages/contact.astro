@@ -3,7 +3,7 @@
 // `contact` Action; the POST response re-renders this page with the result: input kept, an
 // error summary first, a message beside each field, and an "Error:" title. Success is a 303 to
 // the prerendered /contact/sent (slashless, so Netlify adds no hop). No client JavaScript, no
-// sessions. Copy is owner-approved (ticket 050); only the public-address fallback is a PLACEHOLDER.
+// sessions. Copy is owner-approved (ticket 050).
 export const prerender = false;
 
 import { actions } from "astro:actions";
@@ -57,7 +57,7 @@ const token = !CONTACT_SIGNING_SECRET
     ? submitted
     : await signTimeTrap(CONTACT_SIGNING_SECRET, now);
 
-const publicAddress = CONTACT_PUBLIC_ADDRESS ?? "PLACEHOLDER: Public address";
+const publicAddress = CONTACT_PUBLIC_ADDRESS;
 
 const labels: Record<FieldName, string> = {
   name: "Name",

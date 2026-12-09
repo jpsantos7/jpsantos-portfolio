@@ -64,10 +64,12 @@ export default defineConfig({
         access: "public",
         optional: true,
       }),
+      // The address printed on /contact and the mail's recipient; the default is the
+      // owner's decision (2026-12-09), so no env var is needed in production.
       CONTACT_PUBLIC_ADDRESS: envField.string({
         context: "server",
         access: "public",
-        optional: true,
+        default: "hello@jpsantos.eu",
       }),
       // Only the e2e suite sets this, to a local stub of Resend; ignored in production.
       RESEND_API_URL: envField.string({
