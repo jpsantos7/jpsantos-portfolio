@@ -296,6 +296,27 @@ test.describe("Contact form pages", () => {
     expect(direct.status()).toBeLessThan(500);
   });
 
+  test("an Action error (wrong content type) re-renders the not-sent notice with status 200", async ({
+    request,
+  }) => {
+    const response = await request.post("/contact?_action=contact", {
+      headers: { "Content-Type": "text/plain" },
+      data: "name=x",
+    });
+    expect(response.status()).toBe(200);
+    expect(await response.text()).toContain("Your message was not sent");
+  });
+
+  test("an Action error (body over the size limit) re-renders the not-sent notice with status 200", async ({
+    request,
+  }) => {
+    const response = await request.post("/contact?_action=contact", {
+      form: { name: "x", email: "x@example.com", message: "a".repeat(1.5e6) },
+    });
+    expect(response.status()).toBe(200);
+    expect(await response.text()).toContain("Your message was not sent");
+  });
+
   test("a spelling of the path that skips the rate limit is a 404 and sends nothing", async ({
     request,
   }, testInfo) => {
