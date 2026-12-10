@@ -5,15 +5,16 @@ const stray = (method: string, url: string) =>
   isStrayActionRequest(method, url);
 
 describe("isStrayActionRequest", () => {
-  it("lets the three exact Contact paths through", () => {
-    for (const path of ["/contact", "/contact/", "/_actions/contact"]) {
+  it("lets the two exact Contact paths through", () => {
+    for (const path of ["/contact", "/_actions/contact"]) {
       expect(stray("POST", `http://x${path}`)).toBe(false);
       expect(stray("POST", `http://x${path}?_action=contact`)).toBe(false);
     }
   });
-  it("rejects other spellings of the path, which the edge rate limit does not see", () => {
+  it("rejects every other spelling of the path, including the slashed `/contact/` (not a route)", () => {
     for (const path of [
       "/c%6Fntact",
+      "/contact/",
       "/contact/index.html",
       "/Contact",
       "/contact//",

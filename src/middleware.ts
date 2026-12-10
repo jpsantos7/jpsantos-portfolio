@@ -14,7 +14,7 @@ const themeHash = crypto.subtle
 // Prerendered pages pass through at build time and get nothing here (they are static
 // files, headed by Netlify's `_headers`). Only on-demand responses are headed.
 export const onRequest = defineMiddleware(async (context, next) => {
-  // Before any route runs: an Action reached by a path the rate limit does not match is refused.
+  // Before any route runs: an Action reached by a non-canonical path is refused (second line behind the edge rate limit).
   if (isStrayActionRequest(context.request.method, context.request.url))
     return new Response(null, { status: 404 });
   const response = await next();
