@@ -1,8 +1,9 @@
 // About page data: the stock band's credit, the capabilities (order, copy and the Case study
 // each links to), and the outbound links with their link text. The links are real (owner,
-// ticket 049); the band label and the portrait alt stay PLACEHOLDERs until the owner writes them.
+// ticket 049); the band label, the portrait alt and the portrait credit stay PLACEHOLDERs
+// until the owner writes them.
 import band from "../assets/about/band.jpg";
-import portrait from "../assets/about/portrait-stand-in.jpg";
+import portrait from "../assets/about/portrait.jpg";
 
 /** The About band: a stock Photo, credited in the Colophon like a Cover. */
 export const aboutBand = {
@@ -16,12 +17,22 @@ export const aboutBand = {
 };
 
 /**
- * The owner's own photo (not stock, so no credit). A stand-in until ticket 045. About and
- * Home both show it, so the alt text lives here once.
+ * The owner's portrait, a Premium Minds photo (2017). About and Home both show it, so the alt
+ * text lives here once. The credit is recorded but not shown on the Site: no credit wording
+ * is approved yet, and the Colophon lists stock Photos only.
  */
 export const aboutPortrait = {
   image: portrait,
   alt: "PLACEHOLDER: portrait alt text, owner-written",
+  /** Copyright holder, from the file's metadata ("PREMIUM MINDS", "PMINDS.PT"). */
+  owner: "Premium Minds",
+  /**
+   * How the file was made (not shown): a 4:5 crop of the Premium Minds original (1200x800),
+   * upscaled 2x with AI (Real-ESRGAN, blended 50/50 with a Lanczos resize), metadata stripped.
+   */
+  edit: "4:5 crop of the Premium Minds original, AI upscaled 2x (Real-ESRGAN blended 50/50 with Lanczos)",
+  /** Visitor-facing credit, if any; the owner writes it. */
+  credit: "PLACEHOLDER: portrait credit, owner to write",
 };
 
 /** One "How I work" capability: its owner-written copy and the Case study that shows it. */
