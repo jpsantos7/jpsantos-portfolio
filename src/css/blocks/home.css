@@ -12,9 +12,10 @@ The Project card links like a Work row: the title's anchor is a .stretched-link,
 card, the focus ring wraps the card.
 
 CUSTOM PROPERTIES
---home-portrait-ratio (PROVISIONAL, owner to confirm): the portrait's frame, 4 / 3 on narrow
-  widths and 4 / 5 (the stand-in's own shape) from 48rem.
---home-portrait-position (PROVISIONAL): which part of the photo the narrow 4:3 crop keeps.
+--home-portrait-ratio: the portrait's frame, 4 / 3 on narrow widths and 4 / 5 (the owner's
+  portrait's own shape, so it is not cropped) from 48rem. Decided (045, 2026-12-11).
+--home-portrait-position: which part of the photo the narrow 4:3 crop keeps; 50% 30% balances
+  headroom and room under the chin. Decided (045, 2026-12-11).
 --home-bleed: the distance from the wrapper's content edge to the viewport edge.
 */
 .home-hero {
@@ -28,7 +29,7 @@ CUSTOM PROPERTIES
   align-items: center;
 
   --home-portrait-ratio: 4 / 3;
-  --home-portrait-position: 50% 20%;
+  --home-portrait-position: 50% 30%;
 }
 
 .home-hero-text {
