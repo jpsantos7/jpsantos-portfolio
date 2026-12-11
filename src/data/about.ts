@@ -1,7 +1,6 @@
-// About page data: the stock band's credit, the capabilities (order, copy and the Case study
-// each links to), and the outbound links with their link text. The links are real (owner,
-// ticket 049); the band label, the portrait alt and the portrait credit stay PLACEHOLDERs
-// until the owner writes them.
+// About page data: the stock band's credit, the portrait, the capabilities (order, copy and
+// the Case study each links to), and the outbound links with their link text. All words are
+// the owner's (tickets 045, 049).
 import band from "../assets/about/band.jpg";
 import portrait from "../assets/about/portrait.jpg";
 
@@ -9,8 +8,8 @@ import portrait from "../assets/about/portrait.jpg";
 export const aboutBand = {
   image: band,
   focalPoint: { x: 50, y: 60 },
-  /** What the Photo shows, for its credit line in the Colophon. */
-  label: "PLACEHOLDER: what the About band Photo shows",
+  /** Where the Photo appears (parallel to a Case study title), for its credit line in the Colophon. */
+  label: "About page",
   sourceUrl:
     "https://unsplash.com/photos/macbook-pro-on-top-of-brown-table-1SAnrIxw5OY",
   photographer: "Kari Shea",
@@ -18,12 +17,12 @@ export const aboutBand = {
 
 /**
  * The owner's portrait, a Premium Minds photo (2017). About and Home both show it, so the alt
- * text lives here once. The credit is recorded but not shown on the Site: no credit wording
- * is approved yet, and the Colophon lists stock Photos only.
+ * text lives here once. The Site shows no portrait credit (owner's choice); `owner` is
+ * recorded here only.
  */
 export const aboutPortrait = {
   image: portrait,
-  alt: "PLACEHOLDER: portrait alt text, owner-written",
+  alt: "João Santos",
   /** Copyright holder, from the file's metadata ("PREMIUM MINDS", "PMINDS.PT"). */
   owner: "Premium Minds",
   /**
@@ -31,8 +30,6 @@ export const aboutPortrait = {
    * upscaled 2x with AI (Real-ESRGAN, blended 50/50 with a Lanczos resize), metadata stripped.
    */
   edit: "4:5 crop of the Premium Minds original, AI upscaled 2x (Real-ESRGAN blended 50/50 with Lanczos)",
-  /** Visitor-facing credit, if any; the owner writes it. */
-  credit: "PLACEHOLDER: portrait credit, owner to write",
 };
 
 /** One "How I work" capability: its owner-written copy and the Case study that shows it. */

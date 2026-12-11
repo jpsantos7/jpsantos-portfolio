@@ -1,7 +1,12 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { aboutLinks, capabilities } from "../src/data/about";
+import {
+  aboutBand,
+  aboutLinks,
+  aboutPortrait,
+  capabilities,
+} from "../src/data/about";
 import { pageNames } from "../src/data/page-names";
 
 const root = join(import.meta.dirname, "..");
@@ -59,11 +64,19 @@ describe("page copy", () => {
     expect(source("src/pages/index.astro")).not.toMatch(/<Base[^>]*\btitle=/);
   });
 
-  it("leaves no PLACEHOLDER on About outside the ticket 045 items", () => {
-    // The 045 items (band credit and label, portrait alt) are left out on purpose.
-    // Everything else on About is final copy.
-    const others = { capabilities, aboutLinks, about: pageNames.about };
-    expect(JSON.stringify(others)).not.toMatch(/PLACEHOLDER/);
+  it("shows no portrait credit", () => {
+    expect(aboutPortrait).not.toHaveProperty("credit");
+  });
+
+  it("leaves no PLACEHOLDER on About", () => {
+    const all = {
+      capabilities,
+      aboutLinks,
+      aboutBand,
+      aboutPortrait,
+      about: pageNames.about,
+    };
+    expect(JSON.stringify(all)).not.toMatch(/PLACEHOLDER/);
     const code = source("src/pages/about.astro")
       .split("\n")
       .filter((l) => !l.trim().startsWith("//"));
