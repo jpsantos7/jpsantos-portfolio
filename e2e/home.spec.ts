@@ -202,3 +202,28 @@ test("the portrait keeps its frame: about 4:3 at 360px, 4:5 at 1280px", async ({
     expect(box!.width / box!.height, `at ${width}px`).toBeCloseTo(ratio, 1);
   }
 });
+
+const displayParagraphs = [
+  { route: "/", selector: ".home-positioning" },
+  { route: "/work/account-opening", selector: ".cs-outcome" },
+  { route: "/about", selector: ".about-lead" },
+];
+
+for (const { route, selector } of displayParagraphs) {
+  test(`${selector} is balanced like the headings, body text is not`, async ({
+    page,
+  }) => {
+    await page.goto(route);
+    const wrap = (sel: string) =>
+      page
+        .locator(sel)
+        .first()
+        .evaluate((el) => getComputedStyle(el).textWrapStyle);
+    expect(await wrap(selector)).toBe("balance");
+    expect(
+      await wrap(
+        "main p:not(.home-positioning):not(.cs-outcome):not(.about-lead)",
+      ),
+    ).not.toBe("balance");
+  });
+}

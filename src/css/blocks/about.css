@@ -73,6 +73,9 @@ the footer do): fg resolves light and yellow is text on ink only.
   font-size: var(--size-step-2);
   letter-spacing: var(--tracking-lead);
   color: var(--color-yellow);
+
+  /* Balanced like the headings to even out the lines. Chromium skips blocks over about 6 lines, so a long paragraph on a narrow screen can still end on one word (owner accepted, 2026-12-13). */
+  text-wrap: balance;
   overflow-wrap: anywhere;
   max-inline-size: var(--measure-outcome);
   line-height: var(--leading-outcome);

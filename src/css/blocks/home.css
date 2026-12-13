@@ -142,6 +142,9 @@ follows the name; it is decorative (generated content, not part of the accessibl
   font-size: var(--size-step-3);
   line-height: var(--leading-title);
   max-inline-size: var(--measure-title);
+
+  /* Balanced like the headings to even out the lines. Chromium skips blocks over about 6 lines, so a long paragraph on a narrow screen can still end on one word (owner accepted, 2026-12-13). */
+  text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
