@@ -57,7 +57,7 @@ resolves light and yellow is decoration/text on ink only.
   overflow-wrap: anywhere;
   max-inline-size: var(--measure-title);
 
-  /* Leading 1, not --leading-title (.9): the bars would overlap more. Each line's bar still paints
+  /* The ink-bar leading (--leading-title-bar), not --leading-title: the bars would overlap more. Each line's bar still paints
      over the previous line's descenders, so the text sits in .cs-title-text, positioned, which paints
      after every bar of the title. */
   line-height: var(--leading-title-bar);

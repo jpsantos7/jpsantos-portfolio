@@ -84,7 +84,7 @@ for (const route of pages) {
       expect(topIsTitle).toBe(true);
     });
 
-    test("the Cover title's line-height equals its font-size (bars must not cover descenders)", async ({
+    test("the Cover title's line-height is 1.05 × its font-size (the ink-bar title leading token)", async ({
       page,
     }) => {
       await page.goto(route);
@@ -94,7 +94,9 @@ for (const route of pages) {
           const style = getComputedStyle(el);
           return [style.lineHeight, style.fontSize];
         });
-      expect(lineHeight).toBe(fontSize);
+      expect(
+        Math.abs(parseFloat(lineHeight) - 1.05 * parseFloat(fontSize)),
+      ).toBeLessThan(0.5);
     });
 
     test("the Cover title text is positioned, so it paints over every ink bar", async ({

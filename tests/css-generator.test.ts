@@ -164,7 +164,7 @@ describe("real design tokens", () => {
       "--measure-outcome: 30ch;",
       "--leading-title: 0.9;",
       "--leading-outcome: 1.25;",
-      "--leading-title-bar: 1;",
+      "--leading-title-bar: 1.05;",
       "--glance-min-width: 11rem;",
       "--radius-card: 1.25rem;",
       "--result-min-height: 14rem;",
