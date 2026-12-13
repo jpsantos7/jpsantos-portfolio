@@ -101,3 +101,80 @@ describe("manifest", () => {
     }
   });
 });
+
+describe("jp. mark geometry (mark-paths.json)", () => {
+  // Only the large variant is stored in mark-paths.json; the small and maskable variants
+  // come from the same layout() code in scripts/generate-icons.py, so this checks that code.
+  const mark = JSON.parse(
+    readFileSync(
+      new URL("../src/components/mark-paths.json", import.meta.url),
+      "utf8",
+    ),
+  ) as { paths: { d: string; role: string }[] };
+
+  type Box = [number, number, number, number];
+  // Bounds from the path data (absolute M/L/H/V/Q/C/Z, as the script writes them). The hull
+  // of on- and off-curve points bounds a curve, so it overstates slightly: fine for a
+  // +-0.5 unit check.
+  const boundsOf = (d: string): Box => {
+    const unsupported = d
+      .match(/[A-Za-z]/g)
+      ?.filter((c) => !"MLHVQCZ".includes(c));
+    if (unsupported?.length) {
+      throw new Error(
+        `boundsOf does not handle path command(s): ${unsupported.join("")}`,
+      );
+    }
+    const xs: number[] = [];
+    const ys: number[] = [];
+    let x = 0;
+    let y = 0;
+    for (const [, cmd, args] of d.matchAll(/([MLHVQCZ])([^MLHVQCZ]*)/g)) {
+      const n = (args ?? "")
+        .trim()
+        .split(/[\s,]+/)
+        .filter(Boolean)
+        .map(Number);
+      if (cmd === "H") x = n[0]!;
+      else if (cmd === "V") y = n[0]!;
+      else if (cmd !== "Z") {
+        for (let i = 0; i < n.length; i += 2) {
+          xs.push(n[i]!);
+          ys.push(n[i + 1]!);
+        }
+        x = n[n.length - 2]!;
+        y = n[n.length - 1]!;
+      }
+      xs.push(x);
+      ys.push(y);
+    }
+    return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  };
+  const [j, p, stop] = mark.paths.map((path) => boundsOf(path.d)) as [
+    Box,
+    Box,
+    Box,
+  ];
+
+  it("has the j, the p and the yellow period, in that order", () => {
+    expect(mark.paths.map((path) => path.role)).toEqual([
+      "letter",
+      "letter",
+      "stop",
+    ]);
+  });
+
+  it("centres the ink box on the 100x100 tile, both ways (within 0.5 unit)", () => {
+    const x0 = Math.min(j[0], p[0], stop[0]);
+    const y0 = Math.min(j[1], p[1], stop[1]);
+    const x1 = Math.max(j[2], p[2], stop[2]);
+    const y1 = Math.max(j[3], p[3], stop[3]);
+    expect(Math.abs((y0 + y1) / 2 - 50)).toBeLessThanOrEqual(0.5);
+    expect(Math.abs((x0 + x1) / 2 - 50)).toBeLessThanOrEqual(0.5);
+  });
+
+  it("leaves a gap between the j and the p", () => {
+    // The curve hull overstates the j's right edge, so the real gap is a little wider.
+    expect(p[0] - j[2]).toBeGreaterThanOrEqual(1.5);
+  });
+});
