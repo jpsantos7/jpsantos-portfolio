@@ -40,8 +40,8 @@ the footer do): fg resolves light and yellow is text on ink only.
 }
 
 /* Ink bars behind each line of text. */
-.about-title span,
-.about-lead span {
+.about-title > span,
+.about-lead > span {
   background: var(--color-ink);
   /* stylelint-disable-next-line property-no-vendor-prefix -- Safari needs the prefix to clone the bars per line */
   -webkit-box-decoration-break: clone;
@@ -55,7 +55,15 @@ the footer do): fg resolves light and yellow is text on ink only.
   color: var(--color-fg);
   overflow-wrap: anywhere;
   max-inline-size: var(--measure-title);
-  line-height: var(--leading-title);
+
+  /* Leading 1, not --leading-title (.9): the bars would overlap more. Each line's bar still paints
+     over the previous line's descenders, so the text sits in .about-title-text, positioned, which paints
+     after every bar of the title. */
+  line-height: var(--leading-title-bar);
+}
+
+.about-title-text {
+  position: relative;
 }
 
 .about-lead {

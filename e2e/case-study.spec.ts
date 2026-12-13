@@ -84,13 +84,38 @@ for (const route of pages) {
       expect(topIsTitle).toBe(true);
     });
 
+    test("the Cover title's line-height equals its font-size (bars must not cover descenders)", async ({
+      page,
+    }) => {
+      await page.goto(route);
+      const [lineHeight, fontSize] = await page
+        .locator(".cs-title")
+        .evaluate((el) => {
+          const style = getComputedStyle(el);
+          return [style.lineHeight, style.fontSize];
+        });
+      expect(lineHeight).toBe(fontSize);
+    });
+
+    test("the Cover title text is positioned, so it paints over every ink bar", async ({
+      page,
+    }) => {
+      await page.goto(route);
+      const text = page.locator(".cs-title .cs-title-text");
+      await expect(text).toHaveCSS("position", "relative");
+      // The bar belongs to the outer span only: no second bar, no doubled padding.
+      await expect(text).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+      await expect(text).toHaveCSS("padding-left", "0px");
+      await expect(text).toHaveCSS("padding-right", "0px");
+    });
+
     test("the header never covers a long title, 320x640", async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 640 });
       await page.goto(route);
       // Real copy is longer than any placeholder: grow the text, then check nothing slides
       // under the fixed header and the text, however long, ends inside the first screen.
       await page.evaluate(() => {
-        document.querySelector(".cs-title span")!.textContent =
+        document.querySelector(".cs-title-text")!.textContent =
           "BION: one system for design and code";
         document.querySelector(".cs-outcome span")!.textContent =
           "I helped turn Taquillero, the operator app behind Telpark's autonomous car parks, into one system shared by design and code, and rebuilt the codebase it runs on.";

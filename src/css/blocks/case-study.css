@@ -37,8 +37,8 @@ resolves light and yellow is decoration/text on ink only.
 }
 
 /* Ink bars behind each line of text. */
-.cs-title span,
-.cs-outcome span {
+.cs-title > span,
+.cs-outcome > span {
   background: var(--color-ink);
   /* stylelint-disable-next-line property-no-vendor-prefix -- Safari needs the prefix to clone the bars per line */
   -webkit-box-decoration-break: clone;
@@ -56,7 +56,15 @@ resolves light and yellow is decoration/text on ink only.
   color: var(--color-fg);
   overflow-wrap: anywhere;
   max-inline-size: var(--measure-title);
-  line-height: var(--leading-title);
+
+  /* Leading 1, not --leading-title (.9): the bars would overlap more. Each line's bar still paints
+     over the previous line's descenders, so the text sits in .cs-title-text, positioned, which paints
+     after every bar of the title. */
+  line-height: var(--leading-title-bar);
+}
+
+.cs-title-text {
+  position: relative;
 }
 
 .cs-outcome {
