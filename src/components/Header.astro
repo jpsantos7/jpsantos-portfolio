@@ -1,11 +1,11 @@
 ---
 // Site header: the "jp." mark linking Home, the main navigation, and a slot for the
-// theme toggle (built in ticket 033). Section links point at pages that arrive in later tickets.
-import { isCurrentPath } from "../utils/nav";
+// theme toggle (built in ticket 033). Each link gets aria-current: "page" on its own page,
+// "true" on a page inside its section (a Case study under Work).
+import { ariaCurrent } from "../utils/nav";
 import Mark from "./Mark.astro";
 
-const current = (href: string) =>
-  isCurrentPath(Astro.url.pathname, href) ? "page" : undefined;
+const current = (href: string) => ariaCurrent(Astro.url.pathname, href);
 ---
 
 <header class="site-header">
