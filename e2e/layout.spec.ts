@@ -223,8 +223,8 @@ test("nav marks the current page", async ({ page }) => {
 });
 
 test.describe("link underlines", () => {
-  const targets = [
-    ["nav link", "header nav a >> nth=0"],
+  // The nav links are underlined at rest, in yellow (ticket 074); the rest stay plain.
+  const plain = [
     ["home mark link", "header a.site-header-home"],
     ["footer call to action", "footer .site-footer-cta a"],
     ["footer Privacy link", 'footer a[href="/privacy"]'],
@@ -232,7 +232,88 @@ test.describe("link underlines", () => {
   ] as const;
   const line = (el: Element) => getComputedStyle(el).textDecorationLine;
 
-  for (const [name, selector] of targets) {
+  test("nav link: yellow underline at rest", async ({ page }) => {
+    await page.goto("/");
+    const link = page.locator("header nav a >> nth=0");
+    await expect.poll(() => link.evaluate(line)).toBe("underline");
+    await expect(link).toHaveCSS(
+      "text-decoration-color",
+      await page.evaluate(() => {
+        const probe = document.createElement("i");
+        probe.style.color = "var(--color-yellow)";
+        document.body.append(probe);
+        const colour = getComputedStyle(probe).color;
+        probe.remove();
+        return colour;
+      }),
+    );
+  });
+
+  test("prose link: an ink underline on a yellow band, not a yellow underline", async ({
+    page,
+  }) => {
+    await page.goto("/about");
+    const link = page.locator("main a:not(.stretched-link)").first();
+    const yellow = await page.evaluate(() => {
+      const probe = document.createElement("i");
+      probe.style.color = "var(--color-yellow)";
+      document.body.append(probe);
+      const colour = getComputedStyle(probe).color;
+      probe.remove();
+      return colour;
+    });
+    const style = await link.evaluate((el) => {
+      const cs = getComputedStyle(el);
+      return {
+        line: cs.textDecorationLine,
+        decoration: cs.textDecorationColor,
+        colour: cs.color,
+        image: cs.backgroundImage,
+      };
+    });
+    expect(style.line).toBe("underline");
+    expect(style.decoration).toBe(style.colour);
+    expect(style.decoration).not.toBe(yellow);
+    expect(style.image).toContain("linear-gradient");
+    expect(style.image).toContain(yellow);
+  });
+
+  test("prose link: the yellow band grows on hover", async ({ page }) => {
+    await page.goto("/about");
+    const link = page.locator("main a:not(.stretched-link)").first();
+    await link.scrollIntoViewIfNeeded();
+    const band = () =>
+      link.evaluate((el) =>
+        parseFloat(getComputedStyle(el).backgroundSize.split(" ")[1] ?? "0"),
+      );
+    const before = await band();
+    await link.hover();
+    await expect.poll(band).toBeGreaterThan(before);
+  });
+
+  test("next case study link: no prose band", async ({ page }) => {
+    await page.goto("/work/bion-access");
+    const link = page.locator(".cs-next a");
+    await expect(link).toHaveCSS("background-image", "none");
+  });
+
+  test("nav link: the current page's underline is thicker", async ({
+    page,
+  }) => {
+    await page.goto("/about");
+    const thickness = (selector: string) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((el) =>
+          parseFloat(getComputedStyle(el).textDecorationThickness),
+        );
+    const current = await thickness("header nav a[aria-current]");
+    const other = await thickness("header nav a:not([aria-current])");
+    expect(current).toBeGreaterThan(other);
+  });
+
+  for (const [name, selector] of plain) {
     test(`${name}: no underline at rest`, async ({ page }) => {
       await page.goto("/");
       await expect
@@ -241,7 +322,19 @@ test.describe("link underlines", () => {
     });
   }
 
-  for (const [name, selector] of targets.filter(
+  test("nav link: the underline thickens on hover", async ({ page }) => {
+    await page.goto("/");
+    const link = page.locator("header nav a >> nth=0");
+    const thickness = () =>
+      link.evaluate((el) =>
+        parseFloat(getComputedStyle(el).textDecorationThickness),
+      );
+    const before = await thickness();
+    await link.hover();
+    await expect.poll(thickness).toBeGreaterThan(before);
+  });
+
+  for (const [name, selector] of plain.filter(
     ([name]) => name !== "home mark link",
   )) {
     test(`${name}: underline on hover`, async ({ page }) => {

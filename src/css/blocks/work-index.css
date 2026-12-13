@@ -70,9 +70,17 @@ Easing, durations and underline values are tokens in variables.css.
   text-decoration-color: transparent;
 }
 
-/* The row's one link covers the whole row (.stretched-link); on focus the title also underlines. */
+/* The row's one link covers the whole row (.stretched-link); on focus the title also
+   underlines, in yellow (a decoration, never yellow text; decision 008 amended by 074). */
 .work-title a:focus-visible {
-  text-decoration-color: currentcolor;
+  text-decoration-color: var(--color-yellow);
+  text-decoration-thickness: var(--accent-underline-thickness);
+}
+
+/* Rule between rows: a yellow line, with room under it (ticket 074). */
+.work-list > .work-row + .work-row {
+  border-block-start: var(--accent-rule-width) solid var(--color-yellow);
+  padding-block-start: var(--space-l);
 }
 
 .work-outcome {
@@ -94,7 +102,8 @@ Easing, durations and underline values are tokens in variables.css.
   }
 
   .work-row:hover .work-title a {
-    text-decoration-color: currentcolor;
+    text-decoration-color: var(--color-yellow);
+    text-decoration-thickness: var(--accent-underline-thickness);
   }
 }
 

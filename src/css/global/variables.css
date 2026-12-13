@@ -23,6 +23,14 @@
   --underline-thickness: 0.08em;
   --underline-offset: 0.12em;
 
+  /* Yellow accents: values from prototype 074, owner-approved 2026-12-13. */
+  --accent-underline-thickness: 0.18em;
+  --accent-underline-thickness-strong: 0.3em;
+  --accent-underline-offset: 0.15em;
+  --accent-underline-offset-current: 0.2em;
+  --accent-rule-width: 3px;
+  --accent-band-padding: 0.12em;
+
   /* Page motion (decisions 008 and 012; the values come from the 008 prototype). The Photo
      morph takes the ease-in-out curve; every other transition takes --ease-out. */
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);

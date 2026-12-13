@@ -50,6 +50,37 @@ CUSTOM PROPERTIES
   color: var(--color-muted);
 }
 
+/*
+Hero accent (ticket 074): the role sits on a marker band in light (ink text on yellow) and
+is yellow text in dark; yellow is never text on the light background. The negative inline
+margin cancels the band's padding, so the first line aligns with the name. A yellow dot
+follows the name; it is decorative (generated content, not part of the accessible name).
+*/
+.home-title .home-role-text {
+  display: inline;
+  margin-inline: calc(-1 * var(--accent-band-padding));
+  padding-inline: var(--accent-band-padding);
+  color: light-dark(var(--color-ink), var(--color-yellow));
+  background: linear-gradient(
+    transparent 40%,
+    light-dark(var(--color-yellow), transparent) 40% 95%,
+    transparent 95%
+  );
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari needs the prefix to clone the bars per line */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.home-title > span:first-child::after {
+  content: "";
+  display: inline-block;
+  inline-size: 0.16em;
+  block-size: 0.16em;
+  margin-inline-start: 0.06em;
+  border-radius: 50%;
+  background: var(--color-yellow);
+}
+
 /* The hero rises in sequence (.rise-on-load, rise.css): name, role, then intro. */
 .home-title .home-role {
   --rise-delay: var(--rise-stagger);
@@ -97,6 +128,12 @@ CUSTOM PROPERTIES
   flex-direction: column;
   gap: var(--space-xl);
   padding-block-end: var(--space-section);
+}
+
+/* Rule between the Home sections: a yellow line (ticket 074). */
+.home-sections > section + section {
+  border-block-start: var(--accent-rule-width) solid var(--color-yellow);
+  padding-block-start: var(--space-l);
 }
 
 .home-positioning {
@@ -155,6 +192,12 @@ CUSTOM PROPERTIES
   text-decoration: underline;
   text-decoration-thickness: var(--underline-thickness);
   text-underline-offset: var(--underline-offset);
+}
+
+/* Hover and focus: the yellow underline, thickened (decoration, never yellow text). */
+.project-title a:is(:hover, :focus-visible) {
+  text-decoration-color: var(--color-yellow);
+  text-decoration-thickness: var(--accent-underline-thickness);
 }
 
 .project-meta {

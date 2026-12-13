@@ -91,3 +91,41 @@ b {
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
+
+/*
+  Prose links (ticket 074, owner's decision 2026-12-13): a thin ink underline (currentcolor)
+  lying on the top edge of a yellow band at the bottom of the link. Yellow alone is about
+  1.35:1 on the light background and would fail WCAG 1.4.11 as the only link cue, so the ink
+  line carries the cue and the yellow is decoration (never text). The band is a background
+  image, so it follows the link across lines (box-decoration-break: clone) and grows on hover
+  and focus. Forced colours drop the background image; the underline stays.
+  The Work and Project card titles are stretched links with their own underline in their
+  blocks; the nav links are in site-header.css. The Case study
+  "Next case study" block link (.cs-next) is not prose either and keeps its own look.
+  Zero specificity beyond `a`, so every block link rule overrides it.
+*/
+:where(main) a:where(:not(.stretched-link, .cs-next a)) {
+  text-decoration-line: underline;
+  text-decoration-color: currentcolor;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
+  background-image: linear-gradient(var(--color-yellow), var(--color-yellow));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% var(--accent-underline-thickness);
+
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari needs the prefix to clone the bars per line */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+:where(main)
+  a:where(:not(.stretched-link, .cs-next a)):where(:hover, :focus-visible) {
+  background-size: 100% var(--accent-underline-thickness-strong);
+}
+
+/* Bullet markers in the page content: yellow (a decoration; the item text keeps its colour).
+   Bullets only: an <ol>'s numbers are text, and yellow is never text on the light background. */
+main ul > li::marker {
+  color: var(--color-yellow);
+}
