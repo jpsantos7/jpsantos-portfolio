@@ -1,0 +1,85 @@
+/*
+Page transitions (decision 012): native cross-document view transitions, CSS only, no
+client router and no JavaScript. Every link stays a real page load.
+
+- The page crossfades: 0.3s on the one ease-out curve, tuned in the build.
+- The header has its own name, so it is not part of the page snapshot: it holds still.
+- A Photo with a view-transition-name (a Work row and its Case study Cover, photo.css)
+  morphs into its twin, about 0.55s ease-in-out. Both ways: Back shrinks the Cover into
+  the row it came from. A hovered full-colour Photo fades to the duotone while it grows
+  because the old snapshot is the colour image and the new one the duotone: that is the
+  crossfade of the two snapshots, with no rule of its own.
+- Every other navigation only crossfades: a Photo whose twin is not on the other page fades
+  with the page.
+- Under prefers-reduced-motion only a 0.15s fade remains: the Photos lose their names
+  (photo.css), so nothing morphs.
+
+The theme change is a same-document view transition with its own timing (theme-toggle.css).
+Durations and curves are tokens in variables.css.
+*/
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+::view-transition-old(root) {
+  animation: fade-out var(--duration-page-fade) var(--ease-out) both;
+}
+
+::view-transition-new(root) {
+  animation: fade-in var(--duration-page-fade) var(--ease-out) both;
+}
+
+/* The header's snapshots inherit the group's timing, so the group takes the page fade.
+   The old and new header look the same, so the crossfade reads as standing still. It sits
+   above the Photo groups (they are z-index auto), or a Photo with no twin would be drawn
+   over the sticky header while it fades. */
+::view-transition-group(site-header) {
+  z-index: 1;
+  animation-duration: var(--duration-page-fade);
+  animation-timing-function: var(--ease-out);
+}
+
+/* The morph. view-transition-class (Baseline 2025) styles every Photo pair at once, since
+   each pair needs its own unique name. The snapshots fill the group and crop to it (the
+   Work row and the Cover have different ratios), as in the 008 prototype. */
+::view-transition-group(*.photo-morph) {
+  animation-duration: var(--duration-morph);
+  animation-timing-function: var(--ease-in-out);
+}
+
+::view-transition-old(*.photo-morph),
+::view-transition-new(*.photo-morph) {
+  block-size: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+
+/* A Photo with no twin on the other page (arriving at Work from About, leaving Home for a
+   Case study) is not a morph: it fades with the page, at the page's timing. */
+/* stylelint-disable selector-no-unmatchable -- :only-child is valid on these pseudo-elements (CSS View Transitions) */
+::view-transition-old(*.photo-morph):only-child,
+::view-transition-new(*.photo-morph):only-child {
+  animation-duration: var(--duration-page-fade);
+  animation-timing-function: var(--ease-out);
+}
+/* stylelint-enable selector-no-unmatchable */
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(site-header) {
+    animation-duration: var(--duration-fade-reduced);
+  }
+}

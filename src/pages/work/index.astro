@@ -1,0 +1,65 @@
+---
+// /work: one big row per published Case study, in `order`. Drafts are dropped in production
+// (the same filter the Case study pages use). The count is whatever the collection holds.
+import { getCollection } from "astro:content";
+import Photo from "../../components/Photo.astro";
+import { pageNames } from "../../data/page-names";
+import Base from "../../layouts/Base.astro";
+import {
+  photoTransitionName,
+  publishedCaseStudies,
+} from "../../utils/case-studies";
+import { projectCardFields } from "../../utils/project-card";
+
+const cards = publishedCaseStudies(await getCollection("case-studies"), {
+  production: import.meta.env.PROD,
+}).map(projectCardFields);
+---
+
+<Base
+  title={pageNames.work}
+  description="Case studies on accessible interfaces, design systems and front-end architecture, each told through what changed."
+>
+  <div class="wrapper region flow">
+    <h1>Selected work</h1>
+    <p>
+      Each project is written up around what changed and what I did, with the
+      decisions behind it.
+    </p>
+
+    <!-- list-plain strips list semantics in Safari, so role="list" is not redundant there -->
+    <!-- [html-validate-disable-next no-redundant-role -- Safari drops list semantics under list-style: none] -->
+    {/* eslint-disable-next-line astro/jsx-a11y/no-redundant-roles */}
+    <ol class="work-list list-plain" role="list">
+      {cards.map((card, i) => (
+        <li class="work-row rise-on-scroll">
+          <Photo
+            src={card.cover.image}
+            crop="row"
+            focalPoint={card.cover.focalPoint}
+            eager={i === 0}
+            transitionName={photoTransitionName(card.id)}
+          />
+          <div class="work-text flow">
+            <span class="work-number label" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <h2 class="work-title">
+              <a class="stretched-link" href={`/work/${card.id}`}>
+                {card.title}
+              </a>
+            </h2>
+            <p class="work-outcome">{card.outcome}</p>
+            <p class="work-meta label">
+              <span>{card.meta}</span>
+              <span>
+                <span class="visually-hidden">, </span>
+                {card.period}
+              </span>
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Base>

@@ -1,0 +1,42 @@
+---
+// Site header: the "jp." mark linking Home, the main navigation, and a slot for the
+// theme toggle (built in ticket 033). Each link gets aria-current: "page" on its own page,
+// "true" on a page inside its section (a Case study under Work).
+import { ariaCurrent } from "../utils/nav";
+import Mark from "./Mark.astro";
+
+const current = (href: string) => ariaCurrent(Astro.url.pathname, href);
+---
+
+<header class="site-header">
+  <div class="wrapper">
+    <div class="repel">
+      <a class="site-header-home" href="/">
+        <Mark />
+        <span class="visually-hidden">JP Santos, home</span>
+      </a>
+      <div class="cluster">
+        <nav aria-label="Main">
+          <ul class="cluster list-plain">
+            <li>
+              <a href="/work" aria-current={current("/work")}>
+                Work
+              </a>
+            </li>
+            <li>
+              <a href="/about" aria-current={current("/about")}>
+                About
+              </a>
+            </li>
+            <li>
+              <a href="/contact" aria-current={current("/contact")}>
+                Contact
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <slot name="theme-toggle" />
+      </div>
+    </div>
+  </div>
+</header>

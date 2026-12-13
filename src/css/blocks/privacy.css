@@ -1,0 +1,9 @@
+/*
+Privacy page (src/pages/privacy.astro): a title, then one section per GDPR Art. 13 item with
+one rhythm between them. Plain text, so the Block only sets the spacing.
+*/
+.privacy-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}

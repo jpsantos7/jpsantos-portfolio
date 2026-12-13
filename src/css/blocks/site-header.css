@@ -1,0 +1,145 @@
+/*
+Site header (src/components/Header.astro): the "jp." mark, the navigation and the theme
+toggle slot. The base style is opaque with a yellow rule beneath it, so nothing can fail unsafe.
+
+Sticky only on viewports tall enough to leave room for content (see the breakpoint below).
+Where scroll-driven animations exist, the header starts clear and gains the page colour and
+yellow rule once the page scrolls (decision 008; the yellow rule is from ticket 074).
+*/
+.site-header {
+  /* Its own view-transition-name: the header holds still while the page crossfades
+     (decision 012, src/css/global/motion.css). */
+  view-transition-name: site-header;
+  background: var(--color-bg);
+  border-block-end: var(--accent-rule-width) solid var(--color-yellow);
+
+  /* Header padding. */
+  padding-block: var(--space-xs);
+
+  /* Mark size, taken from the space scale (owner's decision, ticket 068). */
+  --mark-size: var(--space-xl);
+}
+
+/*
+Height breakpoint. A short viewport (400% zoom on
+a laptop is 320x256) cannot spare a sticky header, so it scrolls away there (WCAG 1.4.10,
+2.4.11). scroll-padding keeps anchor and focus targets clear of the sticky header.
+
+--header-clearance is the header's height plus a small margin, and also the room a Case
+study Cover keeps at its top. It is measured with the real nav labels (ticket 060): the
+header is one row from 321px up (75px at 321px, 89px at 1440px and wider, with the 3px yellow rule), so 6rem covers
+it. At 320px the nav and toggle wrap under the mark (127px), so 8rem covers that. The wrap
+happens at 320/321px; 21rem (336px) puts the split a little above that, so it is not
+balanced on one pixel. The e2e guard in
+e2e/layout.spec.ts fails when a new label or toggle outgrows them.
+*/
+@media (height >= 32rem) {
+  :root {
+    --header-clearance: 6rem;
+
+    scroll-padding-block-start: var(--header-clearance);
+  }
+
+  @media (width < 21rem) {
+    :root {
+      --header-clearance: 8rem;
+    }
+  }
+
+  .site-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 10;
+  }
+
+  /*
+  Case study pages: the header leaves the flow and overlays the top of the full-screen Cover
+  (src/css/blocks/case-study.css), staying at the top on scroll as before. Same background
+  and hairline; only the position changes (the scroll animation is switched off there,
+  below). Fixed has the same effect on focus as sticky for WCAG 2.4.11: the scroll-padding
+  above keeps focus targets clear of it.
+  Below the height breakpoint the header stays in flow, so the Cover starts under it there.
+  */
+  body:has(.cs-cover) .site-header {
+    position: fixed;
+    inset-inline: 0;
+  }
+
+  /*
+  Narrower than 21rem the header wraps to two rows (127px) and would cover a fifth of the
+  Cover for the whole page, so there it is not fixed: it still sits over the top of the
+  Cover, opaque, but scrolls away with the page (owner's decision, ticket 040). Absolute
+  against the initial containing block puts it at the top of the document.
+  */
+  @media (width < 21rem) {
+    body:has(.cs-cover) .site-header {
+      position: absolute;
+    }
+  }
+
+  /*
+  Longhands, not the shorthand: minifiers fold them into `animation`, which browsers
+  reject once animation-timeline is inside it. The transparent start lives in the
+  keyframes, so without the animation the opaque base style stays.
+  */
+  @supports (animation-timeline: scroll()) {
+    .site-header {
+      animation-name: site-header-scrolled;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root block);
+
+      /* Settles over the first 12rem of scrolling (008 prototype, line 269). */
+      animation-range: 0 12rem;
+    }
+
+    @keyframes site-header-scrolled {
+      from {
+        background-color: transparent;
+        border-block-end-color: transparent;
+      }
+    }
+
+    /* Over a Case study Cover the header is opaque from scroll 0: the duotone photo cannot
+       give nav text or the toggle enough contrast (WCAG 1.4.3, 1.4.11). Any transparent
+       treatment there must keep 4.5:1 text and 3:1 controls in both themes. */
+    body:has(.cs-cover) .site-header {
+      animation-name: none;
+    }
+  }
+}
+
+/* Links in the header: plain text (the nav adds its yellow underline below), with a target at least 24px tall (WCAG 2.5.8). */
+.site-header a {
+  display: inline-block;
+  min-block-size: 1.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Nav links: a yellow underline, identifiable by its position in the header (decoration,
+   never yellow text; decision 008 amended by ticket 074). The current page is thicker and
+   sits lower. In forced colours the underline stays, so nav links remain identifiable. */
+.site-header nav a {
+  /* Nav link padding. */
+  padding-block: var(--space-3xs);
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-yellow);
+  text-decoration-thickness: var(--accent-underline-thickness);
+  text-underline-offset: var(--accent-underline-offset);
+  text-decoration-skip-ink: none;
+}
+
+.site-header nav a:hover {
+  text-decoration-thickness: var(--accent-underline-thickness-strong);
+}
+
+.site-header nav a[aria-current] {
+  text-decoration-thickness: var(--accent-underline-thickness-strong);
+  text-underline-offset: var(--accent-underline-offset-current);
+}
+
+/* The home link is the mark alone; the accessible name is visually hidden text. */
+.site-header .site-header-home {
+  display: block;
+}

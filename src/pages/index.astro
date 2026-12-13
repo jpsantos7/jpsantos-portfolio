@@ -1,0 +1,125 @@
+---
+// Home, in the decided order (013, 056): hero (name, title, intro, portrait), Positioning
+// line, a Project card per published Case study, About teaser, Contact prompt last. No call
+// to action at the top. The words are the owner's copy (ticket 049) and the portrait
+// alt (045).
+// JSON-LD (Person + WebSite) is emitted here only, through the layout's head slot.
+import { getCollection } from "astro:content";
+import HeroPortrait from "../components/HeroPortrait.astro";
+import Photo from "../components/Photo.astro";
+import Base from "../layouts/Base.astro";
+import { aboutLinks, aboutPortrait } from "../data/about";
+import { publishedCaseStudies } from "../utils/case-studies";
+import { homeJsonLd, serializeJsonLd } from "../utils/json-ld";
+import { projectCardFields } from "../utils/project-card";
+
+const cards = publishedCaseStudies(await getCollection("case-studies"), {
+  production: import.meta.env.PROD,
+}).map(projectCardFields);
+
+const hrefOf = (id: "github" | "linkedin") =>
+  aboutLinks.find((l) => l.id === id)!.href;
+const jsonLd = serializeJsonLd(
+  homeJsonLd({ github: hrefOf("github"), linkedin: hrefOf("linkedin") }),
+);
+---
+
+<Base
+  description="I'm João Santos, a Design Engineer in Lisbon. I build accessible interfaces and design systems, and carry design intent into production."
+  home
+>
+  <script slot="head" type="application/ld+json" set:html={jsonLd} />
+  <div class="home-hero" data-section="hero">
+    <div class="wrapper region home-hero-layout">
+      <div class="home-hero-text flow">
+        <h1 class="home-title">
+          <span class="rise-on-load">João Santos</span>
+          <span class="home-role rise-on-load">
+            <span class="home-role-text">Design Engineer</span>
+          </span>
+        </h1>
+        <p class="home-intro rise-on-load">
+          Hi, I'm João Pedro, JP for short. I finesse the overlap between design
+          and engineering, from prototype to production-ready code.
+        </p>
+      </div>
+      <HeroPortrait src={aboutPortrait.image} alt={aboutPortrait.alt} />
+    </div>
+  </div>
+
+  <div class="wrapper home-sections">
+    <p class="home-positioning" data-section="positioning">
+      I build accessible interfaces and the design systems behind them, so
+      design decisions ship sooner, with less risk and code quality that lasts.
+    </p>
+
+    <section
+      class="flow"
+      data-section="work"
+      aria-labelledby="home-work-heading"
+    >
+      <h2 id="home-work-heading">Selected work</h2>
+      <!-- list-plain strips list semantics in Safari, so role="list" is not redundant there -->
+      <!-- [html-validate-disable-next no-redundant-role -- Safari drops list semantics under list-style: none] -->
+      {/* eslint-disable-next-line astro/jsx-a11y/no-redundant-roles */}
+      <ul class="project-list list-plain" role="list">
+        {cards.map((card) => (
+          <li class="project-card">
+            <Photo
+              src={card.cover.image}
+              crop="row"
+              focalPoint={card.cover.focalPoint}
+            />
+            <div class="project-text flow">
+              <p class="project-outcome">{card.outcome}</p>
+              <h3 class="project-title">
+                <a class="stretched-link" href={`/work/${card.id}`}>
+                  {card.title}
+                </a>
+              </h3>
+              <p class="project-meta label">
+                <span>{card.meta}</span>
+                <span>
+                  <span class="visually-hidden">, </span>
+                  {card.period}
+                </span>
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section
+      class="flow"
+      data-section="about"
+      aria-labelledby="home-about-heading"
+    >
+      <h2 id="home-about-heading">From industrial design to code</h2>
+      <p>
+        I studied industrial design, then communication design and new media,
+        and found my way into front end. Since 2017 I've been at Premium Minds
+        in Lisbon, leading the front end of banking, insurance and
+        parking-operations products.
+      </p>
+      <p>
+        <a href="/about">More about me</a>
+      </p>
+    </section>
+
+    <section
+      class="flow"
+      data-section="contact"
+      aria-labelledby="home-contact-heading"
+    >
+      <h2 id="home-contact-heading">Let's talk</h2>
+      <p>
+        Hiring for a design engineering or front-end role? I'd like to hear
+        about it.
+      </p>
+      <p>
+        <a href="/contact">Get in touch</a>
+      </p>
+    </section>
+  </div>
+</Base>

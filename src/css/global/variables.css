@@ -1,0 +1,59 @@
+/* Custom properties that are not generated from tokens. */
+:root {
+  --gutter: var(--space-gutter);
+
+  /* Prose column for portrait and square Figures (owner decision); the Case study page reuses it. */
+  --figure-column: 40rem;
+
+  /* Focus ring (global-styles.css, and the stretched-link utility): outline width and the
+     yellow halo around it. */
+  --focus-outline-width: 3px;
+  --focus-halo-width: 6px;
+
+  /* The wrapper's widest content box (wrapper.css); Home's hero bleed measures from it. */
+  --wrapper-max: 80rem;
+  --leading-standard: 1.5;
+  --leading-tight: 1.1;
+
+  /* Motion and link values: the owner's (ticket 068); decision 008 names only the curve.
+     One ease-out curve for every transition. */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-zoom: 0.8s;
+  --duration-fade: 0.3s;
+  --underline-thickness: 0.08em;
+  --underline-offset: 0.12em;
+
+  /* Yellow accents: values from prototype 074, owner-approved 2026-12-13. */
+  --accent-underline-thickness: 0.18em;
+  --accent-underline-thickness-strong: 0.3em;
+  --accent-underline-offset: 0.15em;
+  --accent-underline-offset-current: 0.2em;
+  --accent-rule-width: 3px;
+  --accent-band-padding: 0.12em;
+
+  /* Page motion (decisions 008 and 012; the values come from the 008 prototype). The Photo
+     morph takes the ease-in-out curve; every other transition takes --ease-out. */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Page crossfade: 0.3s, tuned in the build (012). Photo morph: about 0.55s (012). Under
+     prefers-reduced-motion only a 0.15s fade remains (008, 012). */
+  --duration-page-fade: 0.3s;
+  --duration-morph: 0.55s;
+  --duration-fade-reduced: 0.15s;
+
+  /* The rise: 16px up and in (008). On load it takes 0.7s, each element --rise-stagger
+     after the one before (prototype lines 237-243). The Case study title waits
+     --rise-cover-delay first, so it starts as the page crossfade lands. */
+  --rise-distance: 16px;
+  --duration-rise: 0.7s;
+  --rise-stagger: 0.08s;
+  --rise-cover-delay: 0.2s;
+
+  /* Scroll rise: from the element's entry into view until it is 60% in (prototype line 249). */
+  --scroll-rise-start: entry 5%;
+  --scroll-rise-end: entry 60%;
+
+  /* Reading progress line on a Case study (prototype line 267): a yellow bar with an ink
+     hairline under it, above the header. */
+  --progress-thickness: 4px;
+}

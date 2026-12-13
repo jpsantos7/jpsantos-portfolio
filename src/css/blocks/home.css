@@ -1,0 +1,218 @@
+/*
+Home (src/pages/index.astro): hero, Positioning line, Project cards, About teaser, Contact
+prompt. Sizes and spaces are design tokens.
+
+The hero's portrait is the same image as About's (HeroPortrait.astro, not a Figure). From 48rem it takes the inline-end column
+and runs off the viewport edge, past the wrapper; below that it sits under the headline,
+cropped to 4:3 (it is cropped on purpose, unlike a Figure:
+the hero frame is a design decision; HeroPortrait.astro). The bleed is measured against the hero's own width
+(container query units), so a scrollbar never causes sideways scroll.
+
+The Project card links like a Work row: the title's anchor is a .stretched-link, one link per
+card, the focus ring wraps the card.
+
+CUSTOM PROPERTIES
+--home-portrait-ratio: the portrait's frame, 4 / 3 on narrow widths and 4 / 5 (the owner's
+  portrait's own shape, so it is not cropped) from 48rem. Decided (045, 2026-12-11).
+--home-portrait-position: which part of the photo the narrow 4:3 crop keeps; 50% 30% balances
+  headroom and room under the chin. Decided (045, 2026-12-11).
+--home-bleed: the distance from the wrapper's content edge to the viewport edge.
+*/
+.home-hero {
+  container-type: inline-size;
+  overflow: clip;
+}
+
+.home-hero-layout {
+  display: grid;
+  gap: var(--space-l);
+  align-items: center;
+
+  --home-portrait-ratio: 4 / 3;
+  --home-portrait-position: 50% 30%;
+}
+
+.home-hero-text {
+  min-inline-size: 0;
+}
+
+.home-title {
+  margin-block: 0;
+  font-size: var(--size-step-6);
+  line-height: var(--leading-title);
+}
+
+.home-title span {
+  display: block;
+}
+
+.home-role {
+  color: var(--color-muted);
+}
+
+/*
+Hero accent (ticket 074): the role sits on a marker band in light (ink text on yellow) and
+is yellow text in dark; yellow is never text on the light background. The negative inline
+margin cancels the band's padding, so the first line aligns with the name. A yellow dot
+follows the name; it is decorative (generated content, not part of the accessible name).
+*/
+.home-title .home-role-text {
+  display: inline;
+  margin-inline: calc(-1 * var(--accent-band-padding));
+  padding-inline: var(--accent-band-padding);
+  color: light-dark(var(--color-ink), var(--color-yellow));
+  background: linear-gradient(
+    transparent 40%,
+    light-dark(var(--color-yellow), transparent) 40% 95%,
+    transparent 95%
+  );
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari needs the prefix to clone the bars per line */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.home-title > span:first-child::after {
+  content: "";
+  display: inline-block;
+  inline-size: 0.16em;
+  block-size: 0.16em;
+  margin-inline-start: 0.06em;
+  border-radius: 50%;
+  background: var(--color-yellow);
+}
+
+/* The hero rises in sequence (.rise-on-load, rise.css): name, role, then intro. */
+.home-title .home-role {
+  --rise-delay: var(--rise-stagger);
+}
+
+.home-intro {
+  --rise-delay: calc(var(--rise-stagger) * 2);
+
+  font-size: var(--size-step-1);
+  max-inline-size: var(--measure-outcome);
+}
+
+.home-portrait img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: var(--home-portrait-ratio);
+  object-fit: cover;
+  object-position: var(--home-portrait-position);
+}
+
+@media (width >= 48rem) {
+  .home-hero-layout {
+    --home-portrait-ratio: 4 / 5;
+    --home-bleed: calc(
+      (100cqi - min(100cqi, var(--wrapper-max))) / 2 + var(--gutter)
+    );
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* One step down in the two-column hero: step-6 does not fit "Engineer" in a half column
+     around 768px, and words never break mid-word. */
+  .home-title {
+    font-size: var(--size-step-5);
+  }
+
+  .home-portrait {
+    margin-inline-end: calc(-1 * var(--home-bleed));
+  }
+}
+
+.home-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  padding-block-end: var(--space-section);
+}
+
+/* Rule between the Home sections: a yellow line (ticket 074). */
+.home-sections > section + section {
+  border-block-start: var(--accent-rule-width) solid var(--color-yellow);
+  padding-block-start: var(--space-l);
+}
+
+.home-positioning {
+  margin-block: 0;
+  font-family: var(--font-heading);
+  font-size: var(--size-step-3);
+  line-height: var(--leading-title);
+  max-inline-size: var(--measure-title);
+
+  /* Balanced like the headings to even out the lines. Chromium skips blocks over about 6 lines, so a long paragraph on a narrow screen can still end on one word (owner accepted, 2026-12-13). */
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.project-list {
+  display: grid;
+  gap: var(--space-xl) var(--space-l);
+  margin-block-start: var(--space-l);
+}
+
+@media (width >= 48rem) {
+  .project-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.project-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-s);
+}
+
+.project-text {
+  min-inline-size: 0;
+}
+
+/* Above the stretched link, so the text can be selected; the rest of the card still clicks. */
+.project-outcome,
+.project-meta {
+  position: relative;
+}
+
+.project-outcome {
+  margin-block: 0;
+  font-size: var(--size-step-1);
+  line-height: var(--leading-outcome);
+}
+
+.project-title {
+  margin-block: var(--space-xs) 0;
+  font-size: var(--size-step-1);
+  line-height: var(--leading-title);
+  overflow-wrap: anywhere;
+}
+
+.project-title a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
+}
+
+/* Hover and focus: the yellow underline, thickened (decoration, never yellow text). */
+.project-title a:is(:hover, :focus-visible) {
+  text-decoration-color: var(--color-yellow);
+  text-decoration-thickness: var(--accent-underline-thickness);
+}
+
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs) var(--space-s);
+  margin-block: var(--space-s) 0;
+  color: var(--color-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover .photo img {
+    filter: none;
+  }
+}

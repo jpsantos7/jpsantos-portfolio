@@ -1,0 +1,83 @@
+/*
+Theme toggle (src/components/ThemeToggle.astro, ticket 033). The button needs JavaScript, so
+it is hidden until the head script adds html.js; without JS the OS theme applies.
+
+The theme change crossfades through a view transition. html.theme-fade scopes the timing to
+theme changes so page transitions (src/css/global/motion.css) keep their own. The fade-in and
+fade-out keyframes are shared, defined in motion.css. Under reduced motion the fade
+stays, shortened to 0.15s (decisions 008 and 009).
+*/
+
+/*
+Button look, from the 009 prototype: a 2.25rem (36px) round button (above the 24px
+minimum target, WCAG 2.5.8) with a 1px border in the text colour.
+*/
+.theme-toggle {
+  display: none;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentcolor;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.js .theme-toggle {
+  display: inline-grid;
+}
+
+/* Hover fill: the card colour. */
+.theme-toggle:hover {
+  background: var(--color-card);
+}
+
+/* Icon size, from the 009 prototype. */
+.theme-toggle svg {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+}
+
+/* Forced colours: system colours for the border, hover and icon. */
+@media (forced-colors: active) {
+  .theme-toggle {
+    border-color: ButtonText;
+  }
+
+  .theme-toggle:hover {
+    background: ButtonFace;
+    border-color: Highlight;
+  }
+}
+
+/*
+Theme crossfade timing, taken from the 009 prototype
+(old page out 0.2s, new page in 0.25s). Only the 0.15s reduced-motion value is fixed by the
+decisions. The easing is the one ease-out curve of decision 008.
+*/
+.theme-fade::view-transition-old(root) {
+  animation: fade-out 0.2s var(--ease-out) both;
+}
+
+.theme-fade::view-transition-new(root) {
+  animation: fade-in 0.25s var(--ease-out) both;
+}
+
+/* The header and the Photos only have names for page transitions (motion.css). During a
+   theme change they lose them, so the theme fade is one plain crossfade of the whole page:
+   a named header would need its own animations (which drop the browser's plus-lighter
+   blend and let the page show through), and the Photo groups would run 0.55s and block
+   clicks. */
+.theme-fade .site-header,
+.theme-fade .photo {
+  view-transition-name: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-fade::view-transition-old(root),
+  .theme-fade::view-transition-new(root) {
+    animation-duration: var(--duration-fade-reduced);
+  }
+}

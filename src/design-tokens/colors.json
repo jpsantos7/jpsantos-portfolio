@@ -1,0 +1,43 @@
+{
+  "title": "Colors",
+  "description": "Colour tokens from Visual direction (ticket 008). Light and dark values are written once as light-dark(). Single-value colours have no theme pair. Every colour gets a bg-* utility; text-* utilities exist only for fg, muted and ink (textUtility: false on bg, line, card and yellow; owner decision 2026-11-16).",
+  "items": [
+    {
+      "name": "bg",
+      "light": "#f7f4ed",
+      "dark": "#1f1d1a",
+      "textUtility": false
+    },
+    {
+      "name": "fg",
+      "light": "#161412",
+      "dark": "#f1ede5"
+    },
+    {
+      "name": "muted",
+      "light": "#5a544f",
+      "dark": "#a9a198"
+    },
+    {
+      "name": "line",
+      "light": "#dcd6ca",
+      "dark": "#3a3631",
+      "textUtility": false
+    },
+    {
+      "name": "card",
+      "light": "#ece7dd",
+      "dark": "#2a2723",
+      "textUtility": false
+    },
+    {
+      "name": "yellow",
+      "value": "#f2c200",
+      "textUtility": false
+    },
+    {
+      "name": "ink",
+      "value": "#161412"
+    }
+  ]
+}
