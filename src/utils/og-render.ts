@@ -10,10 +10,13 @@ import { inSubset } from "../fonts-subset.mjs";
 import bricolage800 from "../assets/fonts/og-bricolage-grotesque-800.woff2?inline";
 import geist400 from "../assets/fonts/og-geist-400.woff2?inline";
 import geistMono500 from "../assets/fonts/og-geist-mono-500.woff2?inline";
-import type { OgCard } from "./og-card";
+import {
+  OG_CARD_HEIGHT,
+  OG_CARD_WIDTH,
+  OG_IMAGE_WIDTH,
+  type OgCard,
+} from "./og-card";
 
-const WIDTH = 1200;
-const HEIGHT = 630;
 const PADDING = 72;
 const MAX_LINES = 2;
 
@@ -91,8 +94,8 @@ const cardElement = ({ headline, subtitle }: OgCard) =>
       display: "flex",
       flexDirection: "column",
       justifyContent: "space-between",
-      width: WIDTH,
-      height: HEIGHT,
+      width: OG_CARD_WIDTH,
+      height: OG_CARD_HEIGHT,
       boxSizing: "border-box",
       padding: PADDING,
       backgroundColor: YELLOW,
@@ -168,8 +171,8 @@ async function problems(nodes: SatoriNode[], { headline, subtitle }: OgCard) {
       lineHeight: SUBTITLE.lineHeight,
     },
   ];
-  const textWidth = WIDTH - 2 * PADDING;
-  const bottom = HEIGHT - PADDING;
+  const textWidth = OG_CARD_WIDTH - 2 * PADDING;
+  const bottom = OG_CARD_HEIGHT - PADDING;
   for (const { name, text, style, lineHeight } of blocks) {
     const node = nodes.find((n) => n.textContent === text);
     if (!node) {
@@ -213,8 +216,8 @@ export async function renderOgCard(slug: string, card: OgCard) {
     );
   const nodes: SatoriNode[] = [];
   const svg = await satori(cardElement(card) as never, {
-    width: WIDTH,
-    height: HEIGHT,
+    width: OG_CARD_WIDTH,
+    height: OG_CARD_HEIGHT,
     fonts: loadFonts(),
     onNodeDetected: (node) => nodes.push(node),
   });
@@ -223,7 +226,7 @@ export async function renderOgCard(slug: string, card: OgCard) {
     throw new Error(
       `OG card for "${slug}" does not fit: ${found.join("; ")}. Shorten the copy.`,
     );
-  return new Resvg(svg, { fitTo: { mode: "width", value: WIDTH } })
+  return new Resvg(svg, { fitTo: { mode: "width", value: OG_IMAGE_WIDTH } })
     .render()
     .asPng();
 }

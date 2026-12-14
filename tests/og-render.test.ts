@@ -8,15 +8,15 @@ const png = (buf: Buffer) => ({
 });
 
 describe("renderOgCard", () => {
-  it("renders a 1200x630 PNG", async () => {
+  it("renders a 2400x1260 PNG", async () => {
     const buf = await renderOgCard("home", {
       headline: "João Santos",
       subtitle: "Design Engineer",
     });
     expect(png(buf)).toEqual({
       signature: "89504e470d0a1a0a",
-      width: 1200,
-      height: 630,
+      width: 2400,
+      height: 1260,
     });
   });
 

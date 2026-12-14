@@ -8,7 +8,14 @@ import Header from "../components/Header.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import { PRERENDER_HOLD_SCRIPT } from "../scripts/prerender-hold";
 import { THEME_SCRIPT } from "../scripts/theme-init";
-import { cardForPage, ogAlt, ogImageUrl, ogSlug } from "../utils/og-card";
+import {
+  cardForPage,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_WIDTH,
+  ogAlt,
+  ogImageUrl,
+  ogSlug,
+} from "../utils/og-card";
 import { canonicalUrl, pageTitle } from "../utils/seo";
 import { SPECULATION_RULES_JSON } from "../utils/speculation-rules";
 
@@ -104,8 +111,8 @@ const canonical = noindex ? undefined : canonicalUrl(Astro.url.pathname);
     {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
+    <meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
     <meta property="og:image:alt" content={ogAlt(card)} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
