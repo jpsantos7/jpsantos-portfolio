@@ -5,9 +5,10 @@ study, Photo and text side by side, alternating; stacked on narrow widths.
 The whole row is the link: the title's anchor stretches over it with ::after, so there is
 one link per row and the focus ring wraps the row. The number, Outcome and meta sit above
 the link so their text can be selected. Hover effects (full-colour reveal, a slow 1.03 zoom,
-the title underline fading in) apply only where hover is real. Under prefers-reduced-motion
-the colour reveal and the underline still switch, instantly; only the zoom and the fades are
-removed. A filtered image never animates position: scale only.
+the title underline fading in) apply only where hover is real. The colour reveal and the
+underline fade over --duration-photo-colour and --duration-fade; under prefers-reduced-motion
+those shorten to 0.15s and only the zoom is removed (ticket 079). A filtered image never
+animates position: scale only.
 
 Easing, durations and underline values are tokens in variables.css.
 */
@@ -68,6 +69,9 @@ Easing, durations and underline values are tokens in variables.css.
   text-decoration-thickness: var(--underline-thickness);
   text-underline-offset: var(--underline-offset);
   text-decoration-color: transparent;
+  transition:
+    text-decoration-color var(--duration-fade) var(--ease-out),
+    text-decoration-thickness var(--duration-fade) var(--ease-out);
 }
 
 /* The row's one link covers the whole row (.stretched-link); on focus the title also
@@ -97,8 +101,8 @@ Easing, durations and underline values are tokens in variables.css.
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .work-row:hover .photo img {
-    filter: none;
+  .work-row:hover .photo-colour {
+    opacity: 1;
   }
 
   .work-row:hover .work-title a {
@@ -107,13 +111,17 @@ Easing, durations and underline values are tokens in variables.css.
   }
 }
 
+/* The zoom is the Work row's alone (Project cards do not zoom) and moves both layers
+   together. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .work-row .photo img {
     transition: transform var(--duration-zoom) var(--ease-out);
   }
 
-  .work-title a {
-    transition: text-decoration-color var(--duration-fade) var(--ease-out);
+  .work-row .photo .photo-colour {
+    transition:
+      opacity var(--duration-photo-colour) var(--ease-out),
+      transform var(--duration-zoom) var(--ease-out);
   }
 
   .work-row:hover .photo img {

@@ -113,6 +113,7 @@ b {
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 100% var(--accent-underline-thickness);
+  transition: background-size var(--duration-fade) var(--ease-out);
 
   /* stylelint-disable-next-line property-no-vendor-prefix -- Safari needs the prefix to clone the bars per line */
   -webkit-box-decoration-break: clone;

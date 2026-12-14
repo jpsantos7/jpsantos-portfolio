@@ -7,6 +7,14 @@ luminance to ink -> yellow with gamma 0.5 mid-tones, the same in light and dark.
 Frames use overflow: clip, never hidden, so they cannot become scroll containers.
 Filtered images never animate position, so nothing here moves.
 
+A Photo with a hover (a Work row, a Project card) also holds .photo-colour: an unfiltered,
+decorative copy of the same image (same src, srcset and sizes, so one file) over the
+duotone one. The filter cannot interpolate, so the copy fades in (opacity) on hover over
+--duration-photo-colour, and back (ticket 079). The hover rules are in work-index.css and
+home.css. Under prefers-reduced-motion the fade shortens to 0.15s (the duration tokens
+change there, variables.css) and the zoom is off. The page transition snapshots the Photo
+as drawn, so a hovered Photo still morphs as full colour (motion.css).
+
 A Photo given a transitionName (Photo.astro sets --vt-name inline) morphs into its twin on
 the next page (src/css/global/motion.css): a Work row Photo and its Case study Cover share
 one name. The page transition animates a snapshot, not the filtered image. Under
@@ -25,6 +33,7 @@ CUSTOM PROPERTIES
 }
 
 .photo {
+  position: relative;
   overflow: clip;
   background: var(--color-yellow);
   aspect-ratio: var(--photo-ratio);
@@ -58,4 +67,21 @@ CUSTOM PROPERTIES
   object-fit: cover;
   object-position: var(--fx, 50%) var(--fy, 50%);
   filter: url("#duotone");
+}
+
+/* The colour copy exists only where hover is real: display: none keeps a touch device from
+   fetching or decoding it (a lazy image that is not displayed is not loaded). */
+.photo .photo-colour {
+  display: none;
+  position: absolute;
+  inset: 0;
+  filter: none;
+  opacity: 0;
+  transition: opacity var(--duration-photo-colour) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .photo .photo-colour {
+    display: block;
+  }
 }
