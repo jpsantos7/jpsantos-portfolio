@@ -44,7 +44,7 @@ export default defineConfig({
       __DEPLOY_CONTEXT__: JSON.stringify(process.env["CONTEXT"] ?? ""),
     },
   },
-  // Dev only: the toolbar injects inline scripts that the Contact page's CSP blocks.
+  // Dev only: the toolbar injects inline scripts that the Site's CSP blocks.
   devToolbar: { enabled: false },
   env: {
     schema: {

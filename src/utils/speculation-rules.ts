@@ -33,8 +33,8 @@ export const speculationRules = {
 };
 
 /**
- * The script's exact text. The Contact page's CSP allows it by this text's SHA-256 hash
- * (src/middleware.ts), like the theme script, so no CSP keyword is needed:
+ * The script's exact text. The Site's CSP allows it by this text's SHA-256 hash
+ * (src/utils/inline-script-hashes.ts), like the theme script, so no CSP keyword is needed:
  * 'inline-speculation-rules' is not understood by every browser and logs a console error
  * where it is not (WebKit).
  */

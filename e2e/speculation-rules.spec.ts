@@ -23,7 +23,7 @@ const readRules = async (page: import("@playwright/test").Page) =>
     return el?.textContent ?? null;
   });
 
-// The Contact CSP allows the script by the hash of SPECULATION_RULES_JSON
+// The Site's CSP allows the script by the hash of SPECULATION_RULES_JSON
 // (src/middleware.ts), so the emitted bytes must equal it exactly.
 test("every built page inlines exactly SPECULATION_RULES_JSON", () => {
   for (const route of staticRoutes) {
