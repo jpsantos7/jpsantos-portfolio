@@ -1,5 +1,5 @@
 /*
-The one inline script in the Site's head (ticket 033, decision 009). Authorship protocol
+The first inline script in the Site's head (ticket 033, decision 009). Authorship protocol
 rule 8 asks every script to be progressive enhancement and justified in its ticket:
 
 - Why a script at all: a theme toggle that remembers a choice needs localStorage and a click
@@ -21,10 +21,17 @@ is in try/catch and the choice then lives only in memory for the page. Only "lig
 (html.theme-fade scopes the timing in src/css/blocks/theme-toggle.css; 012 owns page
 transitions). Button state is aria-pressed (true = dark); its name never changes.
 
+Prerendering (ticket 080): a page prerendered on hover applied the theme at that moment, so a
+choice made after it (another tab, or the toggle on the page before the click) would be stale
+at activation. On `prerenderingchange` the script re-reads storage and re-applies, through the
+same load/go as at page load. The allowance rose from 1100 to 1200 bytes for this (owner,
+2026-12-14); it now sits at 1199, so the next change needs a new allowance.
+src/scripts/prerender-hold.ts is a separate script and does not touch the theme.
+
 The source below is written readably; line breaks are dropped to minify it, so every line
 ends with a character that makes the join safe, and it carries no comments.
 */
-export const THEME_SCRIPT_MAX_BYTES = 1100;
+export const THEME_SCRIPT_MAX_BYTES = 1200;
 
 const source = `
 (() => {
@@ -32,14 +39,18 @@ const d = document.documentElement;
 const q = matchMedia("(prefers-color-scheme: dark)");
 const K = "theme";
 let s, t;
+const load = () => {
 try { s = localStorage.getItem(K); } catch {}
 if (s != "light" && s != "dark") s = 0;
+};
+load();
 const dark = () => (s || (q.matches ? "dark" : "light")) == "dark";
 const show = () => { s ? (d.dataset.theme = s) : delete d.dataset.theme; };
 const sync = () => document.querySelectorAll("[data-theme-toggle]").forEach((b) => b.setAttribute("aria-pressed", dark()));
 const go = () => { show(); sync(); };
 d.classList.add("js");
 show();
+document.addEventListener("prerenderingchange", () => { load(); go(); });
 addEventListener("DOMContentLoaded", sync);
 q.addEventListener("change", sync);
 document.addEventListener("click", (e) => {

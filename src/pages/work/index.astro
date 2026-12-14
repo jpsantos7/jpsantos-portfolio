@@ -39,6 +39,7 @@ const cards = publishedCaseStudies(await getCollection("case-studies"), {
             focalPoint={card.cover.focalPoint}
             eager={i === 0}
             transitionName={photoTransitionName(card.id)}
+            hover
           />
           <div class="work-text flow">
             <span class="work-number label" aria-hidden="true">

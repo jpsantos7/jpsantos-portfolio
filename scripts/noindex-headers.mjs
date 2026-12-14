@@ -1,5 +1,4 @@
-import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { appendHeadersBlock } from "./append-headers.mjs";
 
 /**
  * The one rule for "this deploy is not production": a Netlify CONTEXT other than
@@ -34,14 +33,7 @@ export function headersFor(context) {
 export function writeHeaders(distDir, context) {
   const content = headersFor(context);
   if (content === null) return false;
-  mkdirSync(distDir, { recursive: true });
-  const file = join(distDir, "_headers");
-  // Append, so a `_headers` copied from `public/` is kept.
-  const existing = existsSync(file) ? readFileSync(file, "utf8") : "";
-  if (existing.includes(content)) return false; // already present: idempotent
-  const separator = existing === "" || existing.endsWith("\n") ? "" : "\n";
-  appendFileSync(file, `${separator}${content}`);
-  return true;
+  return appendHeadersBlock(distDir, content);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

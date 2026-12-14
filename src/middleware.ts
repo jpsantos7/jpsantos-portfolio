@@ -1,18 +1,14 @@
 import { defineMiddleware } from "astro:middleware";
-import { THEME_SCRIPT } from "./scripts/theme-init";
 import { isNonProduction } from "../scripts/noindex-headers.mjs";
 import { DEPLOY_CONTEXT } from "./utils/deploy-context";
 import { isStrayActionRequest } from "./utils/action-path";
+import { inlineScriptHashes } from "./utils/inline-script-hashes";
 import { securityHeaders } from "./utils/security-headers";
 
-// The one inline script in every page head is the theme script; its hash is the only
-// inline script the CSP allows.
-const themeHash = crypto.subtle
-  .digest("SHA-256", new TextEncoder().encode(THEME_SCRIPT))
-  .then((d) => `sha256-${btoa(String.fromCharCode(...new Uint8Array(d)))}`);
+const scriptHashes = inlineScriptHashes();
 
-// Prerendered pages pass through at build time and get nothing here (they are static
-// files, headed by Netlify's `_headers`). Only on-demand responses are headed.
+// Prerendered pages pass through at build time and get nothing here; their headers come from
+// scripts/security-headers.mjs (dist/_headers). Only on-demand responses are headed here.
 export const onRequest = defineMiddleware(async (context, next) => {
   // Before any route runs: an Action reached by a non-canonical path is refused (second line behind the edge rate limit).
   if (isStrayActionRequest(context.request.method, context.request.url))
@@ -21,7 +17,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   if (context.isPrerendered) return response;
   const headers = new Headers(response.headers);
   const set = securityHeaders({
-    scriptHashes: [await themeHash],
+    scriptHashes: await scriptHashes,
     noindex: isNonProduction(DEPLOY_CONTEXT),
   });
   for (const [name, value] of Object.entries(set)) headers.set(name, value);

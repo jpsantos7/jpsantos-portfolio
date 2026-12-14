@@ -30,6 +30,25 @@ describe("Photo", () => {
     expect(html).toContain("sizes=");
   });
 
+  it("adds a decorative full-colour copy only when hover is set", async () => {
+    const props = { src: cover, crop: "row", focalPoint: { x: 50, y: 50 } };
+    const plain = await render(Photo, props);
+    expect(plain.match(/<img/g)).toHaveLength(1);
+    expect(plain).not.toContain("photo-colour");
+    const hover = await render(Photo, { ...props, hover: true });
+    expect(hover.match(/<img/g)).toHaveLength(2);
+    const copy = hover.match(/<img[^>]*photo-colour[^>]*>/)?.[0] ?? "";
+    expect(copy).toMatch(/ alt(=""| )/);
+    expect(copy).toContain('aria-hidden="true"');
+    // Same file as the duotone image, so the browser reuses it.
+    const attr = (tag: string, name: string) =>
+      tag.match(new RegExp(` ${name}="([^"]*)"`))?.[1];
+    const first = hover.match(/<img[^>]*>/)?.[0] ?? "";
+    for (const name of ["src", "srcset", "sizes"]) {
+      expect(attr(copy, name)).toBe(attr(first, name));
+    }
+  });
+
   it("applies the focal point as object-position", async () => {
     const html = await render(Photo, {
       src: cover,

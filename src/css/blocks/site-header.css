@@ -128,6 +128,7 @@ e2e/layout.spec.ts fails when a new label or toggle outgrows them.
   text-decoration-thickness: var(--accent-underline-thickness);
   text-underline-offset: var(--accent-underline-offset);
   text-decoration-skip-ink: none;
+  transition: text-decoration-thickness var(--duration-fade) var(--ease-out);
 }
 
 .site-header nav a:hover {

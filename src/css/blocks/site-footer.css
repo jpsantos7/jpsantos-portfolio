@@ -3,8 +3,8 @@ Site footer (src/components/Footer.astro), after the 008 prototype: ink in both 
 color-scheme: dark makes the light-dark() colour tokens resolve to their dark values here,
 so text stays light on the ink surface whichever theme the page uses.
 
-Links carry no underline at rest and gain one on hover. In forced colours they keep it, so
-they stay identifiable.
+Links carry no visible underline at rest (a transparent one, so the hover fades in) and gain
+one on hover. In forced colours they keep it, so they stay identifiable.
 */
 .site-footer {
   color-scheme: dark;
@@ -14,7 +14,9 @@ they stay identifiable.
 
 .site-footer a {
   color: inherit;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color var(--duration-fade) var(--ease-out);
 }
 
 /* Label size, from the prototype (.75rem). */
@@ -54,7 +56,7 @@ they stay identifiable.
 }
 
 .site-footer a:hover {
-  text-decoration: underline;
+  text-decoration-color: currentcolor;
 }
 
 .site-footer-cta a:hover {

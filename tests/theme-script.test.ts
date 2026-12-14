@@ -85,7 +85,8 @@ function run(opts: {
     listeners["click"]?.({
       target: { closest: () => (onToggle ? {} : null) },
     });
-  return { dataset, classes, store, click, pressed, transitions };
+  const fire = (name: string) => listeners[name]?.({});
+  return { dataset, classes, store, click, pressed, transitions, fire };
 }
 
 describe("theme script", () => {
@@ -171,5 +172,16 @@ describe("theme script", () => {
       await tick();
       expect(r.classes.has("theme-fade")).toBe(false);
     });
+  });
+
+  it("re-applies the saved theme on prerender activation (ticket 080)", () => {
+    const r = run({});
+    expect(r.dataset["theme"]).toBeUndefined();
+    r.store.set("theme", "dark");
+    r.fire("prerenderingchange");
+    expect(r.dataset["theme"]).toBe("dark");
+    r.store.delete("theme");
+    r.fire("prerenderingchange");
+    expect(r.dataset["theme"]).toBeUndefined();
   });
 });

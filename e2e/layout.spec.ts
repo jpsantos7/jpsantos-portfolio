@@ -231,7 +231,29 @@ test.describe("link underlines", () => {
     ["footer Colophon link", 'footer a[href="/about#colophon"]'],
   ] as const;
   const line = (el: Element) => getComputedStyle(el).textDecorationLine;
-
+  // A transparent underline is no underline to the eye: the footer links rest on one so the
+  // hover can fade it in (ticket 079).
+  // Runs in the page, so it is self-contained. alpha is that of the computed underline
+  // colour (rgb()/rgba() or `color(srgb r g b / a)`), 1 when none is written. An underline
+  // with alpha 0 is no underline to the eye: the footer links rest on one so the hover can
+  // fade it in (ticket 079).
+  const underline = (el: Element) => {
+    const s = getComputedStyle(el);
+    const m = s.textDecorationColor.match(
+      /\/\s*([\d.]+%?)\s*\)|rgba\(\s*[\d.]+\s*,\s*[\d.]+\s*,\s*[\d.]+\s*,\s*([\d.]+)\s*\)/,
+    );
+    const raw = m?.[1] ?? m?.[2];
+    const alpha =
+      raw === undefined
+        ? 1
+        : raw.endsWith("%")
+          ? parseFloat(raw) / 100
+          : parseFloat(raw);
+    return {
+      alpha,
+      visible: alpha === 0 ? "none" : s.textDecorationLine,
+    };
+  };
   test("nav link: yellow underline at rest", async ({ page }) => {
     await page.goto("/");
     const link = page.locator("header nav a >> nth=0");
@@ -317,7 +339,10 @@ test.describe("link underlines", () => {
     test(`${name}: no underline at rest`, async ({ page }) => {
       await page.goto("/");
       await expect
-        .poll(() => page.locator(selector).evaluate(line))
+        .poll(
+          async () =>
+            (await page.locator(selector).evaluate(underline)).visible,
+        )
         .toBe("none");
     });
   }
@@ -342,7 +367,13 @@ test.describe("link underlines", () => {
       const link = page.locator(selector);
       await link.scrollIntoViewIfNeeded();
       await link.hover();
-      await expect.poll(() => link.evaluate(line)).toBe("underline");
+      await expect
+        .poll(async () => (await link.evaluate(underline)).visible)
+        .toBe("underline");
+      // The fade has settled: the underline colour is fully opaque.
+      await expect
+        .poll(async () => (await link.evaluate(underline)).alpha)
+        .toBe(1);
     });
   }
 

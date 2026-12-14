@@ -6,9 +6,11 @@ import "../css/global.css";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
+import { PRERENDER_HOLD_SCRIPT } from "../scripts/prerender-hold";
 import { THEME_SCRIPT } from "../scripts/theme-init";
 import { cardForPage, ogAlt, ogImageUrl, ogSlug } from "../utils/og-card";
 import { canonicalUrl, pageTitle } from "../utils/seo";
+import { SPECULATION_RULES_JSON } from "../utils/speculation-rules";
 
 interface Common {
   /** Meta description, owner-written. Required: a missing one fails the build. */
@@ -71,6 +73,15 @@ const canonical = noindex ? undefined : canonicalUrl(Astro.url.pathname);
     <meta charset="utf-8" />
     <!-- Inline on purpose: sets the saved theme before first paint. Justified and size-capped in src/scripts/theme-init.ts. -->
     <script is:inline set:html={THEME_SCRIPT} />
+    <!-- Inline on purpose: holds the rise while the page is prerendered. Justified in src/scripts/prerender-hold.ts. -->
+    <script is:inline set:html={PRERENDER_HOLD_SCRIPT} />
+    <!-- Data, not JavaScript: prerenders the link a visitor hovers, so the view transition
+         finds the next page loaded. Why and what it skips: src/utils/speculation-rules.ts. -->
+    <script
+      is:inline
+      type="speculationrules"
+      set:html={SPECULATION_RULES_JSON}
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />

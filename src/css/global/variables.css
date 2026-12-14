@@ -20,6 +20,10 @@
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --duration-zoom: 0.8s;
   --duration-fade: 0.3s;
+
+  /* The Photo fades from duotone to full colour on hover, and back (ticket 079, owner
+     2026-12-13: the jump was too abrupt). */
+  --duration-photo-colour: 0.6s;
   --underline-thickness: 0.08em;
   --underline-offset: 0.12em;
 
@@ -56,4 +60,13 @@
   /* Reading progress line on a Case study (prototype line 267): a yellow bar with an ink
      hairline under it, above the header. */
   --progress-thickness: 4px;
+}
+
+/* Under prefers-reduced-motion the hover fades (Photo colour, links) shorten to the 0.15s
+   fade; the zoom is off there (ticket 079). */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fade: var(--duration-fade-reduced);
+    --duration-photo-colour: var(--duration-fade-reduced);
+  }
 }

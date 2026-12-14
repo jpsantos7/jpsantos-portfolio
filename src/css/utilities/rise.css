@@ -23,6 +23,16 @@ plain and visible. Under prefers-reduced-motion there is no rise at all.
   }
 
   /*
+  Ticket 080 (owner's 2026-12-14 amendment of decision 012): while a page is prerendered
+  the prerender-hold script sets data-prerendering on <html>, which holds the rise (and so its
+  --rise-delay stagger, counted from the first running frame) until activation. The
+  animation is still `both`, so the element waits at its hidden start state.
+  */
+  html[data-prerendering] .rise-on-load {
+    animation-play-state: paused;
+  }
+
+  /*
   Longhands, not the shorthand: minifiers fold them into `animation`, which browsers
   reject once animation-timeline is inside it (see site-header.css).
   */

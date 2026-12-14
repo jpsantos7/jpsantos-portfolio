@@ -6,7 +6,8 @@
 // Three crops, each a frame with overflow: clip around an object-fit: cover image whose
 // object-position is the Cover's focal point (percent): row 16:10, cover full-screen,
 // band 21:9. A filtered image never animates position. A Photo given a transitionName
-// morphs into its twin on the next page (photo.css).
+// morphs into its twin on the next page (photo.css). With `hover`, a second, unfiltered
+// copy (same src, srcset and sizes, so the browser reuses the file) sits on top and fades in.
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import { focalPercent } from "../utils/figure-layout.mjs";
@@ -25,9 +26,21 @@ interface Props {
    * on the next page (decision 012). Only a Work row and its Case study Cover pass one.
    */
   transitionName?: string;
+  /**
+   * Add a decorative full-colour copy that fades in over the duotone image on hover (ticket
+   * 079; the filter cannot interpolate). Only a Work row and a Project card have a hover.
+   */
+  hover?: boolean;
 }
 
-const { src, crop, focalPoint, eager = false, transitionName } = Astro.props;
+const {
+  src,
+  crop,
+  focalPoint,
+  eager = false,
+  transitionName,
+  hover = false,
+} = Astro.props;
 
 // Widths a frame can need; `sizes` says what share of the viewport the frame takes.
 // row: half of a two-column grid at wide viewports, the full width below that.
@@ -62,4 +75,17 @@ const sizes = {
     fetchpriority={eager ? "high" : undefined}
     decoding="async"
   />
+  {hover && (
+    <Image
+      class="photo-colour"
+      src={src}
+      alt=""
+      aria-hidden="true"
+      format="avif"
+      widths={widths[crop]}
+      sizes={sizes[crop]}
+      loading="lazy"
+      decoding="async"
+    />
+  )}
 </div>

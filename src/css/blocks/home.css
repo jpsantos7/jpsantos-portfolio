@@ -195,6 +195,10 @@ follows the name; it is decorative (generated content, not part of the accessibl
   text-decoration: underline;
   text-decoration-thickness: var(--underline-thickness);
   text-underline-offset: var(--underline-offset);
+  text-decoration-color: currentcolor;
+  transition:
+    text-decoration-color var(--duration-fade) var(--ease-out),
+    text-decoration-thickness var(--duration-fade) var(--ease-out);
 }
 
 /* Hover and focus: the yellow underline, thickened (decoration, never yellow text). */
@@ -212,7 +216,7 @@ follows the name; it is decorative (generated content, not part of the accessibl
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .project-card:hover .photo img {
-    filter: none;
+  .project-card:hover .photo-colour {
+    opacity: 1;
   }
 }
