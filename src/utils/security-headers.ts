@@ -1,6 +1,6 @@
-// Security headers for on-demand responses (ticket 041, decision 010). Static `_headers`
-// and `netlify.toml` headers cover prerendered files only, so the Contact page and its
-// Action POST set their own, from src/middleware.ts.
+// Security headers for on-demand responses (ticket 041, decision 010). Only on-demand
+// responses get them: the Contact page and its Action POST set their own, from
+// src/middleware.ts. Prerendered (static) pages are served without these headers.
 
 export function securityHeaders(options: {
   scriptHashes: string[];
