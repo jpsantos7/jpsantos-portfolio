@@ -52,7 +52,7 @@ test("the sitemap lists the indexed pages, slashless, and not the noindex ones",
 });
 
 for (const route of routes()) {
-  test(`${route} has OG image meta and the card is a 1200x630 PNG`, async ({
+  test(`${route} has OG image meta and the card is a 2400x1260 PNG`, async ({
     page,
     request,
   }) => {
@@ -61,8 +61,8 @@ for (const route of routes()) {
       page.locator(`meta[property="${property}"]`).getAttribute("content");
     const image = await meta("og:image");
     expect(image).toMatch(new RegExp(`^${ORIGIN}/og/[a-z0-9/-]+\\.png$`));
-    expect(await meta("og:image:width")).toBe("1200");
-    expect(await meta("og:image:height")).toBe("630");
+    expect(await meta("og:image:width")).toBe("2400");
+    expect(await meta("og:image:height")).toBe("1260");
     expect(await meta("og:image:type")).toBe("image/png");
     const alt = await meta("og:image:alt");
     // `<headline>: <subtitle>`
@@ -81,8 +81,8 @@ for (const route of routes()) {
     expect(res.headers()["content-type"]).toBe("image/png");
     expect(pngSize(await res.body())).toEqual({
       signature: "89504e470d0a1a0a",
-      width: 1200,
-      height: 630,
+      width: 2400,
+      height: 1260,
     });
   });
 }

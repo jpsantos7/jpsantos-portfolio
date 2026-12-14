@@ -3,6 +3,18 @@ import type { PageNames } from "../data/page-names";
 import { normalPath } from "./path";
 import { BRAND, PERSON_NAME, ROLE, SITE_URL } from "./seo";
 
+/** The card's layout size in px; the PNG is rendered at `OG_IMAGE_SCALE` times this. */
+export const OG_CARD_WIDTH = 1200;
+export const OG_CARD_HEIGHT = 630;
+/**
+ * The PNGs are rendered at 2x so LinkedIn does not show them blurry on high-density screens
+ * (owner, 2026-12-14). The layout stays 1200x630; only the pixels double.
+ */
+const OG_IMAGE_SCALE = 2;
+/** The PNG's pixel size, for the render and for `og:image:width` / `og:image:height`. */
+export const OG_IMAGE_WIDTH = OG_CARD_WIDTH * OG_IMAGE_SCALE;
+export const OG_IMAGE_HEIGHT = OG_CARD_HEIGHT * OG_IMAGE_SCALE;
+
 export interface OgCard {
   headline: string;
   subtitle: string;

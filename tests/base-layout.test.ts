@@ -86,8 +86,8 @@ describe("Base layout OG image meta", () => {
     expect(html).toContain(
       'property="og:image" content="https://jpsantos.eu/og/about.png"',
     );
-    expect(html).toContain('property="og:image:width" content="1200"');
-    expect(html).toContain('property="og:image:height" content="630"');
+    expect(html).toContain('property="og:image:width" content="2400"');
+    expect(html).toContain('property="og:image:height" content="1260"');
     expect(html).toContain('property="og:image:type" content="image/png"');
     expect(html).toContain(
       'property="og:image:alt" content="About: JP Santos — Design Engineer"',
